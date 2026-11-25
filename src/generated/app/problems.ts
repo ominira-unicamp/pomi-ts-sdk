@@ -186,6 +186,9 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "completeWelcome": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "createAuthIdentity": [
         "urn:pomi:problem:invalid-request"
     ],

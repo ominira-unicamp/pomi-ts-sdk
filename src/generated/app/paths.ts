@@ -7,6 +7,7 @@ export const operationPaths = {
     "addCourseTag": (input: OperationInputs["addCourseTag"]) => buildOperationUrl(operationDefinitions["addCourseTag"], input as Record<string, unknown>),
     "archiveGroup": (input: OperationInputs["archiveGroup"]) => buildOperationUrl(operationDefinitions["archiveGroup"], input as Record<string, unknown>),
     "cancelGroupEvent": (input: OperationInputs["cancelGroupEvent"]) => buildOperationUrl(operationDefinitions["cancelGroupEvent"], input as Record<string, unknown>),
+    "completeWelcome": (input: OperationInputs["completeWelcome"]) => buildOperationUrl(operationDefinitions["completeWelcome"], input as Record<string, unknown>),
     "createAuthIdentity": (input: OperationInputs["createAuthIdentity"]) => buildOperationUrl(operationDefinitions["createAuthIdentity"], input as Record<string, unknown>),
     "createCategory": (input: OperationInputs["createCategory"]) => buildOperationUrl(operationDefinitions["createCategory"], input as Record<string, unknown>),
     "createCurriculums": (input: OperationInputs["createCurriculums"]) => buildOperationUrl(operationDefinitions["createCurriculums"], input as Record<string, unknown>),

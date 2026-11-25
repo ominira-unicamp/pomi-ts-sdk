@@ -1110,6 +1110,9 @@ export const componentSchemas = {
             "studentId": {
                 "type": "integer",
                 "nullable": true
+            },
+            "welcomePending": {
+                "type": "boolean"
             }
         },
         "required": [
@@ -1120,7 +1123,8 @@ export const componentSchemas = {
             "serviceAccountId",
             "roles",
             "capabilities",
-            "studentId"
+            "studentId",
+            "welcomePending"
         ],
         "additionalProperties": false,
         "x-pomi-schema": {
@@ -5834,6 +5838,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "cancelGroupEvent": {
+        "parameters": [],
+        "filter": null
+    },
+    "completeWelcome": {
         "parameters": [],
         "filter": null
     },

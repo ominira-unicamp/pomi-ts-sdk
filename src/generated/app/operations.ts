@@ -39,6 +39,9 @@ export type archiveGroupProblem = operations["archiveGroup"]['responses'][400]['
 export type cancelGroupEventInput = OperationInput<operations["cancelGroupEvent"]['parameters']['path'], operations["cancelGroupEvent"]['parameters']['query'], operations["cancelGroupEvent"]['parameters']['header'], RequestBodyOf<operations["cancelGroupEvent"]>, false>
 export type cancelGroupEventOutput = import('./domain.js').ManagedGroupEvent
 export type cancelGroupEventProblem = operations["cancelGroupEvent"]['responses'][400]['content']["application/problem+json"] | operations["cancelGroupEvent"]['responses'][404]['content']["application/problem+json"] | operations["cancelGroupEvent"]['responses'][500]['content']["application/problem+json"]
+export type completeWelcomeInput = OperationInput<operations["completeWelcome"]['parameters']['path'], operations["completeWelcome"]['parameters']['query'], operations["completeWelcome"]['parameters']['header'], RequestBodyOf<operations["completeWelcome"]>, false>
+export type completeWelcomeOutput = import('./domain.js').CurrentUser
+export type completeWelcomeProblem = operations["completeWelcome"]['responses'][400]['content']["application/problem+json"] | operations["completeWelcome"]['responses'][500]['content']["application/problem+json"]
 export type createAuthIdentityInput = OperationInput<operations["createAuthIdentity"]['parameters']['path'], operations["createAuthIdentity"]['parameters']['query'], operations["createAuthIdentity"]['parameters']['header'], RequestBodyOf<operations["createAuthIdentity"]>, true>
 export type createAuthIdentityOutput = import('./domain.js').AuthIdentity
 export type createAuthIdentityProblem = operations["createAuthIdentity"]['responses'][400]['content']["application/problem+json"] | operations["createAuthIdentity"]['responses'][500]['content']["application/problem+json"]
@@ -364,6 +367,7 @@ export interface OperationInputs {
     addCourseTag: addCourseTagInput
     archiveGroup: archiveGroupInput
     cancelGroupEvent: cancelGroupEventInput
+    completeWelcome: completeWelcomeInput
     createAuthIdentity: createAuthIdentityInput
     createCategory: createCategoryInput
     createCurriculums: createCurriculumsInput
@@ -478,6 +482,7 @@ export interface OperationOutputs {
     addCourseTag: addCourseTagOutput
     archiveGroup: archiveGroupOutput
     cancelGroupEvent: cancelGroupEventOutput
+    completeWelcome: completeWelcomeOutput
     createAuthIdentity: createAuthIdentityOutput
     createCategory: createCategoryOutput
     createCurriculums: createCurriculumsOutput
@@ -592,6 +597,7 @@ export interface OperationProblems {
     addCourseTag: addCourseTagProblem
     archiveGroup: archiveGroupProblem
     cancelGroupEvent: cancelGroupEventProblem
+    completeWelcome: completeWelcomeProblem
     createAuthIdentity: createAuthIdentityProblem
     createCategory: createCategoryProblem
     createCurriculums: createCurriculumsProblem
@@ -1165,6 +1171,82 @@ export const operationDefinitions = {
                 "userId": "userId",
                 "groupId": "groupId",
                 "eventId": "eventId"
+            }
+        },
+        "pagination": null
+    },
+    "completeWelcome": {
+        "operationId": "completeWelcome",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/welcome",
+        "authentication": "required",
+        "tags": [
+            "current-user"
+        ],
+        "summary": "completeWelcome",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/CurrentUserEntity"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "currentUser",
+            "method": "completeWelcome",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId"
             }
         },
         "pagination": null

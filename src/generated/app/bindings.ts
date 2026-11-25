@@ -21,6 +21,7 @@ export function bindOperations(execute: ExecuteOperation): OperationApi {
         addCourseTag: (input, context) => execute("addCourseTag", input, context),
         archiveGroup: (input, context) => execute("archiveGroup", input, context),
         cancelGroupEvent: (input, context) => execute("cancelGroupEvent", input, context),
+        completeWelcome: (input, context) => execute("completeWelcome", input, context),
         createAuthIdentity: (input, context) => execute("createAuthIdentity", input, context),
         createCategory: (input, context) => execute("createCategory", input, context),
         createCurriculums: (input, context) => execute("createCurriculums", input, context),
