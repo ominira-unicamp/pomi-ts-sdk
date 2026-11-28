@@ -1,31 +1,29 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createPomiSdk } from './generatedClient.js'
-import type { listCoursesInput } from './generated/data/operations.js'
+import type { listCatalogCoursesInput } from './generated/data/operations.js'
 import { buildQuery } from './runtime/query.js'
 
-const input: listCoursesInput = {
+const input: listCatalogCoursesInput = {
   page: 1,
   pageSize: 20,
   filter: {
-    credits: { gte: 4 },
-    latestCatalogCourse: {
-      catalogYear: { gte: 2025 },
-      finalExam: { eq: false },
-      workload: { laboratoryHours: { gt: 0 } },
-      syllabus: { contains: 'inteligencia artificial' },
-      prerequisites: {
-        some: [
-          { course: { courseCode: 'MC102', fulfillment: 'FULL' } },
-          {
-            specialRequirement: {
-              type: 'PROGRESSION_COEFFICIENT',
-              progressionCoefficient: { value: { gte: 50 } },
-            },
+    catalogId: 7,
+    catalogYear: { gte: 2025 },
+    finalExam: { eq: false },
+    workload: { laboratoryHours: { gt: 0 } },
+    syllabus: { contains: 'inteligencia artificial' },
+    prerequisites: {
+      some: [
+        { course: { courseCode: 'MC102', fulfillment: 'FULL' } },
+        {
+          specialRequirement: {
+            type: 'PROGRESSION_COEFFICIENT',
+            progressionCoefficient: { value: { gte: 50 } },
           },
-        ],
-        none: [{ course: { courseId: { in: [732, 733] } } }],
-      },
+        },
+      ],
+      none: [{ course: { courseId: { in: [732, 733] } } }],
     },
   },
 }
@@ -34,37 +32,28 @@ test('serializes indexed prerequisite predicates and keeps scalar lists repeated
   const params = new URLSearchParams(
     buildQuery(input, ['page', 'pageSize', 'filter']),
   )
+  assert.equal(params.get('filter[finalExam][eq]'), 'false')
   assert.equal(
-    params.get('filter[latestCatalogCourse][finalExam][eq]'),
-    'false',
-  )
-  assert.equal(
-    params.get(
-      'filter[latestCatalogCourse][prerequisites][some][0][course][courseCode]',
-    ),
+    params.get('filter[prerequisites][some][0][course][courseCode]'),
     'MC102',
   )
   assert.equal(
-    params.get(
-      'filter[latestCatalogCourse][prerequisites][some][0][course][fulfillment]',
-    ),
+    params.get('filter[prerequisites][some][0][course][fulfillment]'),
     'FULL',
   )
   assert.equal(
     params.get(
-      'filter[latestCatalogCourse][prerequisites][some][1][specialRequirement][progressionCoefficient][value][gte]',
+      'filter[prerequisites][some][1][specialRequirement][progressionCoefficient][value][gte]',
     ),
     '50',
   )
   assert.deepEqual(
-    params.getAll(
-      'filter[latestCatalogCourse][prerequisites][none][0][course][courseId][in]',
-    ),
+    params.getAll('filter[prerequisites][none][0][course][courseId][in]'),
     ['732', '733'],
   )
 })
 
-test('executes catalog filters through the generated course resource', async () => {
+test('executes catalog filters through the generated catalog course resource', async () => {
   let url = ''
   const sdk = createPomiSdk({
     dataApiUrl: 'https://data.example.test',
@@ -76,17 +65,12 @@ test('executes catalog filters through the generated course resource', async () 
       })
     },
   })
-  await sdk.data.courses.list(input)
+  await sdk.data.catalogCourses.list(input)
   const params = new URL(url).searchParams
-  assert.equal(params.get('filter[credits][gte]'), '4')
+  assert.equal(params.get('filter[catalogId]'), '7')
+  assert.equal(params.get('filter[catalogYear][gte]'), '2025')
   assert.equal(
-    params.get('filter[latestCatalogCourse][catalogYear][gte]'),
-    '2025',
-  )
-  assert.equal(
-    params.get(
-      'filter[latestCatalogCourse][prerequisites][some][1][specialRequirement][type]',
-    ),
+    params.get('filter[prerequisites][some][1][specialRequirement][type]'),
     'PROGRESSION_COEFFICIENT',
   )
 })

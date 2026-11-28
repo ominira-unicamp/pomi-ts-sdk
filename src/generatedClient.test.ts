@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createPomiSdk } from './generatedClient.js'
 import { ApiError, isProblemType } from './errors.js'
+import type { Course } from './generated/data/domain.js'
 
 function sdkWith(
   fetcher: typeof fetch,
@@ -14,6 +15,47 @@ function sdkWith(
     getAccessToken,
   })
 }
+
+test('preserves course containment alternatives and prerequisite markers in get and list', async () => {
+  const course = {
+    id: 1,
+    code: 'MA111',
+    name: 'Cálculo',
+    credits: 6,
+    prefix: 'MA',
+    unitId: null,
+    unitCode: null,
+    containedIn: [
+      {
+        all: [
+          { courseId: 2, courseCode: 'MA112', prerequisiteOnly: false },
+          { courseId: 3, courseCode: 'MA113', prerequisiteOnly: false },
+        ],
+      },
+      { all: [{ courseId: 4, courseCode: 'MA114', prerequisiteOnly: true }] },
+    ],
+  } satisfies Course
+  const sdk = sdkWith(
+    async (input) =>
+      new Response(
+        JSON.stringify(
+          new URL(String(input)).pathname === '/courses/1'
+            ? course
+            : {
+                data: [course, { ...course, id: 5, containedIn: [] }],
+                quantity: 2,
+                total: 2,
+              },
+        ),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      ),
+  )
+  const detail = await sdk.data.courses.get(1)
+  const page = await sdk.data.courses.list()
+  assert.deepEqual(detail.containedIn, course.containedIn)
+  assert.deepEqual(page.data[0].containedIn, course.containedIn)
+  assert.deepEqual(page.data[1].containedIn, [])
+})
 
 test('executes a generated Data operation with structured query parameters', async () => {
   const requests: Array<{ url: string; method: string }> = []

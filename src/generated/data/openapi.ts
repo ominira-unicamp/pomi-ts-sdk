@@ -936,84 +936,16 @@ export interface components {
 
             unitCode: string | null;
 
-            latestCatalogCourse: {
-
-                id: number;
-
-                catalogId: number;
-
-                catalogYear: number;
-
-                courseId: number;
-
-                code: string;
-
-                name: string;
-
-                credits: number;
-                coordinator: {
-                    id: number;
-                    name: string;
-                } | null;
-                workload: {
-                    theoreticalHours: number | null;
-                    practicalHours: number | null;
-                    laboratoryHours: number | null;
-                    guidedActivityHours: number | null;
-                    distanceHours: number | null;
-                    guidedExtensionHours: number | null;
-                    practicalExtensionHours: number | null;
-                    weeks: number | null;
-                    weeklyClassHours: number | null;
-                    classroomHours: number | null;
-                };
-                offeringPeriod: components["schemas"]["CourseOfferingPeriod"];
-                evaluation: components["schemas"]["CourseEvaluationMode"];
-                finalExam: boolean | null;
-                minimumAttendancePercent: number | null;
-                syllabus: string | null;
-                bibliography: string | null;
-                sourceUrl: string | null;
-                prerequisites: {
-                    any: {
-                        all: components["schemas"]["CatalogCoursePrerequisiteItem"][];
-                    }[];
-                };
-            } | null;
+            containedIn: components["schemas"]["CourseContainmentAlternative"][];
         };
-
-        CourseOfferingPeriod: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION" | null;
-
-        CourseEvaluationMode: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT" | null;
-        CatalogCoursePrerequisiteItem: components["schemas"]["CourseCatalogCoursePrerequisite"] | components["schemas"]["SpecialRequirementCatalogCoursePrerequisite"];
-        CourseCatalogCoursePrerequisite: {
-
-            type: "COURSE";
-            course: components["schemas"]["CatalogCoursePrerequisiteCourseDetails"];
+        CourseContainmentAlternative: {
+            all: components["schemas"]["CourseContainmentMember"][];
         };
-        CatalogCoursePrerequisiteCourseDetails: {
-            courseId: number | null;
-            fulfillment: components["schemas"]["CatalogCoursePrerequisiteFulfillment"];
-        };
+        CourseContainmentMember: {
+            courseId: number;
+            courseCode: string;
 
-        CatalogCoursePrerequisiteFulfillment: "FULL" | "PARTIAL";
-        SpecialRequirementCatalogCoursePrerequisite: {
-
-            type: "SPECIAL_REQUIREMENT";
-            specialRequirement: components["schemas"]["CatalogCourseSpecialRequirement"];
-        };
-        CatalogCourseSpecialRequirement: components["schemas"]["AuthorizationSpecialRequirement"] | components["schemas"]["ProgressionCoefficientSpecialRequirement"];
-        AuthorizationSpecialRequirement: {
-
-            type: "AUTHORIZATION";
-        };
-        ProgressionCoefficientSpecialRequirement: {
-
-            type: "PROGRESSION_COEFFICIENT";
-            progressionCoefficient: components["schemas"]["ProgressionCoefficientSpecialRequirementDetails"];
-        };
-        ProgressionCoefficientSpecialRequirementDetails: {
-            value: number;
+            prerequisiteOnly: boolean;
         };
         PageCourses: {
             data: components["schemas"]["CourseEntity"][];
@@ -1222,6 +1154,40 @@ export interface components {
                     all: components["schemas"]["CatalogCoursePrerequisiteItem"][];
                 }[];
             };
+        };
+
+        CourseOfferingPeriod: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION" | null;
+
+        CourseEvaluationMode: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT" | null;
+        CatalogCoursePrerequisiteItem: components["schemas"]["CourseCatalogCoursePrerequisite"] | components["schemas"]["SpecialRequirementCatalogCoursePrerequisite"];
+        CourseCatalogCoursePrerequisite: {
+
+            type: "COURSE";
+            course: components["schemas"]["CatalogCoursePrerequisiteCourseDetails"];
+        };
+        CatalogCoursePrerequisiteCourseDetails: {
+            courseId: number | null;
+            fulfillment: components["schemas"]["CatalogCoursePrerequisiteFulfillment"];
+        };
+
+        CatalogCoursePrerequisiteFulfillment: "FULL" | "PARTIAL";
+        SpecialRequirementCatalogCoursePrerequisite: {
+
+            type: "SPECIAL_REQUIREMENT";
+            specialRequirement: components["schemas"]["CatalogCourseSpecialRequirement"];
+        };
+        CatalogCourseSpecialRequirement: components["schemas"]["AuthorizationSpecialRequirement"] | components["schemas"]["ProgressionCoefficientSpecialRequirement"];
+        AuthorizationSpecialRequirement: {
+
+            type: "AUTHORIZATION";
+        };
+        ProgressionCoefficientSpecialRequirement: {
+
+            type: "PROGRESSION_COEFFICIENT";
+            progressionCoefficient: components["schemas"]["ProgressionCoefficientSpecialRequirementDetails"];
+        };
+        ProgressionCoefficientSpecialRequirementDetails: {
+            value: number;
         };
         CoordinatorEntity: {
             id: number;
@@ -1712,272 +1678,6 @@ export interface operations {
                         id?: number | {
                             eq?: number;
                             in?: number[];
-                        };
-                    };
-                    latestCatalogCourse?: {
-                        isNull?: boolean;
-                        catalogYear?: number | {
-                            eq?: number;
-                            ne?: number;
-                            in?: number[];
-                            notIn?: number[];
-                            gt?: number;
-                            gte?: number;
-                            lt?: number;
-                            lte?: number;
-                        };
-                        offeringPeriod?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION") | {
-
-                            eq?: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION";
-
-                            ne?: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION";
-                            in?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION")[];
-                            notIn?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION")[];
-                            isNull?: boolean;
-                        };
-                        evaluation?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT") | {
-
-                            eq?: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT";
-
-                            ne?: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT";
-                            in?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT")[];
-                            notIn?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT")[];
-                            isNull?: boolean;
-                        };
-                        finalExam?: boolean | {
-                            eq?: boolean;
-                            isNull?: boolean;
-                        };
-                        minimumAttendancePercent?: number | {
-                            eq?: number;
-                            ne?: number;
-                            in?: number[];
-                            notIn?: number[];
-                            gt?: number;
-                            gte?: number;
-                            lt?: number;
-                            lte?: number;
-                            isNull?: boolean;
-                        };
-                        workload?: {
-                            theoreticalHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            practicalHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            laboratoryHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            guidedActivityHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            distanceHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            guidedExtensionHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            practicalExtensionHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            weeklyClassHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                            classroomHours?: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                gt?: number;
-                                gte?: number;
-                                lt?: number;
-                                lte?: number;
-                                isNull?: boolean;
-                            };
-                        };
-                        coordinator?: {
-                            id: number | {
-                                eq?: number;
-                                ne?: number;
-                                in?: number[];
-                                notIn?: number[];
-                                isNull?: boolean;
-                            };
-                        };
-                        name?: {
-                            contains?: string;
-                        };
-                        syllabus?: {
-                            contains?: string;
-                            isNull?: boolean;
-                        };
-                        bibliography?: {
-                            contains?: string;
-                            isNull?: boolean;
-                        };
-                        hasPrerequisites?: boolean | {
-                            eq?: boolean;
-                        };
-                        prerequisites?: {
-                            some?: ({
-                                course: {
-                                    courseId?: number | {
-                                        eq?: number;
-                                        in?: number[];
-                                    };
-                                    courseCode?: string | {
-                                        eq?: string;
-                                        in?: string[];
-                                    };
-                                    fulfillment?: ("FULL" | "PARTIAL") | {
-
-                                        eq?: "FULL" | "PARTIAL";
-                                        in?: ("FULL" | "PARTIAL")[];
-                                    };
-                                };
-                            } | {
-                                specialRequirement: {
-                                    type: "AUTHORIZATION" | {
-
-                                        eq?: "AUTHORIZATION";
-                                        in?: "AUTHORIZATION"[];
-                                    };
-                                } | {
-                                    type: "PROGRESSION_COEFFICIENT" | {
-
-                                        eq?: "PROGRESSION_COEFFICIENT";
-                                        in?: "PROGRESSION_COEFFICIENT"[];
-                                    };
-                                    progressionCoefficient?: {
-                                        value: number | {
-                                            eq?: number;
-                                            in?: number[];
-                                            gt?: number;
-                                            gte?: number;
-                                            lt?: number;
-                                            lte?: number;
-                                        };
-                                    };
-                                } | {
-                                    type: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT") | {
-
-                                        eq?: "AUTHORIZATION" | "PROGRESSION_COEFFICIENT";
-                                        in?: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT")[];
-                                    };
-                                };
-                            })[];
-                            none?: ({
-                                course: {
-                                    courseId?: number | {
-                                        eq?: number;
-                                        in?: number[];
-                                    };
-                                    courseCode?: string | {
-                                        eq?: string;
-                                        in?: string[];
-                                    };
-                                    fulfillment?: ("FULL" | "PARTIAL") | {
-
-                                        eq?: "FULL" | "PARTIAL";
-                                        in?: ("FULL" | "PARTIAL")[];
-                                    };
-                                };
-                            } | {
-                                specialRequirement: {
-                                    type: "AUTHORIZATION" | {
-
-                                        eq?: "AUTHORIZATION";
-                                        in?: "AUTHORIZATION"[];
-                                    };
-                                } | {
-                                    type: "PROGRESSION_COEFFICIENT" | {
-
-                                        eq?: "PROGRESSION_COEFFICIENT";
-                                        in?: "PROGRESSION_COEFFICIENT"[];
-                                    };
-                                    progressionCoefficient?: {
-                                        value: number | {
-                                            eq?: number;
-                                            in?: number[];
-                                            gt?: number;
-                                            gte?: number;
-                                            lt?: number;
-                                            lte?: number;
-                                        };
-                                    };
-                                } | {
-                                    type: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT") | {
-
-                                        eq?: "AUTHORIZATION" | "PROGRESSION_COEFFICIENT";
-                                        in?: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT")[];
-                                    };
-                                };
-                            })[];
                         };
                     };
                 };
@@ -2908,10 +2608,6 @@ export interface operations {
                         eq?: number;
                         in?: number[];
                     };
-                    catalogYear?: number | {
-                        eq?: number;
-                        in?: number[];
-                    };
                     courseId?: number | {
                         eq?: number;
                         in?: number[];
@@ -2931,14 +2627,266 @@ export interface operations {
                             in?: string[];
                         };
                     };
-                    coordinatorId?: number | {
+                    catalogYear?: number | {
                         eq?: number;
+                        ne?: number;
                         in?: number[];
+                        notIn?: number[];
+                        gt?: number;
+                        gte?: number;
+                        lt?: number;
+                        lte?: number;
                     };
                     offeringPeriod?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION") | {
 
                         eq?: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION";
+
+                        ne?: "ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION";
                         in?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION")[];
+                        notIn?: ("ALL_PERIODS" | "ODD_PERIODS" | "EVEN_PERIODS" | "UNIT_DISCRETION")[];
+                        isNull?: boolean;
+                    };
+                    evaluation?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT") | {
+
+                        eq?: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT";
+
+                        ne?: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT";
+                        in?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT")[];
+                        notIn?: ("GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT")[];
+                        isNull?: boolean;
+                    };
+                    finalExam?: boolean | {
+                        eq?: boolean;
+                        isNull?: boolean;
+                    };
+                    minimumAttendancePercent?: number | {
+                        eq?: number;
+                        ne?: number;
+                        in?: number[];
+                        notIn?: number[];
+                        gt?: number;
+                        gte?: number;
+                        lt?: number;
+                        lte?: number;
+                        isNull?: boolean;
+                    };
+                    workload?: {
+                        theoreticalHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        practicalHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        laboratoryHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        guidedActivityHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        distanceHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        guidedExtensionHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        practicalExtensionHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        weeklyClassHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                        classroomHours?: number | {
+                            eq?: number;
+                            ne?: number;
+                            in?: number[];
+                            notIn?: number[];
+                            gt?: number;
+                            gte?: number;
+                            lt?: number;
+                            lte?: number;
+                            isNull?: boolean;
+                        };
+                    };
+                    coordinatorId?: number | {
+                        eq?: number;
+                        ne?: number;
+                        in?: number[];
+                        notIn?: number[];
+                        isNull?: boolean;
+                    };
+                    name?: {
+                        contains?: string;
+                    };
+                    syllabus?: {
+                        contains?: string;
+                        isNull?: boolean;
+                    };
+                    bibliography?: {
+                        contains?: string;
+                        isNull?: boolean;
+                    };
+                    hasPrerequisites?: boolean | {
+                        eq?: boolean;
+                    };
+                    prerequisites?: {
+                        some?: ({
+                            course: {
+                                courseId?: number | {
+                                    eq?: number;
+                                    in?: number[];
+                                };
+                                courseCode?: string | {
+                                    eq?: string;
+                                    in?: string[];
+                                };
+                                fulfillment?: ("FULL" | "PARTIAL") | {
+
+                                    eq?: "FULL" | "PARTIAL";
+                                    in?: ("FULL" | "PARTIAL")[];
+                                };
+                            };
+                        } | {
+                            specialRequirement: {
+                                type: "AUTHORIZATION" | {
+
+                                    eq?: "AUTHORIZATION";
+                                    in?: "AUTHORIZATION"[];
+                                };
+                            } | {
+                                type: "PROGRESSION_COEFFICIENT" | {
+
+                                    eq?: "PROGRESSION_COEFFICIENT";
+                                    in?: "PROGRESSION_COEFFICIENT"[];
+                                };
+                                progressionCoefficient?: {
+                                    value: number | {
+                                        eq?: number;
+                                        in?: number[];
+                                        gt?: number;
+                                        gte?: number;
+                                        lt?: number;
+                                        lte?: number;
+                                    };
+                                };
+                            } | {
+                                type: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT") | {
+
+                                    eq?: "AUTHORIZATION" | "PROGRESSION_COEFFICIENT";
+                                    in?: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT")[];
+                                };
+                            };
+                        })[];
+                        none?: ({
+                            course: {
+                                courseId?: number | {
+                                    eq?: number;
+                                    in?: number[];
+                                };
+                                courseCode?: string | {
+                                    eq?: string;
+                                    in?: string[];
+                                };
+                                fulfillment?: ("FULL" | "PARTIAL") | {
+
+                                    eq?: "FULL" | "PARTIAL";
+                                    in?: ("FULL" | "PARTIAL")[];
+                                };
+                            };
+                        } | {
+                            specialRequirement: {
+                                type: "AUTHORIZATION" | {
+
+                                    eq?: "AUTHORIZATION";
+                                    in?: "AUTHORIZATION"[];
+                                };
+                            } | {
+                                type: "PROGRESSION_COEFFICIENT" | {
+
+                                    eq?: "PROGRESSION_COEFFICIENT";
+                                    in?: "PROGRESSION_COEFFICIENT"[];
+                                };
+                                progressionCoefficient?: {
+                                    value: number | {
+                                        eq?: number;
+                                        in?: number[];
+                                        gt?: number;
+                                        gte?: number;
+                                        lt?: number;
+                                        lte?: number;
+                                    };
+                                };
+                            } | {
+                                type: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT") | {
+
+                                    eq?: "AUTHORIZATION" | "PROGRESSION_COEFFICIENT";
+                                    in?: ("AUTHORIZATION" | "PROGRESSION_COEFFICIENT")[];
+                                };
+                            };
+                        })[];
                     };
                 };
 

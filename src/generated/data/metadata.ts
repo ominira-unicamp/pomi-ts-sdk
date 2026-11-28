@@ -334,199 +334,12 @@ export const componentSchemas = {
                 "description": "Sigla da unidade responsável, quando conhecida.",
                 "example": "IC"
             },
-            "latestCatalogCourse": {
-                "type": "object",
-                "nullable": true,
-                "properties": {
-                    "id": {
-                        "type": "integer",
-                        "description": "Identificador da representação da disciplina no catálogo.",
-                        "example": 7322025
-                    },
-                    "catalogId": {
-                        "type": "integer",
-                        "description": "Identificador do catálogo acadêmico.",
-                        "example": 2025
-                    },
-                    "catalogYear": {
-                        "type": "integer",
-                        "description": "Ano de vigência do catálogo.",
-                        "example": 2025
-                    },
-                    "courseId": {
-                        "type": "integer",
-                        "description": "Identificador da disciplina normalizada relacionada.",
-                        "example": 732
-                    },
-                    "code": {
-                        "type": "string",
-                        "minLength": 1,
-                        "description": "Código institucional da disciplina nesse catálogo.",
-                        "example": "MC732"
-                    },
-                    "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "description": "Nome publicado para a disciplina nesse catálogo.",
-                        "example": "Programação Concorrente"
-                    },
-                    "credits": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "description": "Quantidade de créditos no contexto do catálogo.",
-                        "example": 4
-                    },
-                    "coordinator": {
-                        "type": "object",
-                        "nullable": true,
-                        "properties": {
-                            "id": {
-                                "type": "integer"
-                            },
-                            "name": {
-                                "type": "string",
-                                "minLength": 1
-                            }
-                        },
-                        "required": [
-                            "id",
-                            "name"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "workload": {
-                        "type": "object",
-                        "properties": {
-                            "theoreticalHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "practicalHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "laboratoryHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "guidedActivityHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "distanceHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "guidedExtensionHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "practicalExtensionHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "weeks": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "weeklyClassHours": {
-                                "type": "integer",
-                                "nullable": true
-                            },
-                            "classroomHours": {
-                                "type": "integer",
-                                "nullable": true
-                            }
-                        },
-                        "required": [
-                            "theoreticalHours",
-                            "practicalHours",
-                            "laboratoryHours",
-                            "guidedActivityHours",
-                            "distanceHours",
-                            "guidedExtensionHours",
-                            "practicalExtensionHours",
-                            "weeks",
-                            "weeklyClassHours",
-                            "classroomHours"
-                        ],
-                        "additionalProperties": false
-                    },
-                    "offeringPeriod": {
-                        "$ref": "#/components/schemas/CourseOfferingPeriod"
-                    },
-                    "evaluation": {
-                        "$ref": "#/components/schemas/CourseEvaluationMode"
-                    },
-                    "finalExam": {
-                        "type": "boolean",
-                        "nullable": true
-                    },
-                    "minimumAttendancePercent": {
-                        "type": "integer",
-                        "nullable": true
-                    },
-                    "syllabus": {
-                        "type": "string",
-                        "nullable": true
-                    },
-                    "bibliography": {
-                        "type": "string",
-                        "nullable": true
-                    },
-                    "sourceUrl": {
-                        "type": "string",
-                        "nullable": true
-                    },
-                    "prerequisites": {
-                        "type": "object",
-                        "properties": {
-                            "any": {
-                                "type": "array",
-                                "items": {
-                                    "type": "object",
-                                    "properties": {
-                                        "all": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/CatalogCoursePrerequisiteItem"
-                                            }
-                                        }
-                                    },
-                                    "required": [
-                                        "all"
-                                    ],
-                                    "additionalProperties": false
-                                }
-                            }
-                        },
-                        "required": [
-                            "any"
-                        ],
-                        "additionalProperties": false
-                    }
+            "containedIn": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/CourseContainmentAlternative"
                 },
-                "required": [
-                    "id",
-                    "catalogId",
-                    "catalogYear",
-                    "courseId",
-                    "code",
-                    "name",
-                    "credits",
-                    "coordinator",
-                    "workload",
-                    "offeringPeriod",
-                    "evaluation",
-                    "finalExam",
-                    "minimumAttendancePercent",
-                    "syllabus",
-                    "bibliography",
-                    "sourceUrl",
-                    "prerequisites"
-                ],
-                "additionalProperties": false,
-                "description": "Representação da disciplina no catálogo de maior ano associado a ela, ou null quando não há catálogo associado. Independe do filtro catalogYear e não indica vigência ou oferta atual."
+                "description": "Alternativas de conjuntos de disciplinas que contêm o conteúdo da disciplina consultada. Basta uma alternativa (OU), cujos membros são considerados conjuntamente (E). A ordem não tem significado acadêmico. Lista vazia indica ausência de continência cadastrada; não comprova ausência na fonte nem vigência para um catálogo específico."
             }
         },
         "required": [
@@ -537,7 +350,7 @@ export const componentSchemas = {
             "prefix",
             "unitId",
             "unitCode",
-            "latestCatalogCourse"
+            "containedIn"
         ],
         "additionalProperties": false,
         "x-pomi-schema": {
@@ -548,211 +361,52 @@ export const componentSchemas = {
             ]
         }
     },
-    "CourseOfferingPeriod": {
-        "type": "string",
-        "nullable": true,
-        "enum": [
-            "ALL_PERIODS",
-            "ODD_PERIODS",
-            "EVEN_PERIODS",
-            "UNIT_DISCRETION",
-            null
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CourseOfferingPeriod"
-        }
-    },
-    "CourseEvaluationMode": {
-        "type": "string",
-        "nullable": true,
-        "enum": [
-            "GRADE_AND_ATTENDANCE",
-            "ATTENDANCE",
-            "CONCEPT",
-            null
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CourseEvaluationMode"
-        }
-    },
-    "CatalogCoursePrerequisiteItem": {
-        "oneOf": [
-            {
-                "$ref": "#/components/schemas/CourseCatalogCoursePrerequisite"
-            },
-            {
-                "$ref": "#/components/schemas/SpecialRequirementCatalogCoursePrerequisite"
-            }
-        ],
-        "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-                "COURSE": "#/components/schemas/CourseCatalogCoursePrerequisite",
-                "SPECIAL_REQUIREMENT": "#/components/schemas/SpecialRequirementCatalogCoursePrerequisite"
-            }
-        },
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CatalogCoursePrerequisiteItem"
-        }
-    },
-    "CourseCatalogCoursePrerequisite": {
+    "CourseContainmentAlternative": {
         "type": "object",
         "properties": {
-            "type": {
-                "type": "string",
-                "enum": [
-                    "COURSE"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            },
-            "course": {
-                "$ref": "#/components/schemas/CatalogCoursePrerequisiteCourseDetails"
+            "all": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/CourseContainmentMember"
+                },
+                "minItems": 1
             }
         },
         "required": [
-            "type",
-            "course"
+            "all"
         ],
+        "additionalProperties": false,
         "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "CourseCatalogCoursePrerequisite"
+            "kind": "value-object",
+            "publicName": "CourseContainmentAlternative"
         }
     },
-    "CatalogCoursePrerequisiteCourseDetails": {
+    "CourseContainmentMember": {
         "type": "object",
         "properties": {
             "courseId": {
                 "type": "integer",
-                "nullable": true
+                "minimum": 0,
+                "exclusiveMinimum": true
             },
-            "fulfillment": {
-                "$ref": "#/components/schemas/CatalogCoursePrerequisiteFulfillment"
+            "courseCode": {
+                "type": "string",
+                "minLength": 1
+            },
+            "prerequisiteOnly": {
+                "type": "boolean",
+                "description": "Indica relação restrita ao cumprimento de pré-requisitos. Ausência dessa restrição não comprova equivalência acadêmica."
             }
         },
         "required": [
             "courseId",
-            "fulfillment"
+            "courseCode",
+            "prerequisiteOnly"
         ],
+        "additionalProperties": false,
         "x-pomi-schema": {
             "kind": "value-object",
-            "publicName": "CatalogCoursePrerequisiteCourseDetails"
-        }
-    },
-    "CatalogCoursePrerequisiteFulfillment": {
-        "type": "string",
-        "enum": [
-            "FULL",
-            "PARTIAL"
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CatalogCoursePrerequisiteFulfillment"
-        }
-    },
-    "SpecialRequirementCatalogCoursePrerequisite": {
-        "type": "object",
-        "properties": {
-            "type": {
-                "type": "string",
-                "enum": [
-                    "SPECIAL_REQUIREMENT"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            },
-            "specialRequirement": {
-                "$ref": "#/components/schemas/CatalogCourseSpecialRequirement"
-            }
-        },
-        "required": [
-            "type",
-            "specialRequirement"
-        ],
-        "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "SpecialRequirementCatalogCoursePrerequisite"
-        }
-    },
-    "CatalogCourseSpecialRequirement": {
-        "oneOf": [
-            {
-                "$ref": "#/components/schemas/AuthorizationSpecialRequirement"
-            },
-            {
-                "$ref": "#/components/schemas/ProgressionCoefficientSpecialRequirement"
-            }
-        ],
-        "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-                "AUTHORIZATION": "#/components/schemas/AuthorizationSpecialRequirement",
-                "PROGRESSION_COEFFICIENT": "#/components/schemas/ProgressionCoefficientSpecialRequirement"
-            }
-        },
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CatalogCourseSpecialRequirement"
-        }
-    },
-    "AuthorizationSpecialRequirement": {
-        "type": "object",
-        "properties": {
-            "type": {
-                "type": "string",
-                "enum": [
-                    "AUTHORIZATION"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            }
-        },
-        "required": [
-            "type"
-        ],
-        "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "AuthorizationSpecialRequirement"
-        }
-    },
-    "ProgressionCoefficientSpecialRequirement": {
-        "type": "object",
-        "properties": {
-            "type": {
-                "type": "string",
-                "enum": [
-                    "PROGRESSION_COEFFICIENT"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            },
-            "progressionCoefficient": {
-                "$ref": "#/components/schemas/ProgressionCoefficientSpecialRequirementDetails"
-            }
-        },
-        "required": [
-            "type",
-            "progressionCoefficient"
-        ],
-        "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "ProgressionCoefficientSpecialRequirement"
-        }
-    },
-    "ProgressionCoefficientSpecialRequirementDetails": {
-        "type": "object",
-        "properties": {
-            "value": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 100
-            }
-        },
-        "required": [
-            "value"
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "ProgressionCoefficientSpecialRequirementDetails"
+            "publicName": "CourseContainmentMember"
         }
     },
     "PageCourses": {
@@ -1829,6 +1483,213 @@ export const componentSchemas = {
             "identityFields": [
                 "id"
             ]
+        }
+    },
+    "CourseOfferingPeriod": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+            "ALL_PERIODS",
+            "ODD_PERIODS",
+            "EVEN_PERIODS",
+            "UNIT_DISCRETION",
+            null
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CourseOfferingPeriod"
+        }
+    },
+    "CourseEvaluationMode": {
+        "type": "string",
+        "nullable": true,
+        "enum": [
+            "GRADE_AND_ATTENDANCE",
+            "ATTENDANCE",
+            "CONCEPT",
+            null
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CourseEvaluationMode"
+        }
+    },
+    "CatalogCoursePrerequisiteItem": {
+        "oneOf": [
+            {
+                "$ref": "#/components/schemas/CourseCatalogCoursePrerequisite"
+            },
+            {
+                "$ref": "#/components/schemas/SpecialRequirementCatalogCoursePrerequisite"
+            }
+        ],
+        "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+                "COURSE": "#/components/schemas/CourseCatalogCoursePrerequisite",
+                "SPECIAL_REQUIREMENT": "#/components/schemas/SpecialRequirementCatalogCoursePrerequisite"
+            }
+        },
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CatalogCoursePrerequisiteItem"
+        }
+    },
+    "CourseCatalogCoursePrerequisite": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": [
+                    "COURSE"
+                ],
+                "description": "discriminator enum property added by openapi-typescript"
+            },
+            "course": {
+                "$ref": "#/components/schemas/CatalogCoursePrerequisiteCourseDetails"
+            }
+        },
+        "required": [
+            "type",
+            "course"
+        ],
+        "x-pomi-schema": {
+            "kind": "variant",
+            "publicName": "CourseCatalogCoursePrerequisite"
+        }
+    },
+    "CatalogCoursePrerequisiteCourseDetails": {
+        "type": "object",
+        "properties": {
+            "courseId": {
+                "type": "integer",
+                "nullable": true
+            },
+            "fulfillment": {
+                "$ref": "#/components/schemas/CatalogCoursePrerequisiteFulfillment"
+            }
+        },
+        "required": [
+            "courseId",
+            "fulfillment"
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CatalogCoursePrerequisiteCourseDetails"
+        }
+    },
+    "CatalogCoursePrerequisiteFulfillment": {
+        "type": "string",
+        "enum": [
+            "FULL",
+            "PARTIAL"
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CatalogCoursePrerequisiteFulfillment"
+        }
+    },
+    "SpecialRequirementCatalogCoursePrerequisite": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": [
+                    "SPECIAL_REQUIREMENT"
+                ],
+                "description": "discriminator enum property added by openapi-typescript"
+            },
+            "specialRequirement": {
+                "$ref": "#/components/schemas/CatalogCourseSpecialRequirement"
+            }
+        },
+        "required": [
+            "type",
+            "specialRequirement"
+        ],
+        "x-pomi-schema": {
+            "kind": "variant",
+            "publicName": "SpecialRequirementCatalogCoursePrerequisite"
+        }
+    },
+    "CatalogCourseSpecialRequirement": {
+        "oneOf": [
+            {
+                "$ref": "#/components/schemas/AuthorizationSpecialRequirement"
+            },
+            {
+                "$ref": "#/components/schemas/ProgressionCoefficientSpecialRequirement"
+            }
+        ],
+        "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+                "AUTHORIZATION": "#/components/schemas/AuthorizationSpecialRequirement",
+                "PROGRESSION_COEFFICIENT": "#/components/schemas/ProgressionCoefficientSpecialRequirement"
+            }
+        },
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "CatalogCourseSpecialRequirement"
+        }
+    },
+    "AuthorizationSpecialRequirement": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": [
+                    "AUTHORIZATION"
+                ],
+                "description": "discriminator enum property added by openapi-typescript"
+            }
+        },
+        "required": [
+            "type"
+        ],
+        "x-pomi-schema": {
+            "kind": "variant",
+            "publicName": "AuthorizationSpecialRequirement"
+        }
+    },
+    "ProgressionCoefficientSpecialRequirement": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": [
+                    "PROGRESSION_COEFFICIENT"
+                ],
+                "description": "discriminator enum property added by openapi-typescript"
+            },
+            "progressionCoefficient": {
+                "$ref": "#/components/schemas/ProgressionCoefficientSpecialRequirementDetails"
+            }
+        },
+        "required": [
+            "type",
+            "progressionCoefficient"
+        ],
+        "x-pomi-schema": {
+            "kind": "variant",
+            "publicName": "ProgressionCoefficientSpecialRequirement"
+        }
+    },
+    "ProgressionCoefficientSpecialRequirementDetails": {
+        "type": "object",
+        "properties": {
+            "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+            }
+        },
+        "required": [
+            "value"
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "ProgressionCoefficientSpecialRequirementDetails"
         }
     },
     "CoordinatorEntity": {
@@ -4061,35 +3922,13 @@ export const queryCapabilities = {
             {
                 "name": "filter",
                 "required": false,
-                "description": "Structured catalog course filters. Use bracket notation such as filter[unit][code]=IC.",
+                "description": "Filtros de disciplinas de catálogo. Predicados some/none agrupam condições do mesmo item; todos os filtros são combinados com E.",
                 "style": "deepObject",
                 "explode": true,
                 "schema": {
                     "additionalProperties": false,
                     "properties": {
                         "catalogId": {
-                            "oneOf": [
-                                {
-                                    "type": "integer"
-                                },
-                                {
-                                    "additionalProperties": false,
-                                    "properties": {
-                                        "eq": {
-                                            "type": "integer"
-                                        },
-                                        "in": {
-                                            "items": {
-                                                "type": "integer"
-                                            },
-                                            "type": "array"
-                                        }
-                                    },
-                                    "type": "object"
-                                }
-                            ]
-                        },
-                        "catalogYear": {
                             "oneOf": [
                                 {
                                     "type": "integer"
@@ -4208,67 +4047,1566 @@ export const queryCapabilities = {
                             },
                             "type": "object"
                         },
-                        "coordinatorId": {
-                            "oneOf": [
+                        "catalogYear": {
+                            "anyOf": [
                                 {
                                     "type": "integer"
                                 },
                                 {
-                                    "additionalProperties": false,
+                                    "type": "object",
                                     "properties": {
                                         "eq": {
                                             "type": "integer"
                                         },
+                                        "ne": {
+                                            "type": "integer"
+                                        },
                                         "in": {
+                                            "type": "array",
                                             "items": {
                                                 "type": "integer"
                                             },
-                                            "type": "array"
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "notIn": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer"
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "gt": {
+                                            "type": "integer"
+                                        },
+                                        "gte": {
+                                            "type": "integer"
+                                        },
+                                        "lt": {
+                                            "type": "integer"
+                                        },
+                                        "lte": {
+                                            "type": "integer"
                                         }
                                     },
-                                    "type": "object"
+                                    "additionalProperties": false,
+                                    "minProperties": 1
                                 }
                             ]
                         },
                         "offeringPeriod": {
-                            "oneOf": [
+                            "anyOf": [
                                 {
+                                    "type": "string",
                                     "enum": [
                                         "ALL_PERIODS",
                                         "ODD_PERIODS",
                                         "EVEN_PERIODS",
                                         "UNIT_DISCRETION"
-                                    ],
-                                    "type": "string"
+                                    ]
                                 },
                                 {
-                                    "additionalProperties": false,
+                                    "type": "object",
                                     "properties": {
                                         "eq": {
+                                            "type": "string",
                                             "enum": [
                                                 "ALL_PERIODS",
                                                 "ODD_PERIODS",
                                                 "EVEN_PERIODS",
                                                 "UNIT_DISCRETION"
-                                            ],
-                                            "type": "string"
+                                            ]
+                                        },
+                                        "ne": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ALL_PERIODS",
+                                                "ODD_PERIODS",
+                                                "EVEN_PERIODS",
+                                                "UNIT_DISCRETION"
+                                            ]
                                         },
                                         "in": {
+                                            "type": "array",
                                             "items": {
+                                                "type": "string",
                                                 "enum": [
                                                     "ALL_PERIODS",
                                                     "ODD_PERIODS",
                                                     "EVEN_PERIODS",
                                                     "UNIT_DISCRETION"
-                                                ],
-                                                "type": "string"
+                                                ]
                                             },
-                                            "type": "array"
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "notIn": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "ALL_PERIODS",
+                                                    "ODD_PERIODS",
+                                                    "EVEN_PERIODS",
+                                                    "UNIT_DISCRETION"
+                                                ]
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "isNull": {
+                                            "type": "boolean"
                                         }
                                     },
-                                    "type": "object"
+                                    "additionalProperties": false,
+                                    "minProperties": 1
                                 }
                             ]
+                        },
+                        "evaluation": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "enum": [
+                                        "GRADE_AND_ATTENDANCE",
+                                        "ATTENDANCE",
+                                        "CONCEPT"
+                                    ]
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "eq": {
+                                            "type": "string",
+                                            "enum": [
+                                                "GRADE_AND_ATTENDANCE",
+                                                "ATTENDANCE",
+                                                "CONCEPT"
+                                            ]
+                                        },
+                                        "ne": {
+                                            "type": "string",
+                                            "enum": [
+                                                "GRADE_AND_ATTENDANCE",
+                                                "ATTENDANCE",
+                                                "CONCEPT"
+                                            ]
+                                        },
+                                        "in": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "GRADE_AND_ATTENDANCE",
+                                                    "ATTENDANCE",
+                                                    "CONCEPT"
+                                                ]
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "notIn": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "GRADE_AND_ATTENDANCE",
+                                                    "ATTENDANCE",
+                                                    "CONCEPT"
+                                                ]
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "isNull": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "minProperties": 1
+                                }
+                            ]
+                        },
+                        "finalExam": {
+                            "anyOf": [
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "eq": {
+                                            "type": "boolean"
+                                        },
+                                        "isNull": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "minProperties": 1
+                                }
+                            ]
+                        },
+                        "minimumAttendancePercent": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "eq": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "ne": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "in": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 100
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "notIn": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "maximum": 100
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "gt": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "gte": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "lt": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "lte": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                        },
+                                        "isNull": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "minProperties": 1
+                                }
+                            ]
+                        },
+                        "workload": {
+                            "type": "object",
+                            "properties": {
+                                "theoreticalHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "practicalHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "laboratoryHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "guidedActivityHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "distanceHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "guidedExtensionHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "practicalExtensionHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "weeklyClassHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                },
+                                "classroomHours": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "eq": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "ne": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "in": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "notIn": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer",
+                                                        "minimum": 0
+                                                    },
+                                                    "minItems": 1,
+                                                    "maxItems": 100
+                                                },
+                                                "gt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "gte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lt": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "lte": {
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "isNull": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "additionalProperties": false,
+                                            "minProperties": 1
+                                        }
+                                    ]
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "coordinatorId": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "eq": {
+                                            "type": "integer"
+                                        },
+                                        "ne": {
+                                            "type": "integer"
+                                        },
+                                        "in": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer"
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "notIn": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer"
+                                            },
+                                            "minItems": 1,
+                                            "maxItems": 100
+                                        },
+                                        "isNull": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "minProperties": 1
+                                }
+                            ]
+                        },
+                        "name": {
+                            "type": "object",
+                            "properties": {
+                                "contains": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "additionalProperties": false,
+                            "minProperties": 1
+                        },
+                        "syllabus": {
+                            "type": "object",
+                            "properties": {
+                                "contains": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "isNull": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false,
+                            "minProperties": 1
+                        },
+                        "bibliography": {
+                            "type": "object",
+                            "properties": {
+                                "contains": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "isNull": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false,
+                            "minProperties": 1
+                        },
+                        "hasPrerequisites": {
+                            "anyOf": [
+                                {
+                                    "type": "boolean"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "eq": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "additionalProperties": false,
+                                    "minProperties": 1
+                                }
+                            ]
+                        },
+                        "prerequisites": {
+                            "type": "object",
+                            "properties": {
+                                "some": {
+                                    "type": "array",
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "course": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "courseId": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "integer",
+                                                                                "minimum": 1
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "integer",
+                                                                                    "minimum": 1
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "courseCode": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "minLength": 1
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "string",
+                                                                                "minLength": 1
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "fulfillment": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "FULL",
+                                                                            "PARTIAL"
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "FULL",
+                                                                                    "PARTIAL"
+                                                                                ]
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "FULL",
+                                                                                        "PARTIAL"
+                                                                                    ]
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                },
+                                                "required": [
+                                                    "course"
+                                                ],
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "specialRequirement": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "AUTHORIZATION"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "AUTHORIZATION"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "AUTHORIZATION"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "PROGRESSION_COEFFICIENT"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "PROGRESSION_COEFFICIENT"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "PROGRESSION_COEFFICIENT"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "progressionCoefficient": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "value": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "integer",
+                                                                                        "minimum": 0,
+                                                                                        "maximum": 100
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "object",
+                                                                                        "properties": {
+                                                                                            "eq": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "in": {
+                                                                                                "type": "array",
+                                                                                                "items": {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 0,
+                                                                                                    "maximum": 100
+                                                                                                },
+                                                                                                "minItems": 1,
+                                                                                                "maxItems": 100
+                                                                                            },
+                                                                                            "gt": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "gte": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "lt": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "lte": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            }
+                                                                                        },
+                                                                                        "additionalProperties": false,
+                                                                                        "minProperties": 1
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "value"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "AUTHORIZATION",
+                                                                                    "PROGRESSION_COEFFICIENT"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "AUTHORIZATION",
+                                                                                            "PROGRESSION_COEFFICIENT"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "AUTHORIZATION",
+                                                                                                "PROGRESSION_COEFFICIENT"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "specialRequirement"
+                                                ],
+                                                "additionalProperties": false
+                                            }
+                                        ]
+                                    },
+                                    "minItems": 1,
+                                    "maxItems": 20
+                                },
+                                "none": {
+                                    "type": "array",
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "course": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "courseId": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "integer",
+                                                                        "minimum": 1
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "integer",
+                                                                                "minimum": 1
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "integer",
+                                                                                    "minimum": 1
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "courseCode": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "minLength": 1
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "string",
+                                                                                "minLength": 1
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "string",
+                                                                                    "minLength": 1
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "fulfillment": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string",
+                                                                        "enum": [
+                                                                            "FULL",
+                                                                            "PARTIAL"
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "eq": {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "FULL",
+                                                                                    "PARTIAL"
+                                                                                ]
+                                                                            },
+                                                                            "in": {
+                                                                                "type": "array",
+                                                                                "items": {
+                                                                                    "type": "string",
+                                                                                    "enum": [
+                                                                                        "FULL",
+                                                                                        "PARTIAL"
+                                                                                    ]
+                                                                                },
+                                                                                "minItems": 1,
+                                                                                "maxItems": 100
+                                                                            }
+                                                                        },
+                                                                        "additionalProperties": false,
+                                                                        "minProperties": 1
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        "additionalProperties": false
+                                                    }
+                                                },
+                                                "required": [
+                                                    "course"
+                                                ],
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "specialRequirement": {
+                                                        "anyOf": [
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "AUTHORIZATION"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "AUTHORIZATION"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "AUTHORIZATION"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "PROGRESSION_COEFFICIENT"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "PROGRESSION_COEFFICIENT"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "PROGRESSION_COEFFICIENT"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "progressionCoefficient": {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                            "value": {
+                                                                                "anyOf": [
+                                                                                    {
+                                                                                        "type": "integer",
+                                                                                        "minimum": 0,
+                                                                                        "maximum": 100
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "object",
+                                                                                        "properties": {
+                                                                                            "eq": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "in": {
+                                                                                                "type": "array",
+                                                                                                "items": {
+                                                                                                    "type": "integer",
+                                                                                                    "minimum": 0,
+                                                                                                    "maximum": 100
+                                                                                                },
+                                                                                                "minItems": 1,
+                                                                                                "maxItems": 100
+                                                                                            },
+                                                                                            "gt": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "gte": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "lt": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            },
+                                                                                            "lte": {
+                                                                                                "type": "integer",
+                                                                                                "minimum": 0,
+                                                                                                "maximum": 100
+                                                                                            }
+                                                                                        },
+                                                                                        "additionalProperties": false,
+                                                                                        "minProperties": 1
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "value"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            },
+                                                            {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "type": {
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string",
+                                                                                "enum": [
+                                                                                    "AUTHORIZATION",
+                                                                                    "PROGRESSION_COEFFICIENT"
+                                                                                ]
+                                                                            },
+                                                                            {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "eq": {
+                                                                                        "type": "string",
+                                                                                        "enum": [
+                                                                                            "AUTHORIZATION",
+                                                                                            "PROGRESSION_COEFFICIENT"
+                                                                                        ]
+                                                                                    },
+                                                                                    "in": {
+                                                                                        "type": "array",
+                                                                                        "items": {
+                                                                                            "type": "string",
+                                                                                            "enum": [
+                                                                                                "AUTHORIZATION",
+                                                                                                "PROGRESSION_COEFFICIENT"
+                                                                                            ]
+                                                                                        },
+                                                                                        "minItems": 1,
+                                                                                        "maxItems": 100
+                                                                                    }
+                                                                                },
+                                                                                "additionalProperties": false,
+                                                                                "minProperties": 1
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "type"
+                                                                ],
+                                                                "additionalProperties": false
+                                                            }
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "specialRequirement"
+                                                ],
+                                                "additionalProperties": false
+                                            }
+                                        ]
+                                    },
+                                    "minItems": 1,
+                                    "maxItems": 20
+                                }
+                            },
+                            "additionalProperties": false
                         }
                     },
                     "type": "object"
@@ -4293,18 +5631,6 @@ export const queryCapabilities = {
                 {
                     "path": [
                         "catalogId"
-                    ],
-                    "schema": {
-                        "type": "integer"
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "catalogYear"
                     ],
                     "schema": {
                         "type": "integer"
@@ -4367,7 +5693,7 @@ export const queryCapabilities = {
                 },
                 {
                     "path": [
-                        "coordinatorId"
+                        "catalogId"
                     ],
                     "schema": {
                         "type": "integer"
@@ -4379,27 +5705,612 @@ export const queryCapabilities = {
                 },
                 {
                     "path": [
-                        "offeringPeriod"
+                        "courseId"
                     ],
                     "schema": {
-                        "enum": [
-                            "ALL_PERIODS",
-                            "ODD_PERIODS",
-                            "EVEN_PERIODS",
-                            "UNIT_DISCRETION"
-                        ],
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "courseCode"
+                    ],
+                    "schema": {
+                        "type": "string"
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "unit",
+                        "id"
+                    ],
+                    "schema": {
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "unit",
+                        "code"
+                    ],
+                    "schema": {
                         "type": "string"
                     },
                     "operators": [
                         "eq",
                         "in"
                     ]
+                },
+                {
+                    "path": [
+                        "catalogYear"
+                    ],
+                    "schema": {
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte"
+                    ]
+                },
+                {
+                    "path": [
+                        "offeringPeriod"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "ALL_PERIODS",
+                            "ODD_PERIODS",
+                            "EVEN_PERIODS",
+                            "UNIT_DISCRETION"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "evaluation"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "GRADE_AND_ATTENDANCE",
+                            "ATTENDANCE",
+                            "CONCEPT"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "finalExam"
+                    ],
+                    "schema": {
+                        "type": "boolean"
+                    },
+                    "operators": [
+                        "eq",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "minimumAttendancePercent"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "theoreticalHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "practicalHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "laboratoryHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "guidedActivityHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "distanceHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "guidedExtensionHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "practicalExtensionHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "weeklyClassHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "workload",
+                        "classroomHours"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "coordinatorId"
+                    ],
+                    "schema": {
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "eq",
+                        "ne",
+                        "in",
+                        "notIn",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "name"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "operators": [
+                        "contains"
+                    ]
+                },
+                {
+                    "path": [
+                        "syllabus"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "operators": [
+                        "contains",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "bibliography"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "operators": [
+                        "contains",
+                        "isNull"
+                    ]
+                },
+                {
+                    "path": [
+                        "hasPrerequisites"
+                    ],
+                    "schema": {
+                        "type": "boolean"
+                    },
+                    "operators": [
+                        "eq"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "some",
+                        "*",
+                        "course",
+                        "courseId"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "some",
+                        "*",
+                        "course",
+                        "courseCode"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "some",
+                        "*",
+                        "course",
+                        "fulfillment"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "FULL",
+                            "PARTIAL"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "some",
+                        "*",
+                        "specialRequirement",
+                        "type"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "AUTHORIZATION",
+                            "PROGRESSION_COEFFICIENT"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "some",
+                        "*",
+                        "specialRequirement",
+                        "progressionCoefficient",
+                        "value"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                    },
+                    "operators": [
+                        "eq",
+                        "in",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "none",
+                        "*",
+                        "course",
+                        "courseId"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "none",
+                        "*",
+                        "course",
+                        "courseCode"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "none",
+                        "*",
+                        "course",
+                        "fulfillment"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "FULL",
+                            "PARTIAL"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "none",
+                        "*",
+                        "specialRequirement",
+                        "type"
+                    ],
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "AUTHORIZATION",
+                            "PROGRESSION_COEFFICIENT"
+                        ]
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                },
+                {
+                    "path": [
+                        "prerequisites",
+                        "none",
+                        "*",
+                        "specialRequirement",
+                        "progressionCoefficient",
+                        "value"
+                    ],
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                    },
+                    "operators": [
+                        "eq",
+                        "in",
+                        "gt",
+                        "gte",
+                        "lt",
+                        "lte"
+                    ]
                 }
             ],
             "constraints": {
                 "maxExpressions": 20,
-                "maxDepth": 3,
-                "maxParameters": 100
+                "maxDepth": 8,
+                "maxParameters": 100,
+                "maxPredicates": 20
+            },
+            "collections": {
+                "path": [
+                    "prerequisites"
+                ],
+                "quantifiers": [
+                    "some",
+                    "none"
+                ],
+                "indexed": true,
+                "sameItem": true,
+                "combination": "and"
             }
         },
         "sort": {
@@ -5975,7 +7886,7 @@ export const queryCapabilities = {
             {
                 "name": "filter",
                 "required": false,
-                "description": "Filtros de disciplinas. Predicados some/none agrupam condições do mesmo item; todos os filtros são combinados com E.",
+                "description": "Course filters",
                 "style": "deepObject",
                 "explode": true,
                 "schema": {
@@ -6157,1590 +8068,6 @@ export const queryCapabilities = {
                                 }
                             },
                             "type": "object"
-                        },
-                        "latestCatalogCourse": {
-                            "type": "object",
-                            "properties": {
-                                "isNull": {
-                                    "type": "boolean"
-                                },
-                                "catalogYear": {
-                                    "anyOf": [
-                                        {
-                                            "type": "integer"
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "integer"
-                                                },
-                                                "ne": {
-                                                    "type": "integer"
-                                                },
-                                                "in": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "integer"
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "notIn": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "integer"
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "gt": {
-                                                    "type": "integer"
-                                                },
-                                                "gte": {
-                                                    "type": "integer"
-                                                },
-                                                "lt": {
-                                                    "type": "integer"
-                                                },
-                                                "lte": {
-                                                    "type": "integer"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "offeringPeriod": {
-                                    "anyOf": [
-                                        {
-                                            "type": "string",
-                                            "enum": [
-                                                "ALL_PERIODS",
-                                                "ODD_PERIODS",
-                                                "EVEN_PERIODS",
-                                                "UNIT_DISCRETION"
-                                            ]
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "ALL_PERIODS",
-                                                        "ODD_PERIODS",
-                                                        "EVEN_PERIODS",
-                                                        "UNIT_DISCRETION"
-                                                    ]
-                                                },
-                                                "ne": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "ALL_PERIODS",
-                                                        "ODD_PERIODS",
-                                                        "EVEN_PERIODS",
-                                                        "UNIT_DISCRETION"
-                                                    ]
-                                                },
-                                                "in": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "ALL_PERIODS",
-                                                            "ODD_PERIODS",
-                                                            "EVEN_PERIODS",
-                                                            "UNIT_DISCRETION"
-                                                        ]
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "notIn": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "ALL_PERIODS",
-                                                            "ODD_PERIODS",
-                                                            "EVEN_PERIODS",
-                                                            "UNIT_DISCRETION"
-                                                        ]
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "isNull": {
-                                                    "type": "boolean"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "evaluation": {
-                                    "anyOf": [
-                                        {
-                                            "type": "string",
-                                            "enum": [
-                                                "GRADE_AND_ATTENDANCE",
-                                                "ATTENDANCE",
-                                                "CONCEPT"
-                                            ]
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "GRADE_AND_ATTENDANCE",
-                                                        "ATTENDANCE",
-                                                        "CONCEPT"
-                                                    ]
-                                                },
-                                                "ne": {
-                                                    "type": "string",
-                                                    "enum": [
-                                                        "GRADE_AND_ATTENDANCE",
-                                                        "ATTENDANCE",
-                                                        "CONCEPT"
-                                                    ]
-                                                },
-                                                "in": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "GRADE_AND_ATTENDANCE",
-                                                            "ATTENDANCE",
-                                                            "CONCEPT"
-                                                        ]
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "notIn": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string",
-                                                        "enum": [
-                                                            "GRADE_AND_ATTENDANCE",
-                                                            "ATTENDANCE",
-                                                            "CONCEPT"
-                                                        ]
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "isNull": {
-                                                    "type": "boolean"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "finalExam": {
-                                    "anyOf": [
-                                        {
-                                            "type": "boolean"
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "boolean"
-                                                },
-                                                "isNull": {
-                                                    "type": "boolean"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "minimumAttendancePercent": {
-                                    "anyOf": [
-                                        {
-                                            "type": "integer",
-                                            "minimum": 0,
-                                            "maximum": 100
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "ne": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "in": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "integer",
-                                                        "minimum": 0,
-                                                        "maximum": 100
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "notIn": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "integer",
-                                                        "minimum": 0,
-                                                        "maximum": 100
-                                                    },
-                                                    "minItems": 1,
-                                                    "maxItems": 100
-                                                },
-                                                "gt": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "gte": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "lt": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "lte": {
-                                                    "type": "integer",
-                                                    "minimum": 0,
-                                                    "maximum": 100
-                                                },
-                                                "isNull": {
-                                                    "type": "boolean"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "workload": {
-                                    "type": "object",
-                                    "properties": {
-                                        "theoreticalHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "practicalHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "laboratoryHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "guidedActivityHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "distanceHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "guidedExtensionHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "practicalExtensionHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "weeklyClassHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        },
-                                        "classroomHours": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 0
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 0
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "gt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "gte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lt": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "lte": {
-                                                            "type": "integer",
-                                                            "minimum": 0
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    "additionalProperties": false
-                                },
-                                "coordinator": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "integer",
-                                                    "minimum": 1
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "eq": {
-                                                            "type": "integer",
-                                                            "minimum": 1
-                                                        },
-                                                        "ne": {
-                                                            "type": "integer",
-                                                            "minimum": 1
-                                                        },
-                                                        "in": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 1
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "notIn": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "integer",
-                                                                "minimum": 1
-                                                            },
-                                                            "minItems": 1,
-                                                            "maxItems": 100
-                                                        },
-                                                        "isNull": {
-                                                            "type": "boolean"
-                                                        }
-                                                    },
-                                                    "additionalProperties": false,
-                                                    "minProperties": 1
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "id"
-                                    ],
-                                    "additionalProperties": false
-                                },
-                                "name": {
-                                    "type": "object",
-                                    "properties": {
-                                        "contains": {
-                                            "type": "string",
-                                            "minLength": 1
-                                        }
-                                    },
-                                    "additionalProperties": false,
-                                    "minProperties": 1
-                                },
-                                "syllabus": {
-                                    "type": "object",
-                                    "properties": {
-                                        "contains": {
-                                            "type": "string",
-                                            "minLength": 1
-                                        },
-                                        "isNull": {
-                                            "type": "boolean"
-                                        }
-                                    },
-                                    "additionalProperties": false,
-                                    "minProperties": 1
-                                },
-                                "bibliography": {
-                                    "type": "object",
-                                    "properties": {
-                                        "contains": {
-                                            "type": "string",
-                                            "minLength": 1
-                                        },
-                                        "isNull": {
-                                            "type": "boolean"
-                                        }
-                                    },
-                                    "additionalProperties": false,
-                                    "minProperties": 1
-                                },
-                                "hasPrerequisites": {
-                                    "anyOf": [
-                                        {
-                                            "type": "boolean"
-                                        },
-                                        {
-                                            "type": "object",
-                                            "properties": {
-                                                "eq": {
-                                                    "type": "boolean"
-                                                }
-                                            },
-                                            "additionalProperties": false,
-                                            "minProperties": 1
-                                        }
-                                    ]
-                                },
-                                "prerequisites": {
-                                    "type": "object",
-                                    "properties": {
-                                        "some": {
-                                            "type": "array",
-                                            "items": {
-                                                "anyOf": [
-                                                    {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "course": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "courseId": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "integer",
-                                                                                "minimum": 1
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "integer",
-                                                                                        "minimum": 1
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "integer",
-                                                                                            "minimum": 1
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    },
-                                                                    "courseCode": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "string",
-                                                                                "minLength": 1
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "string",
-                                                                                        "minLength": 1
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "string",
-                                                                                            "minLength": 1
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    },
-                                                                    "fulfillment": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "string",
-                                                                                "enum": [
-                                                                                    "FULL",
-                                                                                    "PARTIAL"
-                                                                                ]
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "FULL",
-                                                                                            "PARTIAL"
-                                                                                        ]
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "string",
-                                                                                            "enum": [
-                                                                                                "FULL",
-                                                                                                "PARTIAL"
-                                                                                            ]
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                },
-                                                                "additionalProperties": false
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "course"
-                                                        ],
-                                                        "additionalProperties": false
-                                                    },
-                                                    {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "specialRequirement": {
-                                                                "anyOf": [
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "AUTHORIZATION"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "AUTHORIZATION"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "AUTHORIZATION"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    },
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "PROGRESSION_COEFFICIENT"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "PROGRESSION_COEFFICIENT"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "PROGRESSION_COEFFICIENT"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            },
-                                                                            "progressionCoefficient": {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "value": {
-                                                                                        "anyOf": [
-                                                                                            {
-                                                                                                "type": "integer",
-                                                                                                "minimum": 0,
-                                                                                                "maximum": 100
-                                                                                            },
-                                                                                            {
-                                                                                                "type": "object",
-                                                                                                "properties": {
-                                                                                                    "eq": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "in": {
-                                                                                                        "type": "array",
-                                                                                                        "items": {
-                                                                                                            "type": "integer",
-                                                                                                            "minimum": 0,
-                                                                                                            "maximum": 100
-                                                                                                        },
-                                                                                                        "minItems": 1,
-                                                                                                        "maxItems": 100
-                                                                                                    },
-                                                                                                    "gt": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "gte": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "lt": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "lte": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    }
-                                                                                                },
-                                                                                                "additionalProperties": false,
-                                                                                                "minProperties": 1
-                                                                                            }
-                                                                                        ]
-                                                                                    }
-                                                                                },
-                                                                                "required": [
-                                                                                    "value"
-                                                                                ],
-                                                                                "additionalProperties": false
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    },
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "AUTHORIZATION",
-                                                                                            "PROGRESSION_COEFFICIENT"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "AUTHORIZATION",
-                                                                                                    "PROGRESSION_COEFFICIENT"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "AUTHORIZATION",
-                                                                                                        "PROGRESSION_COEFFICIENT"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    }
-                                                                ]
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "specialRequirement"
-                                                        ],
-                                                        "additionalProperties": false
-                                                    }
-                                                ]
-                                            },
-                                            "minItems": 1,
-                                            "maxItems": 20
-                                        },
-                                        "none": {
-                                            "type": "array",
-                                            "items": {
-                                                "anyOf": [
-                                                    {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "course": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "courseId": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "integer",
-                                                                                "minimum": 1
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "integer",
-                                                                                        "minimum": 1
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "integer",
-                                                                                            "minimum": 1
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    },
-                                                                    "courseCode": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "string",
-                                                                                "minLength": 1
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "string",
-                                                                                        "minLength": 1
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "string",
-                                                                                            "minLength": 1
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    },
-                                                                    "fulfillment": {
-                                                                        "anyOf": [
-                                                                            {
-                                                                                "type": "string",
-                                                                                "enum": [
-                                                                                    "FULL",
-                                                                                    "PARTIAL"
-                                                                                ]
-                                                                            },
-                                                                            {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "eq": {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "FULL",
-                                                                                            "PARTIAL"
-                                                                                        ]
-                                                                                    },
-                                                                                    "in": {
-                                                                                        "type": "array",
-                                                                                        "items": {
-                                                                                            "type": "string",
-                                                                                            "enum": [
-                                                                                                "FULL",
-                                                                                                "PARTIAL"
-                                                                                            ]
-                                                                                        },
-                                                                                        "minItems": 1,
-                                                                                        "maxItems": 100
-                                                                                    }
-                                                                                },
-                                                                                "additionalProperties": false,
-                                                                                "minProperties": 1
-                                                                            }
-                                                                        ]
-                                                                    }
-                                                                },
-                                                                "additionalProperties": false
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "course"
-                                                        ],
-                                                        "additionalProperties": false
-                                                    },
-                                                    {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "specialRequirement": {
-                                                                "anyOf": [
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "AUTHORIZATION"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "AUTHORIZATION"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "AUTHORIZATION"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    },
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "PROGRESSION_COEFFICIENT"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "PROGRESSION_COEFFICIENT"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "PROGRESSION_COEFFICIENT"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            },
-                                                                            "progressionCoefficient": {
-                                                                                "type": "object",
-                                                                                "properties": {
-                                                                                    "value": {
-                                                                                        "anyOf": [
-                                                                                            {
-                                                                                                "type": "integer",
-                                                                                                "minimum": 0,
-                                                                                                "maximum": 100
-                                                                                            },
-                                                                                            {
-                                                                                                "type": "object",
-                                                                                                "properties": {
-                                                                                                    "eq": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "in": {
-                                                                                                        "type": "array",
-                                                                                                        "items": {
-                                                                                                            "type": "integer",
-                                                                                                            "minimum": 0,
-                                                                                                            "maximum": 100
-                                                                                                        },
-                                                                                                        "minItems": 1,
-                                                                                                        "maxItems": 100
-                                                                                                    },
-                                                                                                    "gt": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "gte": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "lt": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    },
-                                                                                                    "lte": {
-                                                                                                        "type": "integer",
-                                                                                                        "minimum": 0,
-                                                                                                        "maximum": 100
-                                                                                                    }
-                                                                                                },
-                                                                                                "additionalProperties": false,
-                                                                                                "minProperties": 1
-                                                                                            }
-                                                                                        ]
-                                                                                    }
-                                                                                },
-                                                                                "required": [
-                                                                                    "value"
-                                                                                ],
-                                                                                "additionalProperties": false
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    },
-                                                                    {
-                                                                        "type": "object",
-                                                                        "properties": {
-                                                                            "type": {
-                                                                                "anyOf": [
-                                                                                    {
-                                                                                        "type": "string",
-                                                                                        "enum": [
-                                                                                            "AUTHORIZATION",
-                                                                                            "PROGRESSION_COEFFICIENT"
-                                                                                        ]
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "object",
-                                                                                        "properties": {
-                                                                                            "eq": {
-                                                                                                "type": "string",
-                                                                                                "enum": [
-                                                                                                    "AUTHORIZATION",
-                                                                                                    "PROGRESSION_COEFFICIENT"
-                                                                                                ]
-                                                                                            },
-                                                                                            "in": {
-                                                                                                "type": "array",
-                                                                                                "items": {
-                                                                                                    "type": "string",
-                                                                                                    "enum": [
-                                                                                                        "AUTHORIZATION",
-                                                                                                        "PROGRESSION_COEFFICIENT"
-                                                                                                    ]
-                                                                                                },
-                                                                                                "minItems": 1,
-                                                                                                "maxItems": 100
-                                                                                            }
-                                                                                        },
-                                                                                        "additionalProperties": false,
-                                                                                        "minProperties": 1
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        },
-                                                                        "required": [
-                                                                            "type"
-                                                                        ],
-                                                                        "additionalProperties": false
-                                                                    }
-                                                                ]
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "specialRequirement"
-                                                        ],
-                                                        "additionalProperties": false
-                                                    }
-                                                ]
-                                            },
-                                            "minItems": 1,
-                                            "maxItems": 20
-                                        }
-                                    },
-                                    "additionalProperties": false
-                                }
-                            },
-                            "additionalProperties": false
                         }
                     },
                     "type": "object"
@@ -7846,607 +8173,12 @@ export const queryCapabilities = {
                         "eq",
                         "in"
                     ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse"
-                    ],
-                    "schema": {
-                        "type": "boolean"
-                    },
-                    "operators": [
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "catalogYear"
-                    ],
-                    "schema": {
-                        "type": "integer"
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "offeringPeriod"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "ALL_PERIODS",
-                            "ODD_PERIODS",
-                            "EVEN_PERIODS",
-                            "UNIT_DISCRETION"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "evaluation"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "GRADE_AND_ATTENDANCE",
-                            "ATTENDANCE",
-                            "CONCEPT"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "finalExam"
-                    ],
-                    "schema": {
-                        "type": "boolean"
-                    },
-                    "operators": [
-                        "eq",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "minimumAttendancePercent"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 100
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "theoreticalHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "practicalHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "laboratoryHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "guidedActivityHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "distanceHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "guidedExtensionHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "practicalExtensionHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "weeklyClassHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "workload",
-                        "classroomHours"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "coordinator",
-                        "id"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "operators": [
-                        "eq",
-                        "ne",
-                        "in",
-                        "notIn",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "name"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "operators": [
-                        "contains"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "syllabus"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "operators": [
-                        "contains",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "bibliography"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "operators": [
-                        "contains",
-                        "isNull"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "hasPrerequisites"
-                    ],
-                    "schema": {
-                        "type": "boolean"
-                    },
-                    "operators": [
-                        "eq"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "some",
-                        "*",
-                        "course",
-                        "courseId"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "some",
-                        "*",
-                        "course",
-                        "courseCode"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "some",
-                        "*",
-                        "course",
-                        "fulfillment"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "FULL",
-                            "PARTIAL"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "some",
-                        "*",
-                        "specialRequirement",
-                        "type"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "AUTHORIZATION",
-                            "PROGRESSION_COEFFICIENT"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "some",
-                        "*",
-                        "specialRequirement",
-                        "progressionCoefficient",
-                        "value"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 100
-                    },
-                    "operators": [
-                        "eq",
-                        "in",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "none",
-                        "*",
-                        "course",
-                        "courseId"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "none",
-                        "*",
-                        "course",
-                        "courseCode"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "minLength": 1
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "none",
-                        "*",
-                        "course",
-                        "fulfillment"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "FULL",
-                            "PARTIAL"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "none",
-                        "*",
-                        "specialRequirement",
-                        "type"
-                    ],
-                    "schema": {
-                        "type": "string",
-                        "enum": [
-                            "AUTHORIZATION",
-                            "PROGRESSION_COEFFICIENT"
-                        ]
-                    },
-                    "operators": [
-                        "eq",
-                        "in"
-                    ]
-                },
-                {
-                    "path": [
-                        "latestCatalogCourse",
-                        "prerequisites",
-                        "none",
-                        "*",
-                        "specialRequirement",
-                        "progressionCoefficient",
-                        "value"
-                    ],
-                    "schema": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 100
-                    },
-                    "operators": [
-                        "eq",
-                        "in",
-                        "gt",
-                        "gte",
-                        "lt",
-                        "lte"
-                    ]
                 }
             ],
             "constraints": {
                 "maxExpressions": 20,
-                "maxDepth": 8,
-                "maxParameters": 100,
-                "maxPredicates": 20
-            },
-            "collections": {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites"
-                ],
-                "quantifiers": [
-                    "some",
-                    "none"
-                ],
-                "indexed": true,
-                "sameItem": true,
-                "combination": "and"
+                "maxDepth": 3,
+                "maxParameters": 100
             }
         },
         "sort": {

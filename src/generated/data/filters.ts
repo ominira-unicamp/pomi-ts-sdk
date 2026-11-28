@@ -175,7 +175,58 @@ export const filterCapabilities = {
             },
             {
                 "path": [
-                    "catalogYear"
+                    "courseId"
+                ],
+                "schema": {
+                    "type": "integer"
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "courseCode"
+                ],
+                "schema": {
+                    "type": "string"
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "unit",
+                    "id"
+                ],
+                "schema": {
+                    "type": "integer"
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "unit",
+                    "code"
+                ],
+                "schema": {
+                    "type": "string"
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "catalogId"
                 ],
                 "schema": {
                     "type": "integer"
@@ -238,10 +289,360 @@ export const filterCapabilities = {
             },
             {
                 "path": [
+                    "catalogYear"
+                ],
+                "schema": {
+                    "type": "integer"
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte"
+                ]
+            },
+            {
+                "path": [
+                    "offeringPeriod"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "ALL_PERIODS",
+                        "ODD_PERIODS",
+                        "EVEN_PERIODS",
+                        "UNIT_DISCRETION"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "evaluation"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "GRADE_AND_ATTENDANCE",
+                        "ATTENDANCE",
+                        "CONCEPT"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "finalExam"
+                ],
+                "schema": {
+                    "type": "boolean"
+                },
+                "operators": [
+                    "eq",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "minimumAttendancePercent"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "theoreticalHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "practicalHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "laboratoryHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "guidedActivityHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "distanceHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "guidedExtensionHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "practicalExtensionHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "weeklyClassHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "workload",
+                    "classroomHours"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
                     "coordinatorId"
                 ],
                 "schema": {
                     "type": "integer"
+                },
+                "operators": [
+                    "eq",
+                    "ne",
+                    "in",
+                    "notIn",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "name"
+                ],
+                "schema": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "operators": [
+                    "contains"
+                ]
+            },
+            {
+                "path": [
+                    "syllabus"
+                ],
+                "schema": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "operators": [
+                    "contains",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "bibliography"
+                ],
+                "schema": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "operators": [
+                    "contains",
+                    "isNull"
+                ]
+            },
+            {
+                "path": [
+                    "hasPrerequisites"
+                ],
+                "schema": {
+                    "type": "boolean"
+                },
+                "operators": [
+                    "eq"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "some",
+                    "*",
+                    "course",
+                    "courseId"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
                 },
                 "operators": [
                     "eq",
@@ -250,27 +651,199 @@ export const filterCapabilities = {
             },
             {
                 "path": [
-                    "offeringPeriod"
+                    "prerequisites",
+                    "some",
+                    "*",
+                    "course",
+                    "courseCode"
                 ],
                 "schema": {
-                    "enum": [
-                        "ALL_PERIODS",
-                        "ODD_PERIODS",
-                        "EVEN_PERIODS",
-                        "UNIT_DISCRETION"
-                    ],
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1
                 },
                 "operators": [
                     "eq",
                     "in"
                 ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "some",
+                    "*",
+                    "course",
+                    "fulfillment"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "FULL",
+                        "PARTIAL"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "some",
+                    "*",
+                    "specialRequirement",
+                    "type"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "AUTHORIZATION",
+                        "PROGRESSION_COEFFICIENT"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "some",
+                    "*",
+                    "specialRequirement",
+                    "progressionCoefficient",
+                    "value"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "operators": [
+                    "eq",
+                    "in",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "none",
+                    "*",
+                    "course",
+                    "courseId"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "none",
+                    "*",
+                    "course",
+                    "courseCode"
+                ],
+                "schema": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "none",
+                    "*",
+                    "course",
+                    "fulfillment"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "FULL",
+                        "PARTIAL"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "none",
+                    "*",
+                    "specialRequirement",
+                    "type"
+                ],
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "AUTHORIZATION",
+                        "PROGRESSION_COEFFICIENT"
+                    ]
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            },
+            {
+                "path": [
+                    "prerequisites",
+                    "none",
+                    "*",
+                    "specialRequirement",
+                    "progressionCoefficient",
+                    "value"
+                ],
+                "schema": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "operators": [
+                    "eq",
+                    "in",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte"
+                ]
             }
         ],
         "constraints": {
             "maxExpressions": 20,
-            "maxDepth": 3,
-            "maxParameters": 100
+            "maxDepth": 8,
+            "maxParameters": 100,
+            "maxPredicates": 20
+        },
+        "collections": {
+            "path": [
+                "prerequisites"
+            ],
+            "quantifiers": [
+                "some",
+                "none"
+            ],
+            "indexed": true,
+            "sameItem": true,
+            "combination": "and"
         }
     },
     "listCatalogPrograms": {
@@ -787,607 +1360,12 @@ export const filterCapabilities = {
                     "eq",
                     "in"
                 ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse"
-                ],
-                "schema": {
-                    "type": "boolean"
-                },
-                "operators": [
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "catalogYear"
-                ],
-                "schema": {
-                    "type": "integer"
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "offeringPeriod"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "ALL_PERIODS",
-                        "ODD_PERIODS",
-                        "EVEN_PERIODS",
-                        "UNIT_DISCRETION"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "evaluation"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "GRADE_AND_ATTENDANCE",
-                        "ATTENDANCE",
-                        "CONCEPT"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "finalExam"
-                ],
-                "schema": {
-                    "type": "boolean"
-                },
-                "operators": [
-                    "eq",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "minimumAttendancePercent"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 100
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "theoreticalHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "practicalHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "laboratoryHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "guidedActivityHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "distanceHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "guidedExtensionHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "practicalExtensionHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "weeklyClassHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "workload",
-                    "classroomHours"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "coordinator",
-                    "id"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 1
-                },
-                "operators": [
-                    "eq",
-                    "ne",
-                    "in",
-                    "notIn",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "name"
-                ],
-                "schema": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "operators": [
-                    "contains"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "syllabus"
-                ],
-                "schema": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "operators": [
-                    "contains",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "bibliography"
-                ],
-                "schema": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "operators": [
-                    "contains",
-                    "isNull"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "hasPrerequisites"
-                ],
-                "schema": {
-                    "type": "boolean"
-                },
-                "operators": [
-                    "eq"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "some",
-                    "*",
-                    "course",
-                    "courseId"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 1
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "some",
-                    "*",
-                    "course",
-                    "courseCode"
-                ],
-                "schema": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "some",
-                    "*",
-                    "course",
-                    "fulfillment"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "FULL",
-                        "PARTIAL"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "some",
-                    "*",
-                    "specialRequirement",
-                    "type"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "AUTHORIZATION",
-                        "PROGRESSION_COEFFICIENT"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "some",
-                    "*",
-                    "specialRequirement",
-                    "progressionCoefficient",
-                    "value"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 100
-                },
-                "operators": [
-                    "eq",
-                    "in",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "none",
-                    "*",
-                    "course",
-                    "courseId"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 1
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "none",
-                    "*",
-                    "course",
-                    "courseCode"
-                ],
-                "schema": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "none",
-                    "*",
-                    "course",
-                    "fulfillment"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "FULL",
-                        "PARTIAL"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "none",
-                    "*",
-                    "specialRequirement",
-                    "type"
-                ],
-                "schema": {
-                    "type": "string",
-                    "enum": [
-                        "AUTHORIZATION",
-                        "PROGRESSION_COEFFICIENT"
-                    ]
-                },
-                "operators": [
-                    "eq",
-                    "in"
-                ]
-            },
-            {
-                "path": [
-                    "latestCatalogCourse",
-                    "prerequisites",
-                    "none",
-                    "*",
-                    "specialRequirement",
-                    "progressionCoefficient",
-                    "value"
-                ],
-                "schema": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 100
-                },
-                "operators": [
-                    "eq",
-                    "in",
-                    "gt",
-                    "gte",
-                    "lt",
-                    "lte"
-                ]
             }
         ],
         "constraints": {
             "maxExpressions": 20,
-            "maxDepth": 8,
-            "maxParameters": 100,
-            "maxPredicates": 20
-        },
-        "collections": {
-            "path": [
-                "latestCatalogCourse",
-                "prerequisites"
-            ],
-            "quantifiers": [
-                "some",
-                "none"
-            ],
-            "indexed": true,
-            "sameItem": true,
-            "combination": "and"
+            "maxDepth": 3,
+            "maxParameters": 100
         }
     },
     "listCurriculumSuggestions": {
