@@ -15,6 +15,7 @@ export const operationPaths = {
     "getCourses": (input: OperationInputs["getCourses"]) => buildOperationUrl(operationDefinitions["getCourses"], input as Record<string, unknown>),
     "getCurriculumSuggestions": (input: OperationInputs["getCurriculumSuggestions"]) => buildOperationUrl(operationDefinitions["getCurriculumSuggestions"], input as Record<string, unknown>),
     "getDailyMenus": (input: OperationInputs["getDailyMenus"]) => buildOperationUrl(operationDefinitions["getDailyMenus"], input as Record<string, unknown>),
+    "getDataRevisions": (input: OperationInputs["getDataRevisions"]) => buildOperationUrl(operationDefinitions["getDataRevisions"], input as Record<string, unknown>),
     "getDepartments": (input: OperationInputs["getDepartments"]) => buildOperationUrl(operationDefinitions["getDepartments"], input as Record<string, unknown>),
     "getExchangeNotices": (input: OperationInputs["getExchangeNotices"]) => buildOperationUrl(operationDefinitions["getExchangeNotices"], input as Record<string, unknown>),
     "getKeywords": (input: OperationInputs["getKeywords"]) => buildOperationUrl(operationDefinitions["getKeywords"], input as Record<string, unknown>),

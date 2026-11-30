@@ -216,6 +216,9 @@ export type ExchangeNoticeFile = Domain<ExchangeNoticeFileTransport>
 export type ExchangePlaceListItemTransport = components['schemas']['ExchangePlaceListItem']
 export type ExchangePlaceListItem = Domain<ExchangePlaceListItemTransport>
 
+export type DataRevisionsTransport = components['schemas']['DataRevisions']
+export type DataRevisions = Domain<DataRevisionsTransport>
+
 export type CalendarEventTransport = components['schemas']['CalendarEvent']
 export type CalendarEvent = Domain<CalendarEventTransport>
 
@@ -761,6 +764,13 @@ export const domainModelDefinitions = {
     },
     "ExchangePlaceListItem": {
         "schema": "ExchangePlaceListItem",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "DataRevisions": {
+        "schema": "DataRevisions",
         "transportFields": [],
         "identityFields": [],
         "readOnlyFields": [],

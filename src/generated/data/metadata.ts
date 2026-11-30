@@ -2723,6 +2723,187 @@ export const componentSchemas = {
             "publicName": "ExchangePlaceListItem"
         }
     },
+    "DataRevisions": {
+        "type": "object",
+        "properties": {
+            "schemaVersion": {
+                "type": "number",
+                "enum": [
+                    2
+                ]
+            },
+            "datasetEpoch": {
+                "type": "string",
+                "format": "uuid"
+            },
+            "resources": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "resource": {
+                            "type": "string",
+                            "enum": [
+                                "catalog-courses",
+                                "catalog-programs",
+                                "class-schedules",
+                                "courses",
+                                "classes"
+                            ]
+                        },
+                        "representationVersion": {
+                            "type": "string"
+                        },
+                        "scopes": {
+                            "type": "array",
+                            "items": {
+                                "oneOf": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "global"
+                                                ]
+                                            },
+                                            "revision": {
+                                                "type": "string"
+                                            },
+                                            "contentHash": {
+                                                "type": "string",
+                                                "pattern": "^[a-f0-9]{64}$"
+                                            },
+                                            "hashSchemaVersion": {
+                                                "type": "number",
+                                                "enum": [
+                                                    1
+                                                ]
+                                            },
+                                            "exists": {
+                                                "type": "boolean",
+                                                "enum": [
+                                                    true
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "revision",
+                                            "contentHash",
+                                            "hashSchemaVersion",
+                                            "exists"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "catalog"
+                                                ]
+                                            },
+                                            "catalogId": {
+                                                "type": "integer"
+                                            },
+                                            "revision": {
+                                                "type": "string",
+                                                "nullable": true
+                                            },
+                                            "contentHash": {
+                                                "type": "string",
+                                                "nullable": true,
+                                                "pattern": "^[a-f0-9]{64}$"
+                                            },
+                                            "hashSchemaVersion": {
+                                                "type": "number",
+                                                "nullable": true,
+                                                "enum": [
+                                                    1
+                                                ]
+                                            },
+                                            "exists": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "catalogId",
+                                            "revision",
+                                            "contentHash",
+                                            "hashSchemaVersion",
+                                            "exists"
+                                        ],
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "study-period"
+                                                ]
+                                            },
+                                            "studyPeriodId": {
+                                                "type": "integer"
+                                            },
+                                            "revision": {
+                                                "type": "string",
+                                                "nullable": true
+                                            },
+                                            "contentHash": {
+                                                "type": "string",
+                                                "nullable": true,
+                                                "pattern": "^[a-f0-9]{64}$"
+                                            },
+                                            "hashSchemaVersion": {
+                                                "type": "number",
+                                                "nullable": true,
+                                                "enum": [
+                                                    1
+                                                ]
+                                            },
+                                            "exists": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "type",
+                                            "studyPeriodId",
+                                            "revision",
+                                            "contentHash",
+                                            "hashSchemaVersion",
+                                            "exists"
+                                        ],
+                                        "additionalProperties": false
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": [
+                        "resource",
+                        "representationVersion",
+                        "scopes"
+                    ],
+                    "additionalProperties": false
+                }
+            }
+        },
+        "required": [
+            "schemaVersion",
+            "datasetEpoch",
+            "resources"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "DataRevisions"
+        }
+    },
     "CalendarEvent": {
         "type": "object",
         "properties": {
@@ -3284,6 +3465,13 @@ export const enumValues = {
         "CR_FORMULA",
         null
     ],
+    "DataRevisions.resources[].resource": [
+        "catalog-courses",
+        "catalog-programs",
+        "class-schedules",
+        "courses",
+        "classes"
+    ],
     "YearPeriod": [
         "SUMMER",
         "FIRST_SEMESTER",
@@ -3497,6 +3685,67 @@ export const queryCapabilities = {
     },
     "getDailyMenus": {
         "parameters": [],
+        "filter": null
+    },
+    "getDataRevisions": {
+        "parameters": [
+            {
+                "name": "resources",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "catalog-courses",
+                            "catalog-programs",
+                            "class-schedules",
+                            "courses",
+                            "classes"
+                        ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                }
+            },
+            {
+                "name": "catalogIds",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                }
+            },
+            {
+                "name": "studyPeriodIds",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                }
+            }
+        ],
         "filter": null
     },
     "getDepartments": {
