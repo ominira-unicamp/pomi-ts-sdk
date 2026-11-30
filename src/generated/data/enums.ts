@@ -13,6 +13,9 @@ export type CatalogProgramEntityShift = (typeof catalogProgramEntityShiftValues)
 export const catalogProgramEntityCreditLimitTypeValues = ["NONE", "FIXED", "CR_FORMULA", null] as const
 export type CatalogProgramEntityCreditLimitType = (typeof catalogProgramEntityCreditLimitTypeValues)[number]
 
+export const dataRevisionsResourcesArrayResourceValues = ["catalog-courses", "catalog-programs", "class-schedules", "courses", "classes"] as const
+export type DataRevisionsResourcesArrayResource = (typeof dataRevisionsResourcesArrayResourceValues)[number]
+
 export const yearPeriodValues = ["SUMMER", "FIRST_SEMESTER", "WINTER", "SECOND_SEMESTER"] as const
 export type YearPeriod = (typeof yearPeriodValues)[number]
 
@@ -34,6 +37,7 @@ export const enumValueNames = {
     "CatalogCoursePrerequisiteFulfillment": "catalogCoursePrerequisiteFulfillmentValues",
     "CatalogProgramEntity.shift": "catalogProgramEntityShiftValues",
     "CatalogProgramEntity.creditLimitType": "catalogProgramEntityCreditLimitTypeValues",
+    "DataRevisions.resources[].resource": "dataRevisionsResourcesArrayResourceValues",
     "YearPeriod": "yearPeriodValues",
     "DayOfWeek": "dayOfWeekValues",
     "MealPeriod": "mealPeriodValues",

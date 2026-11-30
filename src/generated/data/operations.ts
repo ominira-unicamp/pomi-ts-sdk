@@ -63,6 +63,9 @@ export type getCurriculumSuggestionsProblem = operations["getCurriculumSuggestio
 export type getDailyMenusInput = OperationInput<operations["getDailyMenus"]['parameters']['path'], operations["getDailyMenus"]['parameters']['query'], operations["getDailyMenus"]['parameters']['header'], RequestBodyOf<operations["getDailyMenus"]>, false>
 export type getDailyMenusOutput = import('./domain.js').DailyMenu
 export type getDailyMenusProblem = operations["getDailyMenus"]['responses'][400]['content']["application/problem+json"] | operations["getDailyMenus"]['responses'][404]['content']["application/problem+json"] | operations["getDailyMenus"]['responses'][500]['content']["application/problem+json"]
+export type getDataRevisionsInput = OperationInput<operations["getDataRevisions"]['parameters']['path'], operations["getDataRevisions"]['parameters']['query'], operations["getDataRevisions"]['parameters']['header'], RequestBodyOf<operations["getDataRevisions"]>, false>
+export type getDataRevisionsOutput = import('./domain.js').DataRevisions
+export type getDataRevisionsProblem = operations["getDataRevisions"]['responses'][400]['content']["application/problem+json"] | operations["getDataRevisions"]['responses'][500]['content']["application/problem+json"]
 export type getDepartmentsInput = OperationInput<operations["getDepartments"]['parameters']['path'], operations["getDepartments"]['parameters']['query'], operations["getDepartments"]['parameters']['header'], RequestBodyOf<operations["getDepartments"]>, false>
 export type getDepartmentsOutput = import('./domain.js').Department
 export type getDepartmentsProblem = operations["getDepartments"]['responses'][400]['content']["application/problem+json"] | operations["getDepartments"]['responses'][404]['content']["application/problem+json"] | operations["getDepartments"]['responses'][500]['content']["application/problem+json"]
@@ -189,6 +192,7 @@ export interface OperationInputs {
     getCourses: getCoursesInput
     getCurriculumSuggestions: getCurriculumSuggestionsInput
     getDailyMenus: getDailyMenusInput
+    getDataRevisions: getDataRevisionsInput
     getDepartments: getDepartmentsInput
     getExchangeNotices: getExchangeNoticesInput
     getKeywords: getKeywordsInput
@@ -242,6 +246,7 @@ export interface OperationOutputs {
     getCourses: getCoursesOutput
     getCurriculumSuggestions: getCurriculumSuggestionsOutput
     getDailyMenus: getDailyMenusOutput
+    getDataRevisions: getDataRevisionsOutput
     getDepartments: getDepartmentsOutput
     getExchangeNotices: getExchangeNoticesOutput
     getKeywords: getKeywordsOutput
@@ -295,6 +300,7 @@ export interface OperationProblems {
     getCourses: getCoursesProblem
     getCurriculumSuggestions: getCurriculumSuggestionsProblem
     getDailyMenus: getDailyMenusProblem
+    getDataRevisions: getDataRevisionsProblem
     getDepartments: getDepartmentsProblem
     getExchangeNotices: getExchangeNoticesProblem
     getKeywords: getKeywordsProblem
@@ -1630,6 +1636,138 @@ export const operationDefinitions = {
             "pathParameters": {
                 "id": "dailyMenuId"
             }
+        },
+        "pagination": null
+    },
+    "getDataRevisions": {
+        "operationId": "getDataRevisions",
+        "target": "data",
+        "method": "GET",
+        "path": "/data-revisions",
+        "authentication": "public",
+        "tags": [
+            "data-revisions"
+        ],
+        "summary": "Consultar revisão dos dados",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [],
+        "queryParameters": [
+            "resources",
+            "catalogIds",
+            "studyPeriodIds"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/DataRevisions"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "resources",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "catalog-courses",
+                                "catalog-programs",
+                                "class-schedules",
+                                "courses",
+                                "classes"
+                            ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 5
+                    }
+                },
+                {
+                    "name": "catalogIds",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "minItems": 1,
+                        "maxItems": 100
+                    }
+                },
+                {
+                    "name": "studyPeriodIds",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "minItems": 1,
+                        "maxItems": 100
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "dataRevisions",
+            "method": "get",
+            "action": "get"
         },
         "pagination": null
     },

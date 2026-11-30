@@ -220,10 +220,11 @@ const domainTypeAssertions = undefined as unknown as DomainTypeAssertions
 const sortingTypeAssertions = undefined as unknown as SortingTypeAssertions
 
 test('generates separate operational manifests for Data and App', () => {
-  assert.equal(Object.keys(dataOperations).length, 50)
+  assert.equal(Object.keys(dataOperations).length, 51)
   assert.equal(Object.keys(appOperations).length, 112)
   assert.equal('putGroupBanner' in appOperations, false)
   assert.equal('deleteGroupBanner' in appOperations, false)
+  assert.equal(dataOperations.getDataRevisions.authentication, 'public')
   assert.equal(dataOperations.listCourses.target, 'data')
   assert.equal(dataOperations.listCourses.authentication, 'public')
   assert.equal(appOperations.listUserAbsences.target, 'app')
@@ -232,7 +233,7 @@ test('generates separate operational manifests for Data and App', () => {
   assert.equal(sdkManifest.app.operationDefinitions, appOperations)
   assert.equal(
     Object.values(dataOperations).filter((operation) => operation.sdk).length,
-    50,
+    51,
   )
   assert.equal(
     Object.values(appOperations).filter((operation) => operation.sdk).length,

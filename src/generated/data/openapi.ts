@@ -628,6 +628,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/data-revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+
+        get: operations["getDataRevisions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/calendar": {
         parameters: {
             query?: never;
@@ -1372,6 +1389,45 @@ export interface components {
         ExchangePlaceListItem: {
             id: number;
             name: string;
+        };
+        DataRevisions: {
+
+            schemaVersion: 2;
+
+            datasetEpoch: string;
+            resources: {
+
+                resource: "catalog-courses" | "catalog-programs" | "class-schedules" | "courses" | "classes";
+                representationVersion: string;
+                scopes: ({
+
+                    type: "global";
+                    revision: string;
+                    contentHash: string;
+
+                    hashSchemaVersion: 1;
+
+                    exists: true;
+                } | {
+
+                    type: "catalog";
+                    catalogId: number;
+                    revision: string | null;
+                    contentHash: string | null;
+
+                    hashSchemaVersion: 1 | null;
+                    exists: boolean;
+                } | {
+
+                    type: "study-period";
+                    studyPeriodId: number;
+                    revision: string | null;
+                    contentHash: string | null;
+
+                    hashSchemaVersion: 1 | null;
+                    exists: boolean;
+                })[];
+            }[];
         };
         CalendarEvent: {
             id: number;
@@ -3858,6 +3914,48 @@ export interface operations {
                         total: number;
                         links: components["schemas"]["PaginationLinks"];
                     };
+                };
+            };
+
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["InvalidRequestProblem"];
+                };
+            };
+
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ServerErrorProblem"];
+                };
+            };
+        };
+    };
+    getDataRevisions: {
+        parameters: {
+            query?: {
+                resources?: ("catalog-courses" | "catalog-programs" | "class-schedules" | "courses" | "classes")[];
+                catalogIds?: number[];
+                studyPeriodIds?: number[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataRevisions"];
                 };
             };
 

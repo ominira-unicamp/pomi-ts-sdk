@@ -29,6 +29,7 @@ export function bindOperations(execute: ExecuteOperation): OperationApi {
         getCourses: (input, context) => execute("getCourses", input, context),
         getCurriculumSuggestions: (input, context) => execute("getCurriculumSuggestions", input, context),
         getDailyMenus: (input, context) => execute("getDailyMenus", input, context),
+        getDataRevisions: (input, context) => execute("getDataRevisions", input, context),
         getDepartments: (input, context) => execute("getDepartments", input, context),
         getExchangeNotices: (input, context) => execute("getExchangeNotices", input, context),
         getKeywords: (input, context) => execute("getKeywords", input, context),
