@@ -134,7 +134,7 @@ type DomainTypeAssertions = [
     >
   >,
   Assert<Equal<listUserPeopleOutput['data'][number], UserPublicPerson>>,
-  AssertFalse<unknown extends PlanningGuide['curriculum'] ? true : false>,
+  AssertFalse<unknown extends PlanningGuide['customCurriculumId'] ? true : false>,
   AssertFalse<'_paths' extends keyof Course ? true : false>,
   AssertFalse<'_paths' extends keyof ClassSchedule ? true : false>,
   AssertFalse<'_paths' extends keyof BlockSet ? true : false>,
@@ -147,7 +147,7 @@ type DomainTypeAssertions = [
   Assert<
     Equal<
       PlanningGuide['mode'],
-      'NONE' | 'PROGRAM' | 'CURRICULUM'
+      'NONE' | 'PROGRAM' | 'CUSTOM_CURRICULUM'
     >
   >,
   Assert<
@@ -253,8 +253,27 @@ test('program guide supports no additional language', () => {
     catalogProgramId: 42,
     catalogProgramVariantId: 7,
     languageId: null,
+    suggestionId: null,
   }
   assert.equal(program.languageId, null)
+})
+
+test('planning guide updates preserve omitted configuration and allow empty selected modes', () => {
+  const modeOnly: AppComponents['schemas']['UpdatePeriodPlanningInput'] = {
+    guide: { mode: 'PROGRAM' },
+  }
+  const clear: AppComponents['schemas']['UpdatePeriodPlanningInput'] = {
+    guide: { customCurriculumId: null, program: null, manualCourseIds: [] },
+  }
+  const empty: PlanningGuide = {
+    mode: 'CUSTOM_CURRICULUM',
+    customCurriculumId: null,
+    program: null,
+    manualCourseIds: [],
+  }
+  assert.deepEqual(modeOnly.guide, { mode: 'PROGRAM' })
+  assert.equal(clear.guide?.customCurriculumId, null)
+  assert.equal(empty.customCurriculumId, null)
 })
 
 test('generates type-checked resources and explicit operation bindings', () => {

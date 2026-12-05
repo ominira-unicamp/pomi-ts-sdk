@@ -30,18 +30,6 @@ export type Page<T> = {
 export type DomainComponentSchemaName = keyof components['schemas']
 export type Component<Name extends DomainComponentSchemaName> = Domain<components['schemas'][Name]>
 
-export type SavedCurriculumPlanningGuideTransport = components['schemas']['SavedCurriculumPlanningGuide']
-export type SavedCurriculumPlanningGuide = Domain<SavedCurriculumPlanningGuideTransport>
-
-export type SavedCurriculumPlanningGuideDetailsTransport = components['schemas']['SavedCurriculumPlanningGuideDetails']
-export type SavedCurriculumPlanningGuideDetails = Domain<SavedCurriculumPlanningGuideDetailsTransport>
-
-export type SuggestionCurriculumPlanningGuideTransport = components['schemas']['SuggestionCurriculumPlanningGuide']
-export type SuggestionCurriculumPlanningGuide = Domain<SuggestionCurriculumPlanningGuideTransport>
-
-export type SuggestionCurriculumPlanningGuideDetailsTransport = components['schemas']['SuggestionCurriculumPlanningGuideDetails']
-export type SuggestionCurriculumPlanningGuideDetails = Domain<SuggestionCurriculumPlanningGuideDetailsTransport>
-
 export type PageProfessorEvaluationSummariesTransport = components['schemas']['PageProfessorEvaluationSummaries']
 export type PageProfessorEvaluationSummaries = Domain<PageProfessorEvaluationSummariesTransport>
 
@@ -95,9 +83,6 @@ export type PeriodPlanning = Domain<PeriodPlanningTransport>
 
 export type PlanningGuideTransport = components['schemas']['PlanningGuide']
 export type PlanningGuide = Domain<PlanningGuideTransport>
-
-export type CurriculumPlanningGuideDetailsTransport = components['schemas']['CurriculumPlanningGuideDetails']
-export type CurriculumPlanningGuideDetails = Domain<CurriculumPlanningGuideDetailsTransport>
 
 export type ProgramPlanningGuideDetailsTransport = components['schemas']['ProgramPlanningGuideDetails']
 export type ProgramPlanningGuideDetails = Domain<ProgramPlanningGuideDetailsTransport>
@@ -222,34 +207,6 @@ export type UserInterest = Domain<UserInterestTransport>
 
 
 export const domainModelDefinitions = {
-    "SavedCurriculumPlanningGuide": {
-        "schema": "SavedCurriculumPlanningGuide",
-        "transportFields": [],
-        "identityFields": [],
-        "readOnlyFields": [],
-        "relations": {}
-    },
-    "SavedCurriculumPlanningGuideDetails": {
-        "schema": "SavedCurriculumPlanningGuideDetails",
-        "transportFields": [],
-        "identityFields": [],
-        "readOnlyFields": [],
-        "relations": {}
-    },
-    "SuggestionCurriculumPlanningGuide": {
-        "schema": "SuggestionCurriculumPlanningGuide",
-        "transportFields": [],
-        "identityFields": [],
-        "readOnlyFields": [],
-        "relations": {}
-    },
-    "SuggestionCurriculumPlanningGuideDetails": {
-        "schema": "SuggestionCurriculumPlanningGuideDetails",
-        "transportFields": [],
-        "identityFields": [],
-        "readOnlyFields": [],
-        "relations": {}
-    },
     "PageProfessorEvaluationSummaries": {
         "schema": "PageProfessorEvaluationSummaries",
         "transportFields": [],
@@ -394,11 +351,6 @@ export const domainModelDefinitions = {
                 "resource": "studyPeriods",
                 "cardinality": "one"
             },
-            "curriculumId": {
-                "resource": "curriculums",
-                "cardinality": "one",
-                "nullable": true
-            },
             "classes": {
                 "resource": "classes",
                 "cardinality": "many"
@@ -407,13 +359,6 @@ export const domainModelDefinitions = {
     },
     "PlanningGuide": {
         "schema": "PlanningGuide",
-        "transportFields": [],
-        "identityFields": [],
-        "readOnlyFields": [],
-        "relations": {}
-    },
-    "CurriculumPlanningGuideDetails": {
-        "schema": "CurriculumPlanningGuideDetails",
         "transportFields": [],
         "identityFields": [],
         "readOnlyFields": [],

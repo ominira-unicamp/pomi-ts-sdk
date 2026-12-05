@@ -1347,38 +1347,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        SavedCurriculumPlanningGuide: {
-
-            source: "SAVED";
-            saved: components["schemas"]["SavedCurriculumPlanningGuideDetails"];
-        };
-        SavedCurriculumPlanningGuideDetails: {
-            curriculumId: number;
-        };
-        SuggestionCurriculumPlanningGuide: {
-
-            source: "SUGGESTION";
-            suggestion: components["schemas"]["SuggestionCurriculumPlanningGuideDetails"];
-        };
-        SuggestionCurriculumPlanningGuideDetails: {
-            suggestionId: number;
-            catalogProgramId: number;
-        };
-        SavedCurriculumPlanningGuideInput: {
-
-            source: "SAVED";
-            saved: {
-                curriculumId: number;
-            };
-        };
-        SuggestionCurriculumPlanningGuideInput: {
-
-            source: "SUGGESTION";
-            suggestion: {
-                suggestionId: number;
-                catalogProgramId: number;
-            };
-        };
         InvalidRequestProblem: {
 
             type: "urn:pomi:problem:invalid-request";
@@ -1750,7 +1718,6 @@ export interface components {
             studyPeriodId: number;
             studyPeriodYear: number;
             studyPeriodYearPeriod: components["schemas"]["YearPeriod"];
-            curriculumId: number | null;
             visibility: components["schemas"]["PlanningVisibility"];
 
             shareId: string;
@@ -1767,16 +1734,16 @@ export interface components {
         PlanningVisibility: "PRIVATE" | "FRIENDS" | "PUBLIC";
         PlanningGuide: {
 
-            mode: "NONE" | "PROGRAM" | "CURRICULUM";
-            manualCourseIds: number[];
-            curriculum: components["schemas"]["CurriculumPlanningGuideDetails"];
+            mode: "NONE" | "PROGRAM" | "CUSTOM_CURRICULUM";
+            customCurriculumId: number | null;
             program: components["schemas"]["ProgramPlanningGuideDetails"];
+            manualCourseIds: number[];
         };
-        CurriculumPlanningGuideDetails: (components["schemas"]["SavedCurriculumPlanningGuide"] | components["schemas"]["SuggestionCurriculumPlanningGuide"]) | null;
         ProgramPlanningGuideDetails: {
             catalogProgramId: number;
             catalogProgramVariantId: number;
             languageId: number | null;
+            suggestionId: number | null;
         } | null;
         PeriodPlanningClass: {
             id: number;
@@ -1829,25 +1796,34 @@ export interface components {
         };
         PlanningGuideInput: {
 
-            mode: "NONE" | "PROGRAM" | "CURRICULUM";
-            manualCourseIds: number[];
-            curriculum?: (components["schemas"]["SavedCurriculumPlanningGuideInput"] | components["schemas"]["SuggestionCurriculumPlanningGuideInput"]) | null;
+            mode: "NONE" | "PROGRAM" | "CUSTOM_CURRICULUM";
+            customCurriculumId?: number | null;
             program?: components["schemas"]["ProgramPlanningGuideInputDetails"];
+
+            manualCourseIds: number[];
         };
         ProgramPlanningGuideInputDetails: {
             catalogProgramId: number;
             catalogProgramVariantId: number;
             languageId: number | null;
+            suggestionId: number | null;
         } | null;
         UpdatePeriodPlanningInput: {
             name?: string;
             visibility?: components["schemas"]["PlanningVisibility"];
-            guide?: components["schemas"]["PlanningGuideInput"];
+            guide?: components["schemas"]["PlanningGuidePatch"];
             classes?: {
                 set?: number[];
                 add?: number[];
                 remove?: number[];
             };
+        };
+        PlanningGuidePatch: {
+
+            mode?: "NONE" | "PROGRAM" | "CUSTOM_CURRICULUM";
+            customCurriculumId?: number | null;
+            program?: components["schemas"]["ProgramPlanningGuideInputDetails"];
+            manualCourseIds?: number[];
         };
         SharedPeriodPlanningPage: {
             data: components["schemas"]["SharedPeriodPlanning"][];

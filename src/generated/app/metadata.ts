@@ -1,152 +1,4 @@
 export const componentSchemas = {
-    "SavedCurriculumPlanningGuide": {
-        "type": "object",
-        "properties": {
-            "source": {
-                "type": "string",
-                "enum": [
-                    "SAVED"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            },
-            "saved": {
-                "$ref": "#/components/schemas/SavedCurriculumPlanningGuideDetails"
-            }
-        },
-        "required": [
-            "source",
-            "saved"
-        ],
-        "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "SavedCurriculumPlanningGuide"
-        }
-    },
-    "SavedCurriculumPlanningGuideDetails": {
-        "type": "object",
-        "properties": {
-            "curriculumId": {
-                "type": "integer"
-            }
-        },
-        "required": [
-            "curriculumId"
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "SavedCurriculumPlanningGuideDetails"
-        }
-    },
-    "SuggestionCurriculumPlanningGuide": {
-        "type": "object",
-        "properties": {
-            "source": {
-                "type": "string",
-                "enum": [
-                    "SUGGESTION"
-                ],
-                "description": "discriminator enum property added by openapi-typescript"
-            },
-            "suggestion": {
-                "$ref": "#/components/schemas/SuggestionCurriculumPlanningGuideDetails"
-            }
-        },
-        "required": [
-            "source",
-            "suggestion"
-        ],
-        "x-pomi-schema": {
-            "kind": "variant",
-            "publicName": "SuggestionCurriculumPlanningGuide"
-        }
-    },
-    "SuggestionCurriculumPlanningGuideDetails": {
-        "type": "object",
-        "properties": {
-            "suggestionId": {
-                "type": "integer"
-            },
-            "catalogProgramId": {
-                "type": "integer"
-            }
-        },
-        "required": [
-            "suggestionId",
-            "catalogProgramId"
-        ],
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "SuggestionCurriculumPlanningGuideDetails"
-        }
-    },
-    "SavedCurriculumPlanningGuideInput": {
-        "type": "object",
-        "properties": {
-            "source": {
-                "type": "string",
-                "enum": [
-                    "SAVED"
-                ]
-            },
-            "saved": {
-                "type": "object",
-                "properties": {
-                    "curriculumId": {
-                        "type": "integer"
-                    }
-                },
-                "required": [
-                    "curriculumId"
-                ],
-                "additionalProperties": false
-            }
-        },
-        "required": [
-            "source",
-            "saved"
-        ],
-        "additionalProperties": false,
-        "x-pomi-schema": {
-            "kind": "input",
-            "publicName": "SavedCurriculumPlanningGuideInput"
-        }
-    },
-    "SuggestionCurriculumPlanningGuideInput": {
-        "type": "object",
-        "properties": {
-            "source": {
-                "type": "string",
-                "enum": [
-                    "SUGGESTION"
-                ]
-            },
-            "suggestion": {
-                "type": "object",
-                "properties": {
-                    "suggestionId": {
-                        "type": "integer"
-                    },
-                    "catalogProgramId": {
-                        "type": "integer"
-                    }
-                },
-                "required": [
-                    "suggestionId",
-                    "catalogProgramId"
-                ],
-                "additionalProperties": false
-            }
-        },
-        "required": [
-            "source",
-            "suggestion"
-        ],
-        "additionalProperties": false,
-        "x-pomi-schema": {
-            "kind": "input",
-            "publicName": "SuggestionCurriculumPlanningGuideInput"
-        }
-    },
     "InvalidRequestProblem": {
         "type": "object",
         "properties": {
@@ -1850,10 +1702,6 @@ export const componentSchemas = {
             "studyPeriodYearPeriod": {
                 "$ref": "#/components/schemas/YearPeriod"
             },
-            "curriculumId": {
-                "type": "integer",
-                "nullable": true
-            },
             "visibility": {
                 "$ref": "#/components/schemas/PlanningVisibility"
             },
@@ -1886,7 +1734,6 @@ export const componentSchemas = {
             "studyPeriodId",
             "studyPeriodYear",
             "studyPeriodYearPeriod",
-            "curriculumId",
             "visibility",
             "shareId",
             "guide",
@@ -1909,11 +1756,6 @@ export const componentSchemas = {
                 "studyPeriodId": {
                     "resource": "studyPeriods",
                     "cardinality": "one"
-                },
-                "curriculumId": {
-                    "resource": "curriculums",
-                    "cardinality": "one",
-                    "nullable": true
                 },
                 "classes": {
                     "resource": "classes",
@@ -1955,55 +1797,34 @@ export const componentSchemas = {
                 "enum": [
                     "NONE",
                     "PROGRAM",
-                    "CURRICULUM"
+                    "CUSTOM_CURRICULUM"
                 ]
+            },
+            "customCurriculumId": {
+                "type": "integer",
+                "nullable": true
+            },
+            "program": {
+                "$ref": "#/components/schemas/ProgramPlanningGuideDetails"
             },
             "manualCourseIds": {
                 "type": "array",
                 "items": {
                     "type": "integer"
                 }
-            },
-            "curriculum": {
-                "$ref": "#/components/schemas/CurriculumPlanningGuideDetails"
-            },
-            "program": {
-                "$ref": "#/components/schemas/ProgramPlanningGuideDetails"
             }
         },
         "required": [
             "mode",
-            "manualCourseIds",
-            "curriculum",
-            "program"
+            "customCurriculumId",
+            "program",
+            "manualCourseIds"
         ],
+        "additionalProperties": false,
         "x-pomi-schema": {
             "kind": "value-object",
             "publicName": "PlanningGuide"
         }
-    },
-    "CurriculumPlanningGuideDetails": {
-        "type": "object",
-        "discriminator": {
-            "propertyName": "source",
-            "mapping": {
-                "SAVED": "#/components/schemas/SavedCurriculumPlanningGuide",
-                "SUGGESTION": "#/components/schemas/SuggestionCurriculumPlanningGuide"
-            }
-        },
-        "x-pomi-schema": {
-            "kind": "value-object",
-            "publicName": "CurriculumPlanningGuideDetails"
-        },
-        "nullable": true,
-        "oneOf": [
-            {
-                "$ref": "#/components/schemas/SavedCurriculumPlanningGuide"
-            },
-            {
-                "$ref": "#/components/schemas/SuggestionCurriculumPlanningGuide"
-            }
-        ]
     },
     "ProgramPlanningGuideDetails": {
         "type": "object",
@@ -2018,13 +1839,19 @@ export const componentSchemas = {
             "languageId": {
                 "type": "integer",
                 "nullable": true
+            },
+            "suggestionId": {
+                "type": "integer",
+                "nullable": true
             }
         },
         "required": [
             "catalogProgramId",
             "catalogProgramVariantId",
-            "languageId"
+            "languageId",
+            "suggestionId"
         ],
+        "additionalProperties": false,
         "x-pomi-schema": {
             "kind": "value-object",
             "publicName": "ProgramPlanningGuideDetails"
@@ -2277,34 +2104,26 @@ export const componentSchemas = {
                 "enum": [
                     "NONE",
                     "PROGRAM",
-                    "CURRICULUM"
+                    "CUSTOM_CURRICULUM"
                 ]
+            },
+            "customCurriculumId": {
+                "type": "integer",
+                "nullable": true
+            },
+            "program": {
+                "$ref": "#/components/schemas/ProgramPlanningGuideInputDetails"
             },
             "manualCourseIds": {
                 "type": "array",
                 "items": {
                     "type": "integer"
-                }
-            },
-            "curriculum": {
-                "type": "object",
-                "nullable": true,
-                "oneOf": [
-                    {
-                        "$ref": "#/components/schemas/SavedCurriculumPlanningGuideInput"
-                    },
-                    {
-                        "$ref": "#/components/schemas/SuggestionCurriculumPlanningGuideInput"
-                    }
-                ]
-            },
-            "program": {
-                "$ref": "#/components/schemas/ProgramPlanningGuideInputDetails"
+                },
+                "default": []
             }
         },
         "required": [
-            "mode",
-            "manualCourseIds"
+            "mode"
         ],
         "additionalProperties": false,
         "x-pomi-schema": {
@@ -2325,12 +2144,17 @@ export const componentSchemas = {
             "languageId": {
                 "type": "integer",
                 "nullable": true
+            },
+            "suggestionId": {
+                "type": "integer",
+                "nullable": true
             }
         },
         "required": [
             "catalogProgramId",
             "catalogProgramVariantId",
-            "languageId"
+            "languageId",
+            "suggestionId"
         ],
         "additionalProperties": false,
         "x-pomi-schema": {
@@ -2349,7 +2173,7 @@ export const componentSchemas = {
                 "$ref": "#/components/schemas/PlanningVisibility"
             },
             "guide": {
-                "$ref": "#/components/schemas/PlanningGuideInput"
+                "$ref": "#/components/schemas/PlanningGuidePatch"
             },
             "classes": {
                 "type": "object",
@@ -2379,6 +2203,37 @@ export const componentSchemas = {
         "x-pomi-schema": {
             "kind": "input",
             "publicName": "UpdatePeriodPlanningInput"
+        }
+    },
+    "PlanningGuidePatch": {
+        "type": "object",
+        "properties": {
+            "mode": {
+                "type": "string",
+                "enum": [
+                    "NONE",
+                    "PROGRAM",
+                    "CUSTOM_CURRICULUM"
+                ]
+            },
+            "customCurriculumId": {
+                "type": "integer",
+                "nullable": true
+            },
+            "program": {
+                "$ref": "#/components/schemas/ProgramPlanningGuideInputDetails"
+            },
+            "manualCourseIds": {
+                "type": "array",
+                "items": {
+                    "type": "integer"
+                }
+            }
+        },
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "input",
+            "publicName": "PlanningGuidePatch"
         }
     },
     "SharedPeriodPlanningPage": {
@@ -5680,7 +5535,7 @@ export const enumValues = {
     "PlanningGuide.mode": [
         "NONE",
         "PROGRAM",
-        "CURRICULUM"
+        "CUSTOM_CURRICULUM"
     ],
     "DayOfWeek": [
         "MONDAY",
@@ -5694,7 +5549,12 @@ export const enumValues = {
     "PlanningGuideInput.mode": [
         "NONE",
         "PROGRAM",
-        "CURRICULUM"
+        "CUSTOM_CURRICULUM"
+    ],
+    "PlanningGuidePatch.mode": [
+        "NONE",
+        "PROGRAM",
+        "CUSTOM_CURRICULUM"
     ],
     "SharedPlanningVisibility": [
         "FRIENDS",
