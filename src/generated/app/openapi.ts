@@ -2450,8 +2450,7 @@ export interface components {
         StudentEntity: {
             id: number;
             userId: number;
-            ra: string;
-            name: string;
+            ra: string | null;
             programId: number | null;
             specializationId: number | null;
             catalogId: number | null;
@@ -2474,8 +2473,6 @@ export interface components {
             }[];
         };
         CreateStudentBody: {
-            ra: string;
-            name: string;
             programId?: number | null;
             specializationId?: number | null;
             catalogId?: number | null;
@@ -2483,8 +2480,6 @@ export interface components {
             languageId?: number | null;
         };
         PatchStudentBody: {
-            ra?: string;
-            name?: string;
             programId?: number | null;
             specializationId?: number | null;
             catalogId?: number | null;
@@ -8442,9 +8437,7 @@ export interface operations {
 
         requestBody: {
             content: {
-                "application/json": {
-                    confirmationRa: string;
-                };
+                "application/json": Record<string, never>;
             };
         };
         responses: {
@@ -8471,15 +8464,6 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ResourceNotFoundProblem"];
-                };
-            };
-
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["InvalidStudentProfileProblem"];
                 };
             };
 

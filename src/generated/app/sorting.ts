@@ -157,7 +157,6 @@ export const sortCapabilities = {
         "fields": [
             "id",
             "ra",
-            "name",
             "entryYear"
         ],
         "default": "id:asc"

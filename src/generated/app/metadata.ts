@@ -5262,10 +5262,8 @@ export const componentSchemas = {
             },
             "ra": {
                 "type": "string",
+                "nullable": true,
                 "pattern": "^\\d{6}$"
-            },
-            "name": {
-                "type": "string"
             },
             "programId": {
                 "type": "integer",
@@ -5294,7 +5292,6 @@ export const componentSchemas = {
             "id",
             "userId",
             "ra",
-            "name",
             "programId",
             "specializationId",
             "catalogId",
@@ -5381,13 +5378,6 @@ export const componentSchemas = {
     "CreateStudentBody": {
         "type": "object",
         "properties": {
-            "ra": {
-                "type": "string",
-                "pattern": "^\\d{6}$"
-            },
-            "name": {
-                "type": "string"
-            },
             "programId": {
                 "type": "integer",
                 "nullable": true
@@ -5411,10 +5401,6 @@ export const componentSchemas = {
                 "nullable": true
             }
         },
-        "required": [
-            "ra",
-            "name"
-        ],
         "additionalProperties": false,
         "x-pomi-schema": {
             "kind": "input",
@@ -5424,13 +5410,6 @@ export const componentSchemas = {
     "PatchStudentBody": {
         "type": "object",
         "properties": {
-            "ra": {
-                "type": "string",
-                "pattern": "^\\d{6}$"
-            },
-            "name": {
-                "type": "string"
-            },
             "programId": {
                 "type": "integer",
                 "nullable": true
@@ -7832,7 +7811,6 @@ export const queryCapabilities = {
             "fields": [
                 "id",
                 "ra",
-                "name",
                 "entryYear"
             ],
             "default": "id:asc"

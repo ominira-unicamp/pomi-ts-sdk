@@ -116,7 +116,7 @@ export type deleteStudentCourseAttemptsOutput = void
 export type deleteStudentCourseAttemptsProblem = operations["deleteStudentCourseAttempts"]['responses'][400]['content']["application/problem+json"] | operations["deleteStudentCourseAttempts"]['responses'][404]['content']["application/problem+json"] | operations["deleteStudentCourseAttempts"]['responses'][500]['content']["application/problem+json"]
 export type deleteStudentsInput = OperationInput<operations["deleteStudents"]['parameters']['path'], operations["deleteStudents"]['parameters']['query'], operations["deleteStudents"]['parameters']['header'], RequestBodyOf<operations["deleteStudents"]>, true>
 export type deleteStudentsOutput = void
-export type deleteStudentsProblem = operations["deleteStudents"]['responses'][400]['content']["application/problem+json"] | operations["deleteStudents"]['responses'][404]['content']["application/problem+json"] | operations["deleteStudents"]['responses'][422]['content']["application/problem+json"] | operations["deleteStudents"]['responses'][500]['content']["application/problem+json"]
+export type deleteStudentsProblem = operations["deleteStudents"]['responses'][400]['content']["application/problem+json"] | operations["deleteStudents"]['responses'][404]['content']["application/problem+json"] | operations["deleteStudents"]['responses'][500]['content']["application/problem+json"]
 export type deleteTagInput = OperationInput<operations["deleteTag"]['parameters']['path'], operations["deleteTag"]['parameters']['query'], operations["deleteTag"]['parameters']['header'], RequestBodyOf<operations["deleteTag"]>, false>
 export type deleteTagOutput = void
 export type deleteTagProblem = operations["deleteTag"]['responses'][400]['content']["application/problem+json"] | operations["deleteTag"]['responses'][404]['content']["application/problem+json"] | operations["deleteTag"]['responses'][409]['content']["application/problem+json"] | operations["deleteTag"]['responses'][500]['content']["application/problem+json"]
@@ -255,7 +255,7 @@ export type listPublicSharedPeriodPlansProblem = operations["listPublicSharedPer
 export type listStudentCourseAttemptsInput = OperationInput<operations["listStudentCourseAttempts"]['parameters']['path'], SortQuery<operations["listStudentCourseAttempts"]['parameters']['query'], "createdAt" | "updatedAt" | "courseCode" | "status" | "grade">, operations["listStudentCourseAttempts"]['parameters']['header'], RequestBodyOf<operations["listStudentCourseAttempts"]>, false>
 export type listStudentCourseAttemptsOutput = import('./domain.js').Page<import('./domain.js').StudentCourseAttempt>
 export type listStudentCourseAttemptsProblem = operations["listStudentCourseAttempts"]['responses'][400]['content']["application/problem+json"] | operations["listStudentCourseAttempts"]['responses'][500]['content']["application/problem+json"]
-export type listStudentsInput = OperationInput<operations["listStudents"]['parameters']['path'], SortQuery<operations["listStudents"]['parameters']['query'], "id" | "ra" | "name" | "entryYear">, operations["listStudents"]['parameters']['header'], RequestBodyOf<operations["listStudents"]>, false>
+export type listStudentsInput = OperationInput<operations["listStudents"]['parameters']['path'], SortQuery<operations["listStudents"]['parameters']['query'], "id" | "ra" | "entryYear">, operations["listStudents"]['parameters']['header'], RequestBodyOf<operations["listStudents"]>, false>
 export type listStudentsOutput = import('./domain.js').Page<import('./domain.js').Student>
 export type listStudentsProblem = operations["listStudents"]['responses'][400]['content']["application/problem+json"] | operations["listStudents"]['responses'][500]['content']["application/problem+json"]
 export type listTagCoursesInput = OperationInput<operations["listTagCourses"]['parameters']['path'], SortQuery<operations["listTagCourses"]['parameters']['query'], "code" | "name" | "credits">, operations["listTagCourses"]['parameters']['header'], RequestBodyOf<operations["listTagCourses"]>, false>
@@ -4071,15 +4071,7 @@ export const operationDefinitions = {
             "contentType": "application/json",
             "schema": {
                 "type": "object",
-                "properties": {
-                    "confirmationRa": {
-                        "type": "string",
-                        "pattern": "^\\d{6}$"
-                    }
-                },
-                "required": [
-                    "confirmationRa"
-                ],
+                "properties": {},
                 "additionalProperties": false
             }
         },
@@ -4118,21 +4110,6 @@ export const operationDefinitions = {
                 ],
                 "problemTypes": [
                     "urn:pomi:problem:resource-not-found"
-                ]
-            },
-            {
-                "status": 422,
-                "success": false,
-                "contents": [
-                    {
-                        "contentType": "application/problem+json",
-                        "schema": {
-                            "$ref": "#/components/schemas/InvalidStudentProfileProblem"
-                        }
-                    }
-                ],
-                "problemTypes": [
-                    "urn:pomi:problem:invalid-student-profile"
                 ]
             },
             {
@@ -10585,7 +10562,6 @@ export const operationDefinitions = {
                 "fields": [
                     "id",
                     "ra",
-                    "name",
                     "entryYear"
                 ],
                 "default": "id:asc"

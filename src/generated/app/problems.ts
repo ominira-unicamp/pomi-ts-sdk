@@ -304,8 +304,7 @@ export const operationProblemTypes = {
     ],
     "deleteStudents": [
         "urn:pomi:problem:invalid-request",
-        "urn:pomi:problem:resource-not-found",
-        "urn:pomi:problem:invalid-student-profile"
+        "urn:pomi:problem:resource-not-found"
     ],
     "deleteTag": [
         "urn:pomi:problem:invalid-request",
