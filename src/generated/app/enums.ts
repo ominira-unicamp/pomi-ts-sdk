@@ -34,7 +34,13 @@ export type CourseEvaluationMode = (typeof courseEvaluationModeValues)[number]
 export const studentCourseAttemptStatusValues = ["ENROLLED", "DROPPED", "APPROVED", "FAILED_BY_GRADE", "APPROVED_BY_ATTENDANCE", "APPROVED_BY_PROFICIENCY", "FAILED_BY_ATTENDANCE", "SUFFICIENT", "INSUFFICIENT"] as const
 export type StudentCourseAttemptStatus = (typeof studentCourseAttemptStatusValues)[number]
 
-export const historyCourseStatusValues = ["ENROLLED", "APPROVED", "APPROVED_BY_ATTENDANCE", "APPROVED_BY_PROFICIENCY", "DROPPED", "FAILED_BY_ATTENDANCE", "SUFFICIENT"] as const
+export const academicOccurrenceOriginValues = ["UNKNOWN", "REGULAR", "PROFICIENCY", "CREDIT_TRANSFER"] as const
+export type AcademicOccurrenceOrigin = (typeof academicOccurrenceOriginValues)[number]
+
+export const studentHistoryImportBodySemestersArrayCoursesArrayOriginValues = ["UNKNOWN", "REGULAR", "PROFICIENCY", "CREDIT_TRANSFER"] as const
+export type StudentHistoryImportBodySemestersArrayCoursesArrayOrigin = (typeof studentHistoryImportBodySemestersArrayCoursesArrayOriginValues)[number]
+
+export const historyCourseStatusValues = ["ENROLLED", "APPROVED", "APPROVED_BY_ATTENDANCE", "APPROVED_BY_PROFICIENCY", "DROPPED", "FAILED_BY_ATTENDANCE", "SUFFICIENT", "INSUFFICIENT", "FAILED_BY_GRADE"] as const
 export type HistoryCourseStatus = (typeof historyCourseStatusValues)[number]
 
 export const studentProfileVisibilityValues = ["PRIVATE", "FRIENDS", "PUBLIC"] as const
@@ -89,6 +95,8 @@ export const enumValueNames = {
     "SharedPlanningVisibility": "sharedPlanningVisibilityValues",
     "CourseEvaluationMode": "courseEvaluationModeValues",
     "StudentCourseAttemptStatus": "studentCourseAttemptStatusValues",
+    "AcademicOccurrenceOrigin": "academicOccurrenceOriginValues",
+    "StudentHistoryImportBody.semesters[].courses[].origin": "studentHistoryImportBodySemestersArrayCoursesArrayOriginValues",
     "HistoryCourseStatus": "historyCourseStatusValues",
     "StudentProfileVisibility": "studentProfileVisibilityValues",
     "UserFriendshipStatus": "userFriendshipStatusValues",

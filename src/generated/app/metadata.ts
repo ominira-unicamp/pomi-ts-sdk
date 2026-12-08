@@ -2378,8 +2378,7 @@ export const componentSchemas = {
                 "type": "integer"
             },
             "studyPeriodId": {
-                "type": "integer",
-                "nullable": true
+                "type": "integer"
             },
             "classId": {
                 "type": "integer",
@@ -2394,6 +2393,12 @@ export const componentSchemas = {
             "grade": {
                 "type": "number",
                 "nullable": true
+            },
+            "origin": {
+                "$ref": "#/components/schemas/AcademicOccurrenceOrigin"
+            },
+            "isFromOtherAdmission": {
+                "type": "boolean"
             },
             "createdAt": {
                 "type": "string",
@@ -2422,6 +2427,8 @@ export const componentSchemas = {
             "evaluationMode",
             "status",
             "grade",
+            "origin",
+            "isFromOtherAdmission",
             "createdAt",
             "updatedAt",
             "course",
@@ -2442,8 +2449,7 @@ export const componentSchemas = {
                 },
                 "studyPeriod": {
                     "resource": "studyPeriods",
-                    "cardinality": "one",
-                    "nullable": true
+                    "cardinality": "one"
                 },
                 "class": {
                     "resource": "classes",
@@ -2481,6 +2487,19 @@ export const componentSchemas = {
         "x-pomi-schema": {
             "kind": "value-object",
             "publicName": "StudentCourseAttemptStatus"
+        }
+    },
+    "AcademicOccurrenceOrigin": {
+        "type": "string",
+        "enum": [
+            "UNKNOWN",
+            "REGULAR",
+            "PROFICIENCY",
+            "CREDIT_TRANSFER"
+        ],
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "AcademicOccurrenceOrigin"
         }
     },
     "CourseAttemptCourse": {
@@ -2529,7 +2548,6 @@ export const componentSchemas = {
     },
     "CourseAttemptStudyPeriod": {
         "type": "object",
-        "nullable": true,
         "properties": {
             "id": {
                 "type": "integer"
@@ -2730,6 +2748,12 @@ export const componentSchemas = {
                 "nullable": true,
                 "minimum": 0,
                 "maximum": 10
+            },
+            "origin": {
+                "$ref": "#/components/schemas/AcademicOccurrenceOrigin"
+            },
+            "isFromOtherAdmission": {
+                "type": "boolean"
             }
         },
         "required": [
@@ -2764,6 +2788,12 @@ export const componentSchemas = {
                 "nullable": true,
                 "minimum": 0,
                 "maximum": 10
+            },
+            "origin": {
+                "$ref": "#/components/schemas/AcademicOccurrenceOrigin"
+            },
+            "isFromOtherAdmission": {
+                "type": "boolean"
             }
         },
         "additionalProperties": false,
@@ -2971,6 +3001,15 @@ export const componentSchemas = {
                                         "nullable": true,
                                         "minimum": 0
                                     },
+                                    "origin": {
+                                        "type": "string",
+                                        "enum": [
+                                            "UNKNOWN",
+                                            "REGULAR",
+                                            "PROFICIENCY",
+                                            "CREDIT_TRANSFER"
+                                        ]
+                                    },
                                     "status": {
                                         "$ref": "#/components/schemas/HistoryCourseStatus"
                                     }
@@ -3016,7 +3055,9 @@ export const componentSchemas = {
             "APPROVED_BY_PROFICIENCY",
             "DROPPED",
             "FAILED_BY_ATTENDANCE",
-            "SUFFICIENT"
+            "SUFFICIENT",
+            "INSUFFICIENT",
+            "FAILED_BY_GRADE"
         ],
         "x-pomi-schema": {
             "kind": "value-object",
@@ -5555,6 +5596,18 @@ export const enumValues = {
         "SUFFICIENT",
         "INSUFFICIENT"
     ],
+    "AcademicOccurrenceOrigin": [
+        "UNKNOWN",
+        "REGULAR",
+        "PROFICIENCY",
+        "CREDIT_TRANSFER"
+    ],
+    "StudentHistoryImportBody.semesters[].courses[].origin": [
+        "UNKNOWN",
+        "REGULAR",
+        "PROFICIENCY",
+        "CREDIT_TRANSFER"
+    ],
     "HistoryCourseStatus": [
         "ENROLLED",
         "APPROVED",
@@ -5562,7 +5615,9 @@ export const enumValues = {
         "APPROVED_BY_PROFICIENCY",
         "DROPPED",
         "FAILED_BY_ATTENDANCE",
-        "SUFFICIENT"
+        "SUFFICIENT",
+        "INSUFFICIENT",
+        "FAILED_BY_GRADE"
     ],
     "StudentProfileVisibility": [
         "PRIVATE",

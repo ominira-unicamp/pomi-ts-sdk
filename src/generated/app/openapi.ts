@@ -1858,11 +1858,13 @@ export interface components {
             id: number;
             userId: number;
             courseId: number;
-            studyPeriodId: number | null;
+            studyPeriodId: number;
             classId: number | null;
             evaluationMode: components["schemas"]["CourseEvaluationMode"];
             status: components["schemas"]["StudentCourseAttemptStatus"];
             grade: number | null;
+            origin: components["schemas"]["AcademicOccurrenceOrigin"];
+            isFromOtherAdmission: boolean;
 
             createdAt: string;
 
@@ -1875,6 +1877,8 @@ export interface components {
         CourseEvaluationMode: "GRADE_AND_ATTENDANCE" | "ATTENDANCE" | "CONCEPT";
 
         StudentCourseAttemptStatus: "ENROLLED" | "DROPPED" | "APPROVED" | "FAILED_BY_GRADE" | "APPROVED_BY_ATTENDANCE" | "APPROVED_BY_PROFICIENCY" | "FAILED_BY_ATTENDANCE" | "SUFFICIENT" | "INSUFFICIENT";
+
+        AcademicOccurrenceOrigin: "UNKNOWN" | "REGULAR" | "PROFICIENCY" | "CREDIT_TRANSFER";
         CourseAttemptCourse: {
             id: number;
             code: string;
@@ -1889,7 +1893,7 @@ export interface components {
             id: number;
             year: number;
             yearPeriod: components["schemas"]["YearPeriod"];
-        } | null;
+        };
         CourseAttemptClass: {
             id: number;
             code: string;
@@ -1931,6 +1935,8 @@ export interface components {
             evaluationMode?: components["schemas"]["CourseEvaluationMode"];
             status: components["schemas"]["StudentCourseAttemptStatus"];
             grade?: number | null;
+            origin?: components["schemas"]["AcademicOccurrenceOrigin"];
+            isFromOtherAdmission?: boolean;
         };
         UpdateStudentCourseAttemptInput: {
             studyPeriodId?: number | null;
@@ -1938,6 +1944,8 @@ export interface components {
             evaluationMode?: components["schemas"]["CourseEvaluationMode"];
             status?: components["schemas"]["StudentCourseAttemptStatus"];
             grade?: number | null;
+            origin?: components["schemas"]["AcademicOccurrenceOrigin"];
+            isFromOtherAdmission?: boolean;
         };
         StudentHistoryImportSummary: {
             created: number;
@@ -1983,12 +1991,14 @@ export interface components {
                     grade: number | null;
                     workloadHours: number | null;
                     credits: number | null;
+
+                    origin?: "UNKNOWN" | "REGULAR" | "PROFICIENCY" | "CREDIT_TRANSFER";
                     status: components["schemas"]["HistoryCourseStatus"];
                 }[];
             }[];
         };
 
-        HistoryCourseStatus: "ENROLLED" | "APPROVED" | "APPROVED_BY_ATTENDANCE" | "APPROVED_BY_PROFICIENCY" | "DROPPED" | "FAILED_BY_ATTENDANCE" | "SUFFICIENT";
+        HistoryCourseStatus: "ENROLLED" | "APPROVED" | "APPROVED_BY_ATTENDANCE" | "APPROVED_BY_PROFICIENCY" | "DROPPED" | "FAILED_BY_ATTENDANCE" | "SUFFICIENT" | "INSUFFICIENT" | "FAILED_BY_GRADE";
         StudentAbsence: {
             id: number;
             studentCourseAttemptId: number;

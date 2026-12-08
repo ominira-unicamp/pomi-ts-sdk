@@ -427,8 +427,7 @@ export const domainModelDefinitions = {
             },
             "studyPeriod": {
                 "resource": "studyPeriods",
-                "cardinality": "one",
-                "nullable": true
+                "cardinality": "one"
             },
             "class": {
                 "resource": "classes",
