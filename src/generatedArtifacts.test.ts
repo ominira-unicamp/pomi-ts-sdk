@@ -381,7 +381,6 @@ test('generates canonical domain models independently from operation envelopes',
       studyPeriod: {
         resource: 'studyPeriods',
         cardinality: 'one',
-        nullable: true,
       },
       class: { resource: 'classes', cardinality: 'one', nullable: true },
     },

@@ -1932,7 +1932,6 @@ export interface components {
             courseId: number;
             studyPeriodId?: number | null;
             classId?: number | null;
-            evaluationMode?: components["schemas"]["CourseEvaluationMode"];
             status: components["schemas"]["StudentCourseAttemptStatus"];
             grade?: number | null;
             origin?: components["schemas"]["AcademicOccurrenceOrigin"];
@@ -1941,7 +1940,6 @@ export interface components {
         UpdateStudentCourseAttemptInput: {
             studyPeriodId?: number | null;
             classId?: number | null;
-            evaluationMode?: components["schemas"]["CourseEvaluationMode"];
             status?: components["schemas"]["StudentCourseAttemptStatus"];
             grade?: number | null;
             origin?: components["schemas"]["AcademicOccurrenceOrigin"];

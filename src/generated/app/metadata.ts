@@ -2737,9 +2737,6 @@ export const componentSchemas = {
                 "type": "integer",
                 "nullable": true
             },
-            "evaluationMode": {
-                "$ref": "#/components/schemas/CourseEvaluationMode"
-            },
             "status": {
                 "$ref": "#/components/schemas/StudentCourseAttemptStatus"
             },
@@ -2776,9 +2773,6 @@ export const componentSchemas = {
             "classId": {
                 "type": "integer",
                 "nullable": true
-            },
-            "evaluationMode": {
-                "$ref": "#/components/schemas/CourseEvaluationMode"
             },
             "status": {
                 "$ref": "#/components/schemas/StudentCourseAttemptStatus"
