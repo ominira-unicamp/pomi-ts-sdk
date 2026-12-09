@@ -6485,6 +6485,7 @@ export const operationDefinitions = {
         "queryParameters": [
             "page",
             "pageSize",
+            "includeInactive",
             "filter",
             "sort"
         ],
@@ -6583,6 +6584,27 @@ export const operationDefinitions = {
                         "minimum": 1,
                         "default": 20,
                         "description": "Number of items per page."
+                    }
+                },
+                {
+                    "name": "includeInactive",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "true",
+                                    "false"
+                                ]
+                            }
+                        ]
                     }
                 },
                 {

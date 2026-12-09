@@ -1446,6 +1446,7 @@ export interface components {
         ClassEntity: {
             id: number;
             code: string;
+            isActive: boolean;
             reservationPrograms: {
                 id: number;
                 code: number;
@@ -1467,6 +1468,7 @@ export interface components {
 
         YearPeriod: "SUMMER" | "FIRST_SEMESTER" | "WINTER" | "SECOND_SEMESTER";
         ClassScheduleEntity: {
+            isActive: boolean;
             id: number;
             dayOfWeek: components["schemas"]["DayOfWeek"];
             start: string;
@@ -4315,6 +4317,7 @@ export interface operations {
                 page?: number;
 
                 pageSize?: number;
+                includeInactive?: boolean | ("true" | "false");
 
                 filter?: {
                     classCode?: string | {

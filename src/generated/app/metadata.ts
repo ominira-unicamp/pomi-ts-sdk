@@ -1860,6 +1860,9 @@ export const componentSchemas = {
     "PeriodPlanningClass": {
         "type": "object",
         "properties": {
+            "isActive": {
+                "type": "boolean"
+            },
             "id": {
                 "type": "integer"
             },
@@ -1912,6 +1915,7 @@ export const componentSchemas = {
             }
         },
         "required": [
+            "isActive",
             "id",
             "code",
             "reservationPrograms",
@@ -2573,6 +2577,9 @@ export const componentSchemas = {
         "type": "object",
         "nullable": true,
         "properties": {
+            "isActive": {
+                "type": "boolean"
+            },
             "id": {
                 "type": "integer"
             },
@@ -2599,6 +2606,7 @@ export const componentSchemas = {
             }
         },
         "required": [
+            "isActive",
             "id",
             "code",
             "professors"

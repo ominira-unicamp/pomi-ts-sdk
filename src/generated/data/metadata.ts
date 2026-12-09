@@ -3006,6 +3006,9 @@ export const componentSchemas = {
             "code": {
                 "type": "string"
             },
+            "isActive": {
+                "type": "boolean"
+            },
             "reservationPrograms": {
                 "type": "array",
                 "items": {
@@ -3081,6 +3084,7 @@ export const componentSchemas = {
         "required": [
             "id",
             "code",
+            "isActive",
             "reservationPrograms",
             "courseId",
             "studyPeriodId",
@@ -3117,6 +3121,9 @@ export const componentSchemas = {
     "ClassScheduleEntity": {
         "type": "object",
         "properties": {
+            "isActive": {
+                "type": "boolean"
+            },
             "id": {
                 "type": "integer"
             },
@@ -3166,6 +3173,7 @@ export const componentSchemas = {
             }
         },
         "required": [
+            "isActive",
             "id",
             "dayOfWeek",
             "start",
@@ -6933,6 +6941,27 @@ export const queryCapabilities = {
                     "minimum": 1,
                     "default": 20,
                     "description": "Number of items per page."
+                }
+            },
+            {
+                "name": "includeInactive",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "anyOf": [
+                        {
+                            "type": "boolean"
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "true",
+                                "false"
+                            ]
+                        }
+                    ]
                 }
             },
             {

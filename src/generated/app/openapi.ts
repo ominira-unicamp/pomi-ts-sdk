@@ -1746,6 +1746,7 @@ export interface components {
             suggestionId: number | null;
         } | null;
         PeriodPlanningClass: {
+            isActive: boolean;
             id: number;
             code: string;
             reservationPrograms: {
@@ -1895,6 +1896,7 @@ export interface components {
             yearPeriod: components["schemas"]["YearPeriod"];
         };
         CourseAttemptClass: {
+            isActive: boolean;
             id: number;
             code: string;
             professors: {
