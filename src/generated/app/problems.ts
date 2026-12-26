@@ -189,6 +189,12 @@ export const operationProblemTypes = {
     "completeWelcome": [
         "urn:pomi:problem:invalid-request"
     ],
+    "confirmUserFeedbackMessage": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
+    ],
     "createAuthIdentity": [
         "urn:pomi:problem:invalid-request"
     ],
@@ -200,6 +206,12 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:reference-not-found",
         "urn:pomi:problem:invalid-curriculum"
+    ],
+    "createFeedbackMessage": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
     ],
     "createFeedbackReport": [
         "urn:pomi:problem:invalid-request",
@@ -254,6 +266,12 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:unique-constraint-conflict",
         "urn:pomi:problem:reference-not-found"
+    ],
+    "createUserFeedbackMessage": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
     ],
     "createUserFeedbackReport": [
         "urn:pomi:problem:invalid-request",
@@ -343,6 +361,12 @@ export const operationProblemTypes = {
     "getExchangeNoticeSubscription": [
         "urn:pomi:problem:invalid-request"
     ],
+    "getFeedbackReport": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
+    ],
     "getGroup": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
@@ -391,6 +415,12 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "getUserFeedbackReport": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
+    ],
     "getUserGroupMembership": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
@@ -432,6 +462,12 @@ export const operationProblemTypes = {
     ],
     "listCurriculums": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "listFeedbackMessages": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
     ],
     "listFeedbackReports": [
         "urn:pomi:problem:invalid-request"
@@ -489,6 +525,12 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "listUserFeedbackMessages": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
+    ],
     "listUserFeedbackReports": [
         "urn:pomi:problem:invalid-request"
     ],
@@ -506,6 +548,18 @@ export const operationProblemTypes = {
     ],
     "listUserSharedPeriodPlans": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "markFeedbackRead": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
+    ],
+    "markUserFeedbackRead": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:invalid-feedback-report",
+        "urn:pomi:problem:feedback-rate-limit"
     ],
     "publishGroupEvent": [
         "urn:pomi:problem:invalid-request",

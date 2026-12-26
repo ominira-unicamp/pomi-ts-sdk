@@ -159,6 +159,18 @@ export type FeedbackAcademicResourceTargetDetails = Domain<FeedbackAcademicResou
 export type FeedbackReportTransport = components['schemas']['FeedbackReport']
 export type FeedbackReport = Domain<FeedbackReportTransport>
 
+export type FeedbackConversationSummaryTransport = components['schemas']['FeedbackConversationSummary']
+export type FeedbackConversationSummary = Domain<FeedbackConversationSummaryTransport>
+
+export type NullableFeedbackMessageTransport = components['schemas']['NullableFeedbackMessage']
+export type NullableFeedbackMessage = Domain<NullableFeedbackMessageTransport>
+
+export type FeedbackReportDetailTransport = components['schemas']['FeedbackReportDetail']
+export type FeedbackReportDetail = Domain<FeedbackReportDetailTransport>
+
+export type FeedbackMessageTransport = components['schemas']['FeedbackMessage']
+export type FeedbackMessage = Domain<FeedbackMessageTransport>
+
 export type GroupTransport = components['schemas']['Group']
 export type Group = Domain<GroupTransport>
 
@@ -585,6 +597,38 @@ export const domainModelDefinitions = {
     },
     "FeedbackReport": {
         "schema": "FeedbackReport",
+        "transportFields": [],
+        "identityFields": [
+            "id"
+        ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "FeedbackConversationSummary": {
+        "schema": "FeedbackConversationSummary",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "NullableFeedbackMessage": {
+        "schema": "NullableFeedbackMessage",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "FeedbackReportDetail": {
+        "schema": "FeedbackReportDetail",
+        "transportFields": [],
+        "identityFields": [
+            "id"
+        ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "FeedbackMessage": {
+        "schema": "FeedbackMessage",
         "transportFields": [],
         "identityFields": [
             "id"

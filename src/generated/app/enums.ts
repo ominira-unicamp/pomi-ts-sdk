@@ -64,6 +64,27 @@ export type FeedbackAcademicResourceType = (typeof feedbackAcademicResourceTypeV
 export const feedbackStatusValues = ["OPEN", "IN_PROGRESS", "CLOSED"] as const
 export type FeedbackStatus = (typeof feedbackStatusValues)[number]
 
+export const feedbackConversationSummaryPendingActionValues = ["REPLY", "CONFIRM", null] as const
+export type FeedbackConversationSummaryPendingAction = (typeof feedbackConversationSummaryPendingActionValues)[number]
+
+export const nullableFeedbackMessageAuthorValues = ["USER", "TEAM"] as const
+export type NullableFeedbackMessageAuthor = (typeof nullableFeedbackMessageAuthorValues)[number]
+
+export const nullableFeedbackMessageRequestedActionValues = ["REPLY", "CONFIRM", null] as const
+export type NullableFeedbackMessageRequestedAction = (typeof nullableFeedbackMessageRequestedActionValues)[number]
+
+export const nullableFeedbackMessageEmailStatusValues = ["PENDING", "SENT", "FAILED", "NO_RECIPIENT", null] as const
+export type NullableFeedbackMessageEmailStatus = (typeof nullableFeedbackMessageEmailStatusValues)[number]
+
+export const feedbackMessageAuthorValues = ["USER", "TEAM"] as const
+export type FeedbackMessageAuthor = (typeof feedbackMessageAuthorValues)[number]
+
+export const feedbackMessageRequestedActionValues = ["REPLY", "CONFIRM", null] as const
+export type FeedbackMessageRequestedAction = (typeof feedbackMessageRequestedActionValues)[number]
+
+export const feedbackMessageEmailStatusValues = ["PENDING", "SENT", "FAILED", "NO_RECIPIENT", null] as const
+export type FeedbackMessageEmailStatus = (typeof feedbackMessageEmailStatusValues)[number]
+
 export const groupStatusValues = ["ACTIVE", "ARCHIVED"] as const
 export type GroupStatus = (typeof groupStatusValues)[number]
 
@@ -105,6 +126,13 @@ export const enumValueNames = {
     "FeedbackFeatureKey": "feedbackFeatureKeyValues",
     "FeedbackAcademicResourceType": "feedbackAcademicResourceTypeValues",
     "FeedbackStatus": "feedbackStatusValues",
+    "FeedbackConversationSummary.pendingAction": "feedbackConversationSummaryPendingActionValues",
+    "NullableFeedbackMessage.author": "nullableFeedbackMessageAuthorValues",
+    "NullableFeedbackMessage.requestedAction": "nullableFeedbackMessageRequestedActionValues",
+    "NullableFeedbackMessage.emailStatus": "nullableFeedbackMessageEmailStatusValues",
+    "FeedbackMessage.author": "feedbackMessageAuthorValues",
+    "FeedbackMessage.requestedAction": "feedbackMessageRequestedActionValues",
+    "FeedbackMessage.emailStatus": "feedbackMessageEmailStatusValues",
     "Group.status": "groupStatusValues",
     "OwnGroupMembership.permissions[]": "ownGroupMembershipPermissionsArrayValues",
     "ManagedGroupMembership.permissions[]": "managedGroupMembershipPermissionsArrayValues",

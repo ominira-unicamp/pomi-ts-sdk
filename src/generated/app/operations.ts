@@ -42,6 +42,9 @@ export type cancelGroupEventProblem = operations["cancelGroupEvent"]['responses'
 export type completeWelcomeInput = OperationInput<operations["completeWelcome"]['parameters']['path'], operations["completeWelcome"]['parameters']['query'], operations["completeWelcome"]['parameters']['header'], RequestBodyOf<operations["completeWelcome"]>, false>
 export type completeWelcomeOutput = import('./domain.js').CurrentUser
 export type completeWelcomeProblem = operations["completeWelcome"]['responses'][400]['content']["application/problem+json"] | operations["completeWelcome"]['responses'][500]['content']["application/problem+json"]
+export type confirmUserFeedbackMessageInput = OperationInput<operations["confirmUserFeedbackMessage"]['parameters']['path'], operations["confirmUserFeedbackMessage"]['parameters']['query'], operations["confirmUserFeedbackMessage"]['parameters']['header'], RequestBodyOf<operations["confirmUserFeedbackMessage"]>, false>
+export type confirmUserFeedbackMessageOutput = import('./domain.js').FeedbackMessage
+export type confirmUserFeedbackMessageProblem = operations["confirmUserFeedbackMessage"]['responses'][400]['content']["application/problem+json"] | operations["confirmUserFeedbackMessage"]['responses'][404]['content']["application/problem+json"] | operations["confirmUserFeedbackMessage"]['responses'][422]['content']["application/problem+json"] | operations["confirmUserFeedbackMessage"]['responses'][429]['content']["application/problem+json"] | operations["confirmUserFeedbackMessage"]['responses'][500]['content']["application/problem+json"]
 export type createAuthIdentityInput = OperationInput<operations["createAuthIdentity"]['parameters']['path'], operations["createAuthIdentity"]['parameters']['query'], operations["createAuthIdentity"]['parameters']['header'], RequestBodyOf<operations["createAuthIdentity"]>, true>
 export type createAuthIdentityOutput = import('./domain.js').AuthIdentity
 export type createAuthIdentityProblem = operations["createAuthIdentity"]['responses'][400]['content']["application/problem+json"] | operations["createAuthIdentity"]['responses'][500]['content']["application/problem+json"]
@@ -51,6 +54,9 @@ export type createCategoryProblem = operations["createCategory"]['responses'][40
 export type createCurriculumsInput = OperationInput<operations["createCurriculums"]['parameters']['path'], operations["createCurriculums"]['parameters']['query'], operations["createCurriculums"]['parameters']['header'], RequestBodyOf<operations["createCurriculums"]>, true>
 export type createCurriculumsOutput = import('./domain.js').Curriculum
 export type createCurriculumsProblem = operations["createCurriculums"]['responses'][400]['content']["application/problem+json"] | operations["createCurriculums"]['responses'][422]['content']["application/problem+json"] | operations["createCurriculums"]['responses'][500]['content']["application/problem+json"]
+export type createFeedbackMessageInput = OperationInput<operations["createFeedbackMessage"]['parameters']['path'], operations["createFeedbackMessage"]['parameters']['query'], operations["createFeedbackMessage"]['parameters']['header'], RequestBodyOf<operations["createFeedbackMessage"]>, true>
+export type createFeedbackMessageOutput = import('./domain.js').FeedbackMessage
+export type createFeedbackMessageProblem = operations["createFeedbackMessage"]['responses'][400]['content']["application/problem+json"] | operations["createFeedbackMessage"]['responses'][404]['content']["application/problem+json"] | operations["createFeedbackMessage"]['responses'][422]['content']["application/problem+json"] | operations["createFeedbackMessage"]['responses'][429]['content']["application/problem+json"] | operations["createFeedbackMessage"]['responses'][500]['content']["application/problem+json"]
 export type createFeedbackReportInput = OperationInput<operations["createFeedbackReport"]['parameters']['path'], operations["createFeedbackReport"]['parameters']['query'], operations["createFeedbackReport"]['parameters']['header'], RequestBodyOf<operations["createFeedbackReport"]>, true>
 export type createFeedbackReportOutput = import('./domain.js').FeedbackReportAccepted
 export type createFeedbackReportProblem = operations["createFeedbackReport"]['responses'][400]['content']["application/problem+json"] | operations["createFeedbackReport"]['responses'][404]['content']["application/problem+json"] | operations["createFeedbackReport"]['responses'][422]['content']["application/problem+json"] | operations["createFeedbackReport"]['responses'][429]['content']["application/problem+json"] | operations["createFeedbackReport"]['responses'][500]['content']["application/problem+json"]
@@ -84,6 +90,9 @@ export type createStudentsProblem = operations["createStudents"]['responses'][40
 export type createTagInput = OperationInput<operations["createTag"]['parameters']['path'], operations["createTag"]['parameters']['query'], operations["createTag"]['parameters']['header'], RequestBodyOf<operations["createTag"]>, true>
 export type createTagOutput = import('./domain.js').Tag
 export type createTagProblem = operations["createTag"]['responses'][400]['content']["application/problem+json"] | operations["createTag"]['responses'][409]['content']["application/problem+json"] | operations["createTag"]['responses'][422]['content']["application/problem+json"] | operations["createTag"]['responses'][500]['content']["application/problem+json"]
+export type createUserFeedbackMessageInput = OperationInput<operations["createUserFeedbackMessage"]['parameters']['path'], operations["createUserFeedbackMessage"]['parameters']['query'], operations["createUserFeedbackMessage"]['parameters']['header'], RequestBodyOf<operations["createUserFeedbackMessage"]>, true>
+export type createUserFeedbackMessageOutput = import('./domain.js').FeedbackMessage
+export type createUserFeedbackMessageProblem = operations["createUserFeedbackMessage"]['responses'][400]['content']["application/problem+json"] | operations["createUserFeedbackMessage"]['responses'][404]['content']["application/problem+json"] | operations["createUserFeedbackMessage"]['responses'][422]['content']["application/problem+json"] | operations["createUserFeedbackMessage"]['responses'][429]['content']["application/problem+json"] | operations["createUserFeedbackMessage"]['responses'][500]['content']["application/problem+json"]
 export type createUserFeedbackReportInput = OperationInput<operations["createUserFeedbackReport"]['parameters']['path'], operations["createUserFeedbackReport"]['parameters']['query'], operations["createUserFeedbackReport"]['parameters']['header'], RequestBodyOf<operations["createUserFeedbackReport"]>, true>
 export type createUserFeedbackReportOutput = import('./domain.js').FeedbackReportAccepted
 export type createUserFeedbackReportProblem = operations["createUserFeedbackReport"]['responses'][400]['content']["application/problem+json"] | operations["createUserFeedbackReport"]['responses'][404]['content']["application/problem+json"] | operations["createUserFeedbackReport"]['responses'][422]['content']["application/problem+json"] | operations["createUserFeedbackReport"]['responses'][500]['content']["application/problem+json"]
@@ -144,6 +153,9 @@ export type getCurriculumsProblem = operations["getCurriculums"]['responses'][40
 export type getExchangeNoticeSubscriptionInput = OperationInput<operations["getExchangeNoticeSubscription"]['parameters']['path'], operations["getExchangeNoticeSubscription"]['parameters']['query'], operations["getExchangeNoticeSubscription"]['parameters']['header'], RequestBodyOf<operations["getExchangeNoticeSubscription"]>, false>
 export type getExchangeNoticeSubscriptionOutput = import('./domain.js').ExchangeNoticeSubscription
 export type getExchangeNoticeSubscriptionProblem = operations["getExchangeNoticeSubscription"]['responses'][400]['content']["application/problem+json"] | operations["getExchangeNoticeSubscription"]['responses'][500]['content']["application/problem+json"]
+export type getFeedbackReportInput = OperationInput<operations["getFeedbackReport"]['parameters']['path'], operations["getFeedbackReport"]['parameters']['query'], operations["getFeedbackReport"]['parameters']['header'], RequestBodyOf<operations["getFeedbackReport"]>, false>
+export type getFeedbackReportOutput = import('./domain.js').FeedbackReportDetail
+export type getFeedbackReportProblem = operations["getFeedbackReport"]['responses'][400]['content']["application/problem+json"] | operations["getFeedbackReport"]['responses'][404]['content']["application/problem+json"] | operations["getFeedbackReport"]['responses'][422]['content']["application/problem+json"] | operations["getFeedbackReport"]['responses'][429]['content']["application/problem+json"] | operations["getFeedbackReport"]['responses'][500]['content']["application/problem+json"]
 export type getGroupInput = OperationInput<operations["getGroup"]['parameters']['path'], operations["getGroup"]['parameters']['query'], operations["getGroup"]['parameters']['header'], RequestBodyOf<operations["getGroup"]>, false>
 export type getGroupOutput = import('./domain.js').Group
 export type getGroupProblem = operations["getGroup"]['responses'][400]['content']["application/problem+json"] | operations["getGroup"]['responses'][404]['content']["application/problem+json"] | operations["getGroup"]['responses'][500]['content']["application/problem+json"]
@@ -177,6 +189,9 @@ export type getTagProblem = operations["getTag"]['responses'][400]['content']["a
 export type getUserInput = OperationInput<operations["getUser"]['parameters']['path'], operations["getUser"]['parameters']['query'], operations["getUser"]['parameters']['header'], RequestBodyOf<operations["getUser"]>, false>
 export type getUserOutput = import('./domain.js').User
 export type getUserProblem = operations["getUser"]['responses'][400]['content']["application/problem+json"] | operations["getUser"]['responses'][404]['content']["application/problem+json"] | operations["getUser"]['responses'][500]['content']["application/problem+json"]
+export type getUserFeedbackReportInput = OperationInput<operations["getUserFeedbackReport"]['parameters']['path'], operations["getUserFeedbackReport"]['parameters']['query'], operations["getUserFeedbackReport"]['parameters']['header'], RequestBodyOf<operations["getUserFeedbackReport"]>, false>
+export type getUserFeedbackReportOutput = import('./domain.js').FeedbackReportDetail
+export type getUserFeedbackReportProblem = operations["getUserFeedbackReport"]['responses'][400]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][404]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][422]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][429]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][500]['content']["application/problem+json"]
 export type getUserGroupMembershipInput = OperationInput<operations["getUserGroupMembership"]['parameters']['path'], operations["getUserGroupMembership"]['parameters']['query'], operations["getUserGroupMembership"]['parameters']['header'], RequestBodyOf<operations["getUserGroupMembership"]>, false>
 export type getUserGroupMembershipOutput = import('./domain.js').OwnGroupMembership
 export type getUserGroupMembershipProblem = operations["getUserGroupMembership"]['responses'][400]['content']["application/problem+json"] | operations["getUserGroupMembership"]['responses'][404]['content']["application/problem+json"] | operations["getUserGroupMembership"]['responses'][500]['content']["application/problem+json"]
@@ -213,6 +228,9 @@ export type listCourseTagsProblem = operations["listCourseTags"]['responses'][40
 export type listCurriculumsInput = OperationInput<operations["listCurriculums"]['parameters']['path'], SortQuery<operations["listCurriculums"]['parameters']['query'], "isFavorite" | "updatedAt" | "name">, operations["listCurriculums"]['parameters']['header'], RequestBodyOf<operations["listCurriculums"]>, false>
 export type listCurriculumsOutput = import('./domain.js').Page<import('./domain.js').CurriculumSummary>
 export type listCurriculumsProblem = operations["listCurriculums"]['responses'][400]['content']["application/problem+json"] | operations["listCurriculums"]['responses'][500]['content']["application/problem+json"]
+export type listFeedbackMessagesInput = OperationInput<operations["listFeedbackMessages"]['parameters']['path'], SortQuery<operations["listFeedbackMessages"]['parameters']['query'], "sequence">, operations["listFeedbackMessages"]['parameters']['header'], RequestBodyOf<operations["listFeedbackMessages"]>, false>
+export type listFeedbackMessagesOutput = import('./domain.js').Page<import('./domain.js').FeedbackMessage>
+export type listFeedbackMessagesProblem = operations["listFeedbackMessages"]['responses'][400]['content']["application/problem+json"] | operations["listFeedbackMessages"]['responses'][404]['content']["application/problem+json"] | operations["listFeedbackMessages"]['responses'][422]['content']["application/problem+json"] | operations["listFeedbackMessages"]['responses'][429]['content']["application/problem+json"] | operations["listFeedbackMessages"]['responses'][500]['content']["application/problem+json"]
 export type listFeedbackReportsInput = OperationInput<operations["listFeedbackReports"]['parameters']['path'], SortQuery<operations["listFeedbackReports"]['parameters']['query'], "createdAt" | "updatedAt" | "status" | "kind" | "title">, operations["listFeedbackReports"]['parameters']['header'], RequestBodyOf<operations["listFeedbackReports"]>, false>
 export type listFeedbackReportsOutput = import('./domain.js').Page<import('./domain.js').FeedbackReport>
 export type listFeedbackReportsProblem = operations["listFeedbackReports"]['responses'][400]['content']["application/problem+json"] | operations["listFeedbackReports"]['responses'][500]['content']["application/problem+json"]
@@ -267,6 +285,9 @@ export type listTagsProblem = operations["listTags"]['responses'][400]['content'
 export type listUserAbsencesInput = OperationInput<operations["listUserAbsences"]['parameters']['path'], SortQuery<operations["listUserAbsences"]['parameters']['query'], "date" | "courseCode" | "classCode" | "start" | "createdAt">, operations["listUserAbsences"]['parameters']['header'], RequestBodyOf<operations["listUserAbsences"]>, false>
 export type listUserAbsencesOutput = import('./domain.js').Page<import('./domain.js').StudentAbsence>
 export type listUserAbsencesProblem = operations["listUserAbsences"]['responses'][400]['content']["application/problem+json"] | operations["listUserAbsences"]['responses'][404]['content']["application/problem+json"] | operations["listUserAbsences"]['responses'][500]['content']["application/problem+json"]
+export type listUserFeedbackMessagesInput = OperationInput<operations["listUserFeedbackMessages"]['parameters']['path'], SortQuery<operations["listUserFeedbackMessages"]['parameters']['query'], "sequence">, operations["listUserFeedbackMessages"]['parameters']['header'], RequestBodyOf<operations["listUserFeedbackMessages"]>, false>
+export type listUserFeedbackMessagesOutput = import('./domain.js').Page<import('./domain.js').FeedbackMessage>
+export type listUserFeedbackMessagesProblem = operations["listUserFeedbackMessages"]['responses'][400]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][404]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][422]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][429]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][500]['content']["application/problem+json"]
 export type listUserFeedbackReportsInput = OperationInput<operations["listUserFeedbackReports"]['parameters']['path'], SortQuery<operations["listUserFeedbackReports"]['parameters']['query'], "createdAt" | "updatedAt" | "status" | "kind" | "title">, operations["listUserFeedbackReports"]['parameters']['header'], RequestBodyOf<operations["listUserFeedbackReports"]>, false>
 export type listUserFeedbackReportsOutput = import('./domain.js').Page<import('./domain.js').FeedbackReport>
 export type listUserFeedbackReportsProblem = operations["listUserFeedbackReports"]['responses'][400]['content']["application/problem+json"] | operations["listUserFeedbackReports"]['responses'][500]['content']["application/problem+json"]
@@ -285,6 +306,12 @@ export type listUserPeopleProblem = operations["listUserPeople"]['responses'][40
 export type listUserSharedPeriodPlansInput = OperationInput<operations["listUserSharedPeriodPlans"]['parameters']['path'], SortQuery<operations["listUserSharedPeriodPlans"]['parameters']['query'], "updatedAt" | "name" | "studyPeriodYear">, operations["listUserSharedPeriodPlans"]['parameters']['header'], RequestBodyOf<operations["listUserSharedPeriodPlans"]>, false>
 export type listUserSharedPeriodPlansOutput = import('./domain.js').Page<import('./domain.js').SharedPeriodPlanning>
 export type listUserSharedPeriodPlansProblem = operations["listUserSharedPeriodPlans"]['responses'][400]['content']["application/problem+json"] | operations["listUserSharedPeriodPlans"]['responses'][500]['content']["application/problem+json"]
+export type markFeedbackReadInput = OperationInput<operations["markFeedbackRead"]['parameters']['path'], operations["markFeedbackRead"]['parameters']['query'], operations["markFeedbackRead"]['parameters']['header'], RequestBodyOf<operations["markFeedbackRead"]>, true>
+export type markFeedbackReadOutput = void
+export type markFeedbackReadProblem = operations["markFeedbackRead"]['responses'][400]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][404]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][422]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][429]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][500]['content']["application/problem+json"]
+export type markUserFeedbackReadInput = OperationInput<operations["markUserFeedbackRead"]['parameters']['path'], operations["markUserFeedbackRead"]['parameters']['query'], operations["markUserFeedbackRead"]['parameters']['header'], RequestBodyOf<operations["markUserFeedbackRead"]>, true>
+export type markUserFeedbackReadOutput = void
+export type markUserFeedbackReadProblem = operations["markUserFeedbackRead"]['responses'][400]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][404]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][422]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][429]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][500]['content']["application/problem+json"]
 export type publishGroupEventInput = OperationInput<operations["publishGroupEvent"]['parameters']['path'], operations["publishGroupEvent"]['parameters']['query'], operations["publishGroupEvent"]['parameters']['header'], RequestBodyOf<operations["publishGroupEvent"]>, false>
 export type publishGroupEventOutput = import('./domain.js').ManagedGroupEvent
 export type publishGroupEventProblem = operations["publishGroupEvent"]['responses'][400]['content']["application/problem+json"] | operations["publishGroupEvent"]['responses'][404]['content']["application/problem+json"] | operations["publishGroupEvent"]['responses'][500]['content']["application/problem+json"]
@@ -368,9 +395,11 @@ export interface OperationInputs {
     archiveGroup: archiveGroupInput
     cancelGroupEvent: cancelGroupEventInput
     completeWelcome: completeWelcomeInput
+    confirmUserFeedbackMessage: confirmUserFeedbackMessageInput
     createAuthIdentity: createAuthIdentityInput
     createCategory: createCategoryInput
     createCurriculums: createCurriculumsInput
+    createFeedbackMessage: createFeedbackMessageInput
     createFeedbackReport: createFeedbackReportInput
     createGroup: createGroupInput
     createGroupEvent: createGroupEventInput
@@ -382,6 +411,7 @@ export interface OperationInputs {
     createStudentHistory: createStudentHistoryInput
     createStudents: createStudentsInput
     createTag: createTagInput
+    createUserFeedbackMessage: createUserFeedbackMessageInput
     createUserFeedbackReport: createUserFeedbackReportInput
     createUserFriendship: createUserFriendshipInput
     declineGroupInvitation: declineGroupInvitationInput
@@ -402,6 +432,7 @@ export interface OperationInputs {
     getCurrentUser: getCurrentUserInput
     getCurriculums: getCurriculumsInput
     getExchangeNoticeSubscription: getExchangeNoticeSubscriptionInput
+    getFeedbackReport: getFeedbackReportInput
     getGroup: getGroupInput
     getGroupEvent: getGroupEventInput
     getImageVariant: getImageVariantInput
@@ -413,6 +444,7 @@ export interface OperationInputs {
     getStudents: getStudentsInput
     getTag: getTagInput
     getUser: getUserInput
+    getUserFeedbackReport: getUserFeedbackReportInput
     getUserGroupMembership: getUserGroupMembershipInput
     getUserPerson: getUserPersonInput
     getUserPreferences: getUserPreferencesInput
@@ -425,6 +457,7 @@ export interface OperationInputs {
     listCourseEvaluationSummaries: listCourseEvaluationSummariesInput
     listCourseTags: listCourseTagsInput
     listCurriculums: listCurriculumsInput
+    listFeedbackMessages: listFeedbackMessagesInput
     listFeedbackReports: listFeedbackReportsInput
     listGroupEvents: listGroupEventsInput
     listGroupInvitations: listGroupInvitationsInput
@@ -443,12 +476,15 @@ export interface OperationInputs {
     listTagCourses: listTagCoursesInput
     listTags: listTagsInput
     listUserAbsences: listUserAbsencesInput
+    listUserFeedbackMessages: listUserFeedbackMessagesInput
     listUserFeedbackReports: listUserFeedbackReportsInput
     listUserFriendships: listUserFriendshipsInput
     listUserGroupMemberships: listUserGroupMembershipsInput
     listUserInterests: listUserInterestsInput
     listUserPeople: listUserPeopleInput
     listUserSharedPeriodPlans: listUserSharedPeriodPlansInput
+    markFeedbackRead: markFeedbackReadInput
+    markUserFeedbackRead: markUserFeedbackReadInput
     publishGroupEvent: publishGroupEventInput
     putGroupAvatar: putGroupAvatarInput
     putUserAvatar: putUserAvatarInput
@@ -483,9 +519,11 @@ export interface OperationOutputs {
     archiveGroup: archiveGroupOutput
     cancelGroupEvent: cancelGroupEventOutput
     completeWelcome: completeWelcomeOutput
+    confirmUserFeedbackMessage: confirmUserFeedbackMessageOutput
     createAuthIdentity: createAuthIdentityOutput
     createCategory: createCategoryOutput
     createCurriculums: createCurriculumsOutput
+    createFeedbackMessage: createFeedbackMessageOutput
     createFeedbackReport: createFeedbackReportOutput
     createGroup: createGroupOutput
     createGroupEvent: createGroupEventOutput
@@ -497,6 +535,7 @@ export interface OperationOutputs {
     createStudentHistory: createStudentHistoryOutput
     createStudents: createStudentsOutput
     createTag: createTagOutput
+    createUserFeedbackMessage: createUserFeedbackMessageOutput
     createUserFeedbackReport: createUserFeedbackReportOutput
     createUserFriendship: createUserFriendshipOutput
     declineGroupInvitation: declineGroupInvitationOutput
@@ -517,6 +556,7 @@ export interface OperationOutputs {
     getCurrentUser: getCurrentUserOutput
     getCurriculums: getCurriculumsOutput
     getExchangeNoticeSubscription: getExchangeNoticeSubscriptionOutput
+    getFeedbackReport: getFeedbackReportOutput
     getGroup: getGroupOutput
     getGroupEvent: getGroupEventOutput
     getImageVariant: getImageVariantOutput
@@ -528,6 +568,7 @@ export interface OperationOutputs {
     getStudents: getStudentsOutput
     getTag: getTagOutput
     getUser: getUserOutput
+    getUserFeedbackReport: getUserFeedbackReportOutput
     getUserGroupMembership: getUserGroupMembershipOutput
     getUserPerson: getUserPersonOutput
     getUserPreferences: getUserPreferencesOutput
@@ -540,6 +581,7 @@ export interface OperationOutputs {
     listCourseEvaluationSummaries: listCourseEvaluationSummariesOutput
     listCourseTags: listCourseTagsOutput
     listCurriculums: listCurriculumsOutput
+    listFeedbackMessages: listFeedbackMessagesOutput
     listFeedbackReports: listFeedbackReportsOutput
     listGroupEvents: listGroupEventsOutput
     listGroupInvitations: listGroupInvitationsOutput
@@ -558,12 +600,15 @@ export interface OperationOutputs {
     listTagCourses: listTagCoursesOutput
     listTags: listTagsOutput
     listUserAbsences: listUserAbsencesOutput
+    listUserFeedbackMessages: listUserFeedbackMessagesOutput
     listUserFeedbackReports: listUserFeedbackReportsOutput
     listUserFriendships: listUserFriendshipsOutput
     listUserGroupMemberships: listUserGroupMembershipsOutput
     listUserInterests: listUserInterestsOutput
     listUserPeople: listUserPeopleOutput
     listUserSharedPeriodPlans: listUserSharedPeriodPlansOutput
+    markFeedbackRead: markFeedbackReadOutput
+    markUserFeedbackRead: markUserFeedbackReadOutput
     publishGroupEvent: publishGroupEventOutput
     putGroupAvatar: putGroupAvatarOutput
     putUserAvatar: putUserAvatarOutput
@@ -598,9 +643,11 @@ export interface OperationProblems {
     archiveGroup: archiveGroupProblem
     cancelGroupEvent: cancelGroupEventProblem
     completeWelcome: completeWelcomeProblem
+    confirmUserFeedbackMessage: confirmUserFeedbackMessageProblem
     createAuthIdentity: createAuthIdentityProblem
     createCategory: createCategoryProblem
     createCurriculums: createCurriculumsProblem
+    createFeedbackMessage: createFeedbackMessageProblem
     createFeedbackReport: createFeedbackReportProblem
     createGroup: createGroupProblem
     createGroupEvent: createGroupEventProblem
@@ -612,6 +659,7 @@ export interface OperationProblems {
     createStudentHistory: createStudentHistoryProblem
     createStudents: createStudentsProblem
     createTag: createTagProblem
+    createUserFeedbackMessage: createUserFeedbackMessageProblem
     createUserFeedbackReport: createUserFeedbackReportProblem
     createUserFriendship: createUserFriendshipProblem
     declineGroupInvitation: declineGroupInvitationProblem
@@ -632,6 +680,7 @@ export interface OperationProblems {
     getCurrentUser: getCurrentUserProblem
     getCurriculums: getCurriculumsProblem
     getExchangeNoticeSubscription: getExchangeNoticeSubscriptionProblem
+    getFeedbackReport: getFeedbackReportProblem
     getGroup: getGroupProblem
     getGroupEvent: getGroupEventProblem
     getImageVariant: getImageVariantProblem
@@ -643,6 +692,7 @@ export interface OperationProblems {
     getStudents: getStudentsProblem
     getTag: getTagProblem
     getUser: getUserProblem
+    getUserFeedbackReport: getUserFeedbackReportProblem
     getUserGroupMembership: getUserGroupMembershipProblem
     getUserPerson: getUserPersonProblem
     getUserPreferences: getUserPreferencesProblem
@@ -655,6 +705,7 @@ export interface OperationProblems {
     listCourseEvaluationSummaries: listCourseEvaluationSummariesProblem
     listCourseTags: listCourseTagsProblem
     listCurriculums: listCurriculumsProblem
+    listFeedbackMessages: listFeedbackMessagesProblem
     listFeedbackReports: listFeedbackReportsProblem
     listGroupEvents: listGroupEventsProblem
     listGroupInvitations: listGroupInvitationsProblem
@@ -673,12 +724,15 @@ export interface OperationProblems {
     listTagCourses: listTagCoursesProblem
     listTags: listTagsProblem
     listUserAbsences: listUserAbsencesProblem
+    listUserFeedbackMessages: listUserFeedbackMessagesProblem
     listUserFeedbackReports: listUserFeedbackReportsProblem
     listUserFriendships: listUserFriendshipsProblem
     listUserGroupMemberships: listUserGroupMembershipsProblem
     listUserInterests: listUserInterestsProblem
     listUserPeople: listUserPeopleProblem
     listUserSharedPeriodPlans: listUserSharedPeriodPlansProblem
+    markFeedbackRead: markFeedbackReadProblem
+    markUserFeedbackRead: markUserFeedbackReadProblem
     publishGroupEvent: publishGroupEventProblem
     putGroupAvatar: putGroupAvatarProblem
     putUserAvatar: putUserAvatarProblem
@@ -1251,6 +1305,131 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "confirmUserFeedbackMessage": {
+        "operationId": "confirmUserFeedbackMessage",
+        "target": "app",
+        "method": "PUT",
+        "path": "/users/{userId}/feedback-reports/{id}/messages/{messageId}/confirmation",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "confirmUserFeedbackMessage",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id",
+            "messageId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackMessage"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackMessages",
+            "method": "confirmForUser",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "feedbackReportId",
+                "messageId": "messageId"
+            }
+        },
+        "pagination": null
+    },
     "createAuthIdentity": {
         "operationId": "createAuthIdentity",
         "target": "app",
@@ -1640,6 +1819,162 @@ export const operationDefinitions = {
             "action": "create",
             "pathParameters": {
                 "userId": "userId"
+            }
+        },
+        "pagination": null
+    },
+    "createFeedbackMessage": {
+        "operationId": "createFeedbackMessage",
+        "target": "app",
+        "method": "POST",
+        "path": "/admin/feedback-reports/{id}/messages",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "Create FeedbackMessage",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "content": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                    },
+                    "submissionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "observedThrough": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "requestedAction": {
+                        "type": "string",
+                        "enum": [
+                            "REPLY",
+                            "CONFIRM"
+                        ]
+                    }
+                },
+                "required": [
+                    "content",
+                    "submissionId",
+                    "observedThrough",
+                    "requestedAction"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 201,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackMessage"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackMessages",
+            "method": "create",
+            "action": "create",
+            "pathParameters": {
+                "id": "feedbackReportId"
             }
         },
         "pagination": null
@@ -3046,6 +3381,156 @@ export const operationDefinitions = {
             "resource": "tags",
             "method": "create",
             "action": "create"
+        },
+        "pagination": null
+    },
+    "createUserFeedbackMessage": {
+        "operationId": "createUserFeedbackMessage",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/feedback-reports/{id}/messages",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "Create UserFeedbackMessage",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "content": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                    },
+                    "submissionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "observedThrough": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "content",
+                    "submissionId",
+                    "observedThrough"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 201,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackMessage"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackMessages",
+            "method": "createForUser",
+            "action": "create",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "feedbackReportId"
+            }
         },
         "pagination": null
     },
@@ -5043,6 +5528,127 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "getFeedbackReport": {
+        "operationId": "getFeedbackReport",
+        "target": "app",
+        "method": "GET",
+        "path": "/admin/feedback-reports/{id}",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "Get FeedbackReport",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackReportDetail"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackReports",
+            "method": "get",
+            "action": "get",
+            "pathParameters": {
+                "id": "feedbackReportId"
+            }
+        },
+        "pagination": null
+    },
     "getGroup": {
         "operationId": "getGroup",
         "target": "app",
@@ -6111,6 +6717,129 @@ export const operationDefinitions = {
             "action": "get",
             "pathParameters": {
                 "userId": "userId"
+            }
+        },
+        "pagination": null
+    },
+    "getUserFeedbackReport": {
+        "operationId": "getUserFeedbackReport",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/feedback-reports/{id}",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "Get UserFeedbackReport",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackReportDetail"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackReports",
+            "method": "getForUser",
+            "action": "get",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "feedbackReportId"
             }
         },
         "pagination": null
@@ -7785,6 +8514,212 @@ export const operationDefinitions = {
             "allowAll": true
         }
     },
+    "listFeedbackMessages": {
+        "operationId": "listFeedbackMessages",
+        "target": "app",
+        "method": "GET",
+        "path": "/admin/feedback-reports/{id}/messages",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "List FeedbackMessages",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "id"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize",
+            "sort"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FeedbackMessage"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page, or \"all\" to return every item.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "all"
+                                ]
+                            }
+                        ],
+                        "description": "Number of items per page, or \"all\" to return every item."
+                    }
+                },
+                {
+                    "name": "sort",
+                    "required": false,
+                    "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                    "style": "form",
+                    "explode": false,
+                    "schema": {
+                        "type": "string",
+                        "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                        "example": "sequence:asc"
+                    }
+                }
+            ],
+            "filter": null,
+            "sort": {
+                "version": 1,
+                "fields": [
+                    "sequence"
+                ],
+                "default": "sequence:asc"
+            }
+        },
+        "sdk": {
+            "resource": "feedbackMessages",
+            "method": "list",
+            "action": "list",
+            "pathParameters": {
+                "id": "feedbackReportId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "all",
+            "defaultPageSize": 20,
+            "allowAll": true
+        }
+    },
     "listFeedbackReports": {
         "operationId": "listFeedbackReports",
         "target": "app",
@@ -7801,7 +8736,8 @@ export const operationDefinitions = {
         "queryParameters": [
             "page",
             "pageSize",
-            "sort"
+            "sort",
+            "includeConversation"
         ],
         "headerParameters": [],
         "cookieParameters": [],
@@ -7918,6 +8854,20 @@ export const operationDefinitions = {
                         "type": "string",
                         "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
                         "example": "createdAt:desc"
+                    }
+                },
+                {
+                    "name": "includeConversation",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "true",
+                            "false"
+                        ]
                     }
                 }
             ],
@@ -11283,6 +12233,214 @@ export const operationDefinitions = {
             "allowAll": true
         }
     },
+    "listUserFeedbackMessages": {
+        "operationId": "listUserFeedbackMessages",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/feedback-reports/{id}/messages",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "List UserFeedbackMessages",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize",
+            "sort"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FeedbackMessage"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page, or \"all\" to return every item.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 1
+                            },
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "all"
+                                ]
+                            }
+                        ],
+                        "description": "Number of items per page, or \"all\" to return every item."
+                    }
+                },
+                {
+                    "name": "sort",
+                    "required": false,
+                    "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                    "style": "form",
+                    "explode": false,
+                    "schema": {
+                        "type": "string",
+                        "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                        "example": "sequence:asc"
+                    }
+                }
+            ],
+            "filter": null,
+            "sort": {
+                "version": 1,
+                "fields": [
+                    "sequence"
+                ],
+                "default": "sequence:asc"
+            }
+        },
+        "sdk": {
+            "resource": "feedbackMessages",
+            "method": "listForUser",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "feedbackReportId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "all",
+            "defaultPageSize": 20,
+            "allowAll": true
+        }
+    },
     "listUserFeedbackReports": {
         "operationId": "listUserFeedbackReports",
         "target": "app",
@@ -11301,7 +12459,8 @@ export const operationDefinitions = {
         "queryParameters": [
             "page",
             "pageSize",
-            "sort"
+            "sort",
+            "includeConversation"
         ],
         "headerParameters": [],
         "cookieParameters": [],
@@ -11418,6 +12577,20 @@ export const operationDefinitions = {
                         "type": "string",
                         "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
                         "example": "createdAt:desc"
+                    }
+                },
+                {
+                    "name": "includeConversation",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "true",
+                            "false"
+                        ]
                     }
                 }
             ],
@@ -12419,6 +13592,268 @@ export const operationDefinitions = {
             "maxPageSize": 50,
             "allowAll": false
         }
+    },
+    "markFeedbackRead": {
+        "operationId": "markFeedbackRead",
+        "target": "app",
+        "method": "PUT",
+        "path": "/admin/feedback-reports/{id}/read-state",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "markFeedbackRead",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "throughSequence": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "throughSequence"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackReports",
+            "method": "markRead",
+            "action": "update",
+            "pathParameters": {
+                "id": "feedbackReportId"
+            }
+        },
+        "pagination": null
+    },
+    "markUserFeedbackRead": {
+        "operationId": "markUserFeedbackRead",
+        "target": "app",
+        "method": "PUT",
+        "path": "/users/{userId}/feedback-reports/{id}/read-state",
+        "authentication": "required",
+        "tags": [
+            "feedback-reports"
+        ],
+        "summary": "markUserFeedbackRead",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "throughSequence": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "throughSequence"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 422,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidFeedbackReportProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-feedback-report"
+                ]
+            },
+            {
+                "status": 429,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/FeedbackRateLimitProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:feedback-rate-limit"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "feedbackReports",
+            "method": "markReadForUser",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "feedbackReportId"
+            }
+        },
+        "pagination": null
     },
     "publishGroupEvent": {
         "operationId": "publishGroupEvent",

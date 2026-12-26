@@ -72,6 +72,8 @@ import type {
   Category,
   PlanningGuide,
   FeedbackReportTarget,
+  FeedbackMessage,
+  FeedbackConversationSummary,
   GeneralFeedbackReportTarget,
   FeatureFeedbackReportTarget,
   AcademicResourceFeedbackReportTarget,
@@ -101,6 +103,9 @@ type Equal<Left, Right> =
 type Assert<Value extends true> = Value
 type AssertFalse<Value extends false> = Value
 type DomainTypeAssertions = [
+  AssertFalse<null extends FeedbackMessage ? true : false>,
+  Assert<Equal<FeedbackConversationSummary['pendingMessage'], FeedbackMessage | null>>,
+  Assert<Equal<FeedbackConversationSummary['latestMessage'], FeedbackMessage | null>>,
   Assert<Equal<listCoursesOutput['data'][number], Course>>,
   Assert<Equal<getCoursesOutput, Course>>,
   AssertFalse<'latestCatalogCourse' extends keyof Course ? true : false>,
@@ -221,7 +226,7 @@ const sortingTypeAssertions = undefined as unknown as SortingTypeAssertions
 
 test('generates separate operational manifests for Data and App', () => {
   assert.equal(Object.keys(dataOperations).length, 51)
-  assert.equal(Object.keys(appOperations).length, 112)
+  assert.equal(Object.keys(appOperations).length, 121)
   assert.equal('putGroupBanner' in appOperations, false)
   assert.equal('deleteGroupBanner' in appOperations, false)
   assert.equal(dataOperations.getDataRevisions.authentication, 'public')
@@ -237,7 +242,7 @@ test('generates separate operational manifests for Data and App', () => {
   )
   assert.equal(
     Object.values(appOperations).filter((operation) => operation.sdk).length,
-    112,
+    121,
   )
   assert.equal(dataOperations.listClasses.sdk?.resource, 'classes')
   assert.equal(dataOperations.listClasses.pagination?.defaultMode, 'page')

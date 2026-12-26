@@ -1,4 +1,4 @@
-import type { createAuthIdentityInput, createCategoryInput, createCurriculumsInput, createFeedbackReportInput, createGroupInput, createGroupEventInput, createGroupInvitationInput, createGroupRoleInput, createPeriodPlansInput, createStudentAbsencesInput, createStudentCourseAttemptsInput, createStudentHistoryInput, createStudentsInput, createTagInput, createUserFeedbackReportInput, createUserFriendshipInput, deleteStudentsInput, putGroupAvatarInput, putUserAvatarInput, replaceBotGrantInput, updateAuthIdentityInput, updateCategoryInput, updateCurriculumsInput, updateExchangeNoticeSubscriptionInput, updateFeedbackReportInput, updateGroupInput, updateGroupEventInput, updateGroupRoleInput, updateManagedGroupMembershipInput, updatePeriodPlansInput, updateProfessorEvaluationInput, updateStudentCourseAttemptsInput, updateStudentsInput, updateTagInput, updateUserInput, updateUserGroupMembershipInput, updateUserPreferencesInput, updateUserProfileInput } from './operations.js'
+import type { createAuthIdentityInput, createCategoryInput, createCurriculumsInput, createFeedbackMessageInput, createFeedbackReportInput, createGroupInput, createGroupEventInput, createGroupInvitationInput, createGroupRoleInput, createPeriodPlansInput, createStudentAbsencesInput, createStudentCourseAttemptsInput, createStudentHistoryInput, createStudentsInput, createTagInput, createUserFeedbackMessageInput, createUserFeedbackReportInput, createUserFriendshipInput, deleteStudentsInput, markFeedbackReadInput, markUserFeedbackReadInput, putGroupAvatarInput, putUserAvatarInput, replaceBotGrantInput, updateAuthIdentityInput, updateCategoryInput, updateCurriculumsInput, updateExchangeNoticeSubscriptionInput, updateFeedbackReportInput, updateGroupInput, updateGroupEventInput, updateGroupRoleInput, updateManagedGroupMembershipInput, updatePeriodPlansInput, updateProfessorEvaluationInput, updateStudentCourseAttemptsInput, updateStudentsInput, updateTagInput, updateUserInput, updateUserGroupMembershipInput, updateUserPreferencesInput, updateUserProfileInput } from './operations.js'
 
 export type createAuthIdentityRequest = Readonly<createAuthIdentityInput>
 export type createAuthIdentityBody = createAuthIdentityInput extends { body?: infer Body } ? Readonly<Body> : never
@@ -6,6 +6,8 @@ export type createCategoryRequest = Readonly<createCategoryInput>
 export type createCategoryBody = createCategoryInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createCurriculumsRequest = Readonly<createCurriculumsInput>
 export type createCurriculumsBody = createCurriculumsInput extends { body?: infer Body } ? Readonly<Body> : never
+export type createFeedbackMessageRequest = Readonly<createFeedbackMessageInput>
+export type createFeedbackMessageBody = createFeedbackMessageInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createFeedbackReportRequest = Readonly<createFeedbackReportInput>
 export type createFeedbackReportBody = createFeedbackReportInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createGroupRequest = Readonly<createGroupInput>
@@ -28,12 +30,18 @@ export type createStudentsRequest = Readonly<createStudentsInput>
 export type createStudentsBody = createStudentsInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createTagRequest = Readonly<createTagInput>
 export type createTagBody = createTagInput extends { body?: infer Body } ? Readonly<Body> : never
+export type createUserFeedbackMessageRequest = Readonly<createUserFeedbackMessageInput>
+export type createUserFeedbackMessageBody = createUserFeedbackMessageInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createUserFeedbackReportRequest = Readonly<createUserFeedbackReportInput>
 export type createUserFeedbackReportBody = createUserFeedbackReportInput extends { body?: infer Body } ? Readonly<Body> : never
 export type createUserFriendshipRequest = Readonly<createUserFriendshipInput>
 export type createUserFriendshipBody = createUserFriendshipInput extends { body?: infer Body } ? Readonly<Body> : never
 export type deleteStudentsRequest = Readonly<deleteStudentsInput>
 export type deleteStudentsBody = deleteStudentsInput extends { body?: infer Body } ? Readonly<Body> : never
+export type markFeedbackReadRequest = Readonly<markFeedbackReadInput>
+export type markFeedbackReadBody = markFeedbackReadInput extends { body?: infer Body } ? Readonly<Body> : never
+export type markUserFeedbackReadRequest = Readonly<markUserFeedbackReadInput>
+export type markUserFeedbackReadBody = markUserFeedbackReadInput extends { body?: infer Body } ? Readonly<Body> : never
 export type putGroupAvatarRequest = Readonly<putGroupAvatarInput>
 export type putGroupAvatarBody = putGroupAvatarInput extends { body?: infer Body } ? Readonly<Body> : never
 export type putUserAvatarRequest = Readonly<putUserAvatarInput>

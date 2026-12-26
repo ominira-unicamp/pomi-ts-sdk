@@ -4046,7 +4046,11 @@ export const componentSchemas = {
             },
             "adminMessage": {
                 "type": "string",
-                "nullable": true
+                "nullable": true,
+                "deprecated": true
+            },
+            "conversation": {
+                "$ref": "#/components/schemas/FeedbackConversationSummary"
             },
             "reporterUserId": {
                 "type": "integer",
@@ -4095,6 +4099,132 @@ export const componentSchemas = {
             "publicName": "FeedbackStatus"
         }
     },
+    "FeedbackConversationSummary": {
+        "type": "object",
+        "properties": {
+            "latestMessage": {
+                "$ref": "#/components/schemas/NullableFeedbackMessage"
+            },
+            "pendingMessage": {
+                "$ref": "#/components/schemas/NullableFeedbackMessage"
+            },
+            "pendingAction": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                    "REPLY",
+                    "CONFIRM",
+                    null
+                ]
+            },
+            "pendingMessageId": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "hasUserReply": {
+                "type": "boolean"
+            },
+            "lastSequence": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "userReadThrough": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "adminReadThrough": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "required": [
+            "latestMessage",
+            "pendingMessage",
+            "pendingAction",
+            "pendingMessageId",
+            "hasUserReply",
+            "lastSequence",
+            "userReadThrough",
+            "adminReadThrough"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "FeedbackConversationSummary"
+        }
+    },
+    "NullableFeedbackMessage": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "sequence": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "author": {
+                "type": "string",
+                "enum": [
+                    "USER",
+                    "TEAM"
+                ]
+            },
+            "content": {
+                "type": "string"
+            },
+            "requestedAction": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                    "REPLY",
+                    "CONFIRM",
+                    null
+                ]
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "confirmedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+            },
+            "emailStatus": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                    "PENDING",
+                    "SENT",
+                    "FAILED",
+                    "NO_RECIPIENT",
+                    null
+                ]
+            }
+        },
+        "required": [
+            "id",
+            "sequence",
+            "author",
+            "content",
+            "requestedAction",
+            "createdAt",
+            "confirmedAt",
+            "emailStatus"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "value-object",
+            "publicName": "NullableFeedbackMessage"
+        }
+    },
     "PatchFeedbackReportBody": {
         "type": "object",
         "properties": {
@@ -4104,13 +4234,155 @@ export const componentSchemas = {
             "adminMessage": {
                 "type": "string",
                 "nullable": true,
-                "maxLength": 5000
+                "maxLength": 5000,
+                "deprecated": true
             }
         },
         "additionalProperties": false,
         "x-pomi-schema": {
             "kind": "input",
             "publicName": "PatchFeedbackReportBody"
+        }
+    },
+    "FeedbackReportDetail": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer"
+            },
+            "kind": {
+                "$ref": "#/components/schemas/FeedbackKind"
+            },
+            "target": {
+                "$ref": "#/components/schemas/FeedbackReportTarget"
+            },
+            "title": {
+                "type": "string"
+            },
+            "description": {
+                "type": "string"
+            },
+            "sourcePath": {
+                "type": "string",
+                "nullable": true
+            },
+            "status": {
+                "$ref": "#/components/schemas/FeedbackStatus"
+            },
+            "adminMessage": {
+                "type": "string",
+                "nullable": true,
+                "deprecated": true
+            },
+            "conversation": {
+                "$ref": "#/components/schemas/FeedbackConversationSummary"
+            },
+            "reporterUserId": {
+                "type": "integer",
+                "nullable": true
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+            }
+        },
+        "required": [
+            "id",
+            "kind",
+            "target",
+            "title",
+            "description",
+            "sourcePath",
+            "status",
+            "adminMessage",
+            "conversation",
+            "reporterUserId",
+            "createdAt",
+            "updatedAt"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "entity",
+            "publicName": "FeedbackReportDetail",
+            "identityFields": [
+                "id"
+            ]
+        }
+    },
+    "FeedbackMessage": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "sequence": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "author": {
+                "type": "string",
+                "enum": [
+                    "USER",
+                    "TEAM"
+                ]
+            },
+            "content": {
+                "type": "string"
+            },
+            "requestedAction": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                    "REPLY",
+                    "CONFIRM",
+                    null
+                ]
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "confirmedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+            },
+            "emailStatus": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                    "PENDING",
+                    "SENT",
+                    "FAILED",
+                    "NO_RECIPIENT",
+                    null
+                ]
+            }
+        },
+        "required": [
+            "id",
+            "sequence",
+            "author",
+            "content",
+            "requestedAction",
+            "createdAt",
+            "confirmedAt",
+            "emailStatus"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "entity",
+            "publicName": "FeedbackMessage",
+            "identityFields": [
+                "id"
+            ]
         }
     },
     "Group": {
@@ -5673,6 +5945,43 @@ export const enumValues = {
         "IN_PROGRESS",
         "CLOSED"
     ],
+    "FeedbackConversationSummary.pendingAction": [
+        "REPLY",
+        "CONFIRM",
+        null
+    ],
+    "NullableFeedbackMessage.author": [
+        "USER",
+        "TEAM"
+    ],
+    "NullableFeedbackMessage.requestedAction": [
+        "REPLY",
+        "CONFIRM",
+        null
+    ],
+    "NullableFeedbackMessage.emailStatus": [
+        "PENDING",
+        "SENT",
+        "FAILED",
+        "NO_RECIPIENT",
+        null
+    ],
+    "FeedbackMessage.author": [
+        "USER",
+        "TEAM"
+    ],
+    "FeedbackMessage.requestedAction": [
+        "REPLY",
+        "CONFIRM",
+        null
+    ],
+    "FeedbackMessage.emailStatus": [
+        "PENDING",
+        "SENT",
+        "FAILED",
+        "NO_RECIPIENT",
+        null
+    ],
     "Group.status": [
         "ACTIVE",
         "ARCHIVED"
@@ -5741,6 +6050,10 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "confirmUserFeedbackMessage": {
+        "parameters": [],
+        "filter": null
+    },
     "createAuthIdentity": {
         "parameters": [],
         "filter": null
@@ -5750,6 +6063,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "createCurriculums": {
+        "parameters": [],
+        "filter": null
+    },
+    "createFeedbackMessage": {
         "parameters": [],
         "filter": null
     },
@@ -5794,6 +6111,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "createTag": {
+        "parameters": [],
+        "filter": null
+    },
+    "createUserFeedbackMessage": {
         "parameters": [],
         "filter": null
     },
@@ -5976,6 +6297,10 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "getFeedbackReport": {
+        "parameters": [],
+        "filter": null
+    },
     "getGroup": {
         "parameters": [],
         "filter": null
@@ -6017,6 +6342,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "getUser": {
+        "parameters": [],
+        "filter": null
+    },
+    "getUserFeedbackReport": {
         "parameters": [],
         "filter": null
     },
@@ -6555,6 +6884,64 @@ export const queryCapabilities = {
             "default": "isFavorite:desc,updatedAt:desc"
         }
     },
+    "listFeedbackMessages": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page, or \"all\" to return every item.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "all"
+                            ]
+                        }
+                    ],
+                    "description": "Number of items per page, or \"all\" to return every item."
+                }
+            },
+            {
+                "name": "sort",
+                "required": false,
+                "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                "style": "form",
+                "explode": false,
+                "schema": {
+                    "type": "string",
+                    "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                    "example": "sequence:asc"
+                }
+            }
+        ],
+        "filter": null,
+        "sort": {
+            "version": 1,
+            "fields": [
+                "sequence"
+            ],
+            "default": "sequence:asc"
+        }
+    },
     "listFeedbackReports": {
         "parameters": [
             {
@@ -6601,6 +6988,20 @@ export const queryCapabilities = {
                     "type": "string",
                     "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
                     "example": "createdAt:desc"
+                }
+            },
+            {
+                "name": "includeConversation",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "true",
+                        "false"
+                    ]
                 }
             }
         ],
@@ -8242,6 +8643,64 @@ export const queryCapabilities = {
             "default": "date:desc"
         }
     },
+    "listUserFeedbackMessages": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page, or \"all\" to return every item.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "anyOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "all"
+                            ]
+                        }
+                    ],
+                    "description": "Number of items per page, or \"all\" to return every item."
+                }
+            },
+            {
+                "name": "sort",
+                "required": false,
+                "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                "style": "form",
+                "explode": false,
+                "schema": {
+                    "type": "string",
+                    "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
+                    "example": "sequence:asc"
+                }
+            }
+        ],
+        "filter": null,
+        "sort": {
+            "version": 1,
+            "fields": [
+                "sequence"
+            ],
+            "default": "sequence:asc"
+        }
+    },
     "listUserFeedbackReports": {
         "parameters": [
             {
@@ -8288,6 +8747,20 @@ export const queryCapabilities = {
                     "type": "string",
                     "description": "Ordered comma-separated field:direction terms. Earlier terms have higher priority.",
                     "example": "createdAt:desc"
+                }
+            },
+            {
+                "name": "includeConversation",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "true",
+                        "false"
+                    ]
                 }
             }
         ],
@@ -8801,6 +9274,14 @@ export const queryCapabilities = {
             ],
             "default": "updatedAt:desc"
         }
+    },
+    "markFeedbackRead": {
+        "parameters": [],
+        "filter": null
+    },
+    "markUserFeedbackRead": {
+        "parameters": [],
+        "filter": null
     },
     "publishGroupEvent": {
         "parameters": [],

@@ -1,5 +1,5 @@
 export type { SortDirection, SortInput, SortTerm } from '../../runtime/sorting.js'
-import type { listAuthIdentitiesInput, listBotGrantsInput, listBotsInput, listCategoriesInput, listCourseEvaluationSummariesInput, listCourseTagsInput, listCurriculumsInput, listFeedbackReportsInput, listPendingProfessorEvaluationsInput, listPeriodPlansInput, listProfessorEvaluationSummariesInput, listPublicSharedPeriodPlansInput, listStudentCourseAttemptsInput, listStudentsInput, listTagCoursesInput, listTagsInput, listUserAbsencesInput, listUserFeedbackReportsInput, listUserFriendshipsInput, listUserInterestsInput, listUserPeopleInput, listUserSharedPeriodPlansInput } from './operations.js'
+import type { listAuthIdentitiesInput, listBotGrantsInput, listBotsInput, listCategoriesInput, listCourseEvaluationSummariesInput, listCourseTagsInput, listCurriculumsInput, listFeedbackMessagesInput, listFeedbackReportsInput, listPendingProfessorEvaluationsInput, listPeriodPlansInput, listProfessorEvaluationSummariesInput, listPublicSharedPeriodPlansInput, listStudentCourseAttemptsInput, listStudentsInput, listTagCoursesInput, listTagsInput, listUserAbsencesInput, listUserFeedbackMessagesInput, listUserFeedbackReportsInput, listUserFriendshipsInput, listUserInterestsInput, listUserPeopleInput, listUserSharedPeriodPlansInput } from './operations.js'
 
 export type listAuthIdentitiesSort = NonNullable<listAuthIdentitiesInput['sort']>
 export type listBotGrantsSort = NonNullable<listBotGrantsInput['sort']>
@@ -8,6 +8,7 @@ export type listCategoriesSort = NonNullable<listCategoriesInput['sort']>
 export type listCourseEvaluationSummariesSort = NonNullable<listCourseEvaluationSummariesInput['sort']>
 export type listCourseTagsSort = NonNullable<listCourseTagsInput['sort']>
 export type listCurriculumsSort = NonNullable<listCurriculumsInput['sort']>
+export type listFeedbackMessagesSort = NonNullable<listFeedbackMessagesInput['sort']>
 export type listFeedbackReportsSort = NonNullable<listFeedbackReportsInput['sort']>
 export type listPendingProfessorEvaluationsSort = NonNullable<listPendingProfessorEvaluationsInput['sort']>
 export type listPeriodPlansSort = NonNullable<listPeriodPlansInput['sort']>
@@ -18,6 +19,7 @@ export type listStudentsSort = NonNullable<listStudentsInput['sort']>
 export type listTagCoursesSort = NonNullable<listTagCoursesInput['sort']>
 export type listTagsSort = NonNullable<listTagsInput['sort']>
 export type listUserAbsencesSort = NonNullable<listUserAbsencesInput['sort']>
+export type listUserFeedbackMessagesSort = NonNullable<listUserFeedbackMessagesInput['sort']>
 export type listUserFeedbackReportsSort = NonNullable<listUserFeedbackReportsInput['sort']>
 export type listUserFriendshipsSort = NonNullable<listUserFriendshipsInput['sort']>
 export type listUserInterestsSort = NonNullable<listUserInterestsInput['sort']>
@@ -87,6 +89,13 @@ export const sortCapabilities = {
             "name"
         ],
         "default": "isFavorite:desc,updatedAt:desc"
+    },
+    "listFeedbackMessages": {
+        "version": 1,
+        "fields": [
+            "sequence"
+        ],
+        "default": "sequence:asc"
     },
     "listFeedbackReports": {
         "version": 1,
@@ -188,6 +197,13 @@ export const sortCapabilities = {
             "createdAt"
         ],
         "default": "date:desc"
+    },
+    "listUserFeedbackMessages": {
+        "version": 1,
+        "fields": [
+            "sequence"
+        ],
+        "default": "sequence:asc"
     },
     "listUserFeedbackReports": {
         "version": 1,

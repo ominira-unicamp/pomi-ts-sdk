@@ -432,3 +432,24 @@ test('returns image variants as Blob with optional authentication', async () => 
   assert.equal(await privateImage.text(), 'image')
   assert.deepEqual(headers, [null, 'Bearer token'])
 })
+
+test('keeps legacy feedback requests unchanged and uses permanent conversation resources', async () => {
+  const requests: Array<{url: URL; init?: RequestInit}> = []
+  const sdk = sdkWith(async (input, init) => {
+    const url = new URL(String(input))
+    requests.push({url, init})
+    return new Response(JSON.stringify(url.pathname.endsWith('/messages') ? {data: [], quantity: 0, total: 0} : {}), {status: 200, headers: {'content-type': 'application/json'}})
+  }, async () => 'token')
+  await sdk.app.feedbackReports.listForUser(7)
+  assert.equal(requests.at(-1)!.url.searchParams.has('includeConversation'), false)
+  await sdk.app.feedbackReports.listForUser(7, {includeConversation: 'true'})
+  assert.equal(requests.at(-1)!.url.searchParams.get('includeConversation'), 'true')
+  await sdk.app.feedbackReports.update(3, {adminMessage: null})
+  assert.equal(requests.at(-1)!.url.pathname, '/admin/feedback-reports/3')
+  assert.deepEqual(JSON.parse(String(requests.at(-1)!.init?.body)), {adminMessage: null})
+  await sdk.app.feedbackMessages.listForUser(7, 3)
+  assert.equal(requests.at(-1)!.url.pathname, '/users/7/feedback-reports/3/messages')
+  await sdk.app.feedbackMessages.confirmForUser(7, 3, 12)
+  assert.equal(requests.at(-1)!.url.pathname, '/users/7/feedback-reports/3/messages/12/confirmation')
+  assert.equal(requests.at(-1)!.init?.method, 'PUT')
+})
