@@ -5423,6 +5423,762 @@ export const componentSchemas = {
             ]
         }
     },
+    "GroupPositionDefinition": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "groupId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "name": {
+                "type": "string"
+            },
+            "isActive": {
+                "type": "boolean"
+            },
+            "sortOrder": {
+                "type": "integer"
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+            }
+        },
+        "required": [
+            "id",
+            "groupId",
+            "name",
+            "isActive",
+            "sortOrder",
+            "createdAt",
+            "updatedAt"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "entity",
+            "publicName": "GroupPositionDefinition",
+            "identityFields": [
+                "id"
+            ]
+        }
+    },
+    "GroupPositionOption": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "name": {
+                "type": "string"
+            },
+            "sortOrder": {
+                "type": "integer"
+            },
+            "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+            }
+        },
+        "required": [
+            "id",
+            "name",
+            "sortOrder",
+            "updatedAt"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "GroupPositionOption"
+        }
+    },
+    "GroupPositionDetail": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "title": {
+                "type": "string"
+            },
+            "definitionId": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "startedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+            },
+            "endedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+            },
+            "sortOrder": {
+                "type": "integer"
+            }
+        },
+        "required": [
+            "id",
+            "title",
+            "definitionId",
+            "startedAt",
+            "endedAt",
+            "sortOrder"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "entity",
+            "publicName": "GroupPositionDetail",
+            "identityFields": [
+                "id"
+            ]
+        }
+    },
+    "GroupPositionChanges": {
+        "type": "object",
+        "properties": {
+            "upserted": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/components/schemas/GroupPositionDetail"
+                }
+            },
+            "removedIds": {
+                "type": "array",
+                "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true
+                }
+            }
+        },
+        "required": [
+            "upserted",
+            "removedIds"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "GroupPositionChanges"
+        }
+    },
+    "GroupInvitationLink": {
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "groupId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "expiresAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "revokedAt": {
+                "type": "string",
+                "nullable": true,
+                "format": "date-time"
+            },
+            "maxUses": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "useCount": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "availability": {
+                "type": "string",
+                "enum": [
+                    "ACTIVE",
+                    "REVOKED",
+                    "EXPIRED",
+                    "EXHAUSTED",
+                    "CREATOR_UNAVAILABLE",
+                    "POSITION_UNAVAILABLE",
+                    "ROLE_UNAVAILABLE",
+                    "GROUP_UNAVAILABLE"
+                ]
+            },
+            "positionPolicy": {
+                "$ref": "#/components/schemas/GroupInvitationLinkPositionPolicy"
+            },
+            "grantsAdministrativeAccess": {
+                "type": "boolean"
+            },
+            "administrativeRoles": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "permissions": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [
+                                    "GROUP_EDIT",
+                                    "GROUP_TAG_MANAGE",
+                                    "MEMBER_MANAGE",
+                                    "ROLE_MANAGE",
+                                    "EVENT_CREATE",
+                                    "EVENT_EDIT",
+                                    "EVENT_PUBLISH"
+                                ]
+                            }
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "name",
+                        "permissions"
+                    ],
+                    "additionalProperties": false
+                }
+            }
+        },
+        "required": [
+            "id",
+            "groupId",
+            "createdAt",
+            "expiresAt",
+            "revokedAt",
+            "maxUses",
+            "useCount",
+            "availability",
+            "positionPolicy",
+            "grantsAdministrativeAccess"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "entity",
+            "publicName": "GroupInvitationLink",
+            "identityFields": [
+                "id"
+            ]
+        }
+    },
+    "GroupInvitationLinkPositionPolicy": {
+        "type": "object",
+        "properties": {
+            "defaultPosition": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "additionalProperties": false
+            },
+            "required": {
+                "type": "boolean"
+            },
+            "allowSelection": {
+                "type": "boolean"
+            },
+            "allowCustom": {
+                "type": "boolean"
+            }
+        },
+        "required": [
+            "defaultPosition",
+            "required",
+            "allowSelection",
+            "allowCustom"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "GroupInvitationLinkPositionPolicy"
+        }
+    },
+    "CreatedGroupInvitationLink": {
+        "allOf": [
+            {
+                "$ref": "#/components/schemas/GroupInvitationLink"
+            },
+            {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                    }
+                },
+                "required": [
+                    "token"
+                ],
+                "additionalProperties": false
+            }
+        ],
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "CreatedGroupInvitationLink"
+        }
+    },
+    "PublicGroupInvitationLinkPreview": {
+        "type": "object",
+        "properties": {
+            "group": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "avatarMediaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "avatarMediaId"
+                ],
+                "additionalProperties": false
+            },
+            "positionPolicy": {
+                "$ref": "#/components/schemas/GroupInvitationLinkPositionPolicy"
+            },
+            "expiresAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "grantsAdministrativeAccess": {
+                "type": "boolean"
+            }
+        },
+        "required": [
+            "group",
+            "positionPolicy",
+            "expiresAt",
+            "grantsAdministrativeAccess"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "PublicGroupInvitationLinkPreview"
+        }
+    },
+    "GroupInvitationLinkConflictProblem": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": [
+                    "urn:pomi:problem:group-invitation-link-conflict"
+                ]
+            },
+            "title": {
+                "type": "string",
+                "enum": [
+                    "Não foi possível concluir o ingresso"
+                ]
+            },
+            "status": {
+                "type": "number",
+                "enum": [
+                    409
+                ]
+            },
+            "detail": {
+                "type": "string"
+            },
+            "instance": {
+                "type": "string"
+            },
+            "code": {
+                "type": "string",
+                "enum": [
+                    "LINK_UNAVAILABLE",
+                    "LINK_ALREADY_USED",
+                    "TERMS_CHANGED",
+                    "CONCURRENT_CHANGE",
+                    "POSITION_REQUIRED",
+                    "POSITION_NOT_ALLOWED"
+                ]
+            }
+        },
+        "required": [
+            "type",
+            "title",
+            "status",
+            "detail",
+            "code"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "problem",
+            "publicName": "GroupInvitationLinkConflictProblem"
+        }
+    },
+    "GroupInvitationLinkPreview": {
+        "allOf": [
+            {
+                "$ref": "#/components/schemas/PublicGroupInvitationLinkPreview"
+            },
+            {
+                "type": "object",
+                "properties": {
+                    "termsVersion": {
+                        "type": "string"
+                    },
+                    "administrativeRoles": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "permissions": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string",
+                                        "enum": [
+                                            "GROUP_EDIT",
+                                            "GROUP_TAG_MANAGE",
+                                            "MEMBER_MANAGE",
+                                            "ROLE_MANAGE",
+                                            "EVENT_CREATE",
+                                            "EVENT_EDIT",
+                                            "EVENT_PUBLISH"
+                                        ]
+                                    }
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "name",
+                                "permissions"
+                            ],
+                            "additionalProperties": false
+                        }
+                    },
+                    "positionOptions": {
+                        "type": "object",
+                        "properties": {
+                            "data": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/GroupPositionOption"
+                                }
+                            },
+                            "quantity": {
+                                "type": "integer"
+                            },
+                            "total": {
+                                "type": "integer"
+                            },
+                            "links": {
+                                "$ref": "#/components/schemas/PaginationLinks"
+                            }
+                        },
+                        "required": [
+                            "data",
+                            "quantity",
+                            "total",
+                            "links"
+                        ]
+                    }
+                },
+                "required": [
+                    "termsVersion",
+                    "administrativeRoles",
+                    "positionOptions"
+                ],
+                "additionalProperties": false
+            }
+        ],
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "GroupInvitationLinkPreview"
+        }
+    },
+    "GroupInvitationLinkAcceptance": {
+        "type": "object",
+        "properties": {
+            "outcome": {
+                "type": "string",
+                "enum": [
+                    "joined",
+                    "already_member",
+                    "already_redeemed"
+                ]
+            },
+            "membership": {
+                "$ref": "#/components/schemas/OwnGroupMembership"
+            }
+        },
+        "required": [
+            "outcome",
+            "membership"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "GroupInvitationLinkAcceptance"
+        }
+    },
+    "FollowedGroup": {
+        "type": "object",
+        "properties": {
+            "groupId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "availability": {
+                "type": "string",
+                "enum": [
+                    "available",
+                    "unavailable"
+                ]
+            },
+            "group": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "avatarMediaId": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "avatarMediaId"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "required": [
+            "groupId",
+            "createdAt",
+            "availability",
+            "group"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "FollowedGroup"
+        }
+    },
+    "PublicGroupFollowerCount": {
+        "type": "object",
+        "properties": {
+            "groupId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "followerCount": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "required": [
+            "groupId",
+            "followerCount"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "PublicGroupFollowerCount"
+        }
+    },
+    "InterestedGroupEvent": {
+        "type": "object",
+        "properties": {
+            "eventId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "createdAt": {
+                "type": "string",
+                "format": "date-time"
+            },
+            "availability": {
+                "type": "string",
+                "enum": [
+                    "published",
+                    "cancelled",
+                    "unavailable"
+                ]
+            },
+            "event": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "startsAt": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "date-time"
+                    },
+                    "endsAt": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "date-time"
+                    },
+                    "location": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "PUBLISHED",
+                            "CANCELLED"
+                        ]
+                    },
+                    "group": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "avatarMediaId": {
+                                "type": "string",
+                                "nullable": true
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "avatarMediaId"
+                        ],
+                        "additionalProperties": false
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "startsAt",
+                    "endsAt",
+                    "location",
+                    "status",
+                    "group"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "required": [
+            "eventId",
+            "createdAt",
+            "availability",
+            "event"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "InterestedGroupEvent"
+        }
+    },
+    "PublicGroupEventInterestCount": {
+        "type": "object",
+        "properties": {
+            "eventId": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMinimum": true
+            },
+            "interestCount": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "required": [
+            "eventId",
+            "interestCount"
+        ],
+        "additionalProperties": false,
+        "x-pomi-schema": {
+            "kind": "projection",
+            "publicName": "PublicGroupEventInterestCount"
+        }
+    },
     "ExchangeNoticeSubscription": {
         "type": "object",
         "properties": {
@@ -6022,11 +6778,69 @@ export const enumValues = {
         "DRAFT",
         "PUBLISHED",
         "CANCELLED"
+    ],
+    "GroupInvitationLink.availability": [
+        "ACTIVE",
+        "REVOKED",
+        "EXPIRED",
+        "EXHAUSTED",
+        "CREATOR_UNAVAILABLE",
+        "POSITION_UNAVAILABLE",
+        "ROLE_UNAVAILABLE",
+        "GROUP_UNAVAILABLE"
+    ],
+    "GroupInvitationLink.administrativeRoles[].permissions[]": [
+        "GROUP_EDIT",
+        "GROUP_TAG_MANAGE",
+        "MEMBER_MANAGE",
+        "ROLE_MANAGE",
+        "EVENT_CREATE",
+        "EVENT_EDIT",
+        "EVENT_PUBLISH"
+    ],
+    "GroupInvitationLinkConflictProblem.code": [
+        "LINK_UNAVAILABLE",
+        "LINK_ALREADY_USED",
+        "TERMS_CHANGED",
+        "CONCURRENT_CHANGE",
+        "POSITION_REQUIRED",
+        "POSITION_NOT_ALLOWED"
+    ],
+    "GroupInvitationLinkPreview.allOf.administrativeRoles[].permissions[]": [
+        "GROUP_EDIT",
+        "GROUP_TAG_MANAGE",
+        "MEMBER_MANAGE",
+        "ROLE_MANAGE",
+        "EVENT_CREATE",
+        "EVENT_EDIT",
+        "EVENT_PUBLISH"
+    ],
+    "GroupInvitationLinkAcceptance.outcome": [
+        "joined",
+        "already_member",
+        "already_redeemed"
+    ],
+    "FollowedGroup.availability": [
+        "available",
+        "unavailable"
+    ],
+    "InterestedGroupEvent.availability": [
+        "published",
+        "cancelled",
+        "unavailable"
+    ],
+    "InterestedGroupEvent.event.status": [
+        "PUBLISHED",
+        "CANCELLED"
     ]
 } as const
 
 export const queryCapabilities = {
     "acceptGroupInvitation": {
+        "parameters": [],
+        "filter": null
+    },
+    "acceptGroupInvitationLink": {
         "parameters": [],
         "filter": null
     },
@@ -6083,6 +6897,14 @@ export const queryCapabilities = {
         "filter": null
     },
     "createGroupInvitation": {
+        "parameters": [],
+        "filter": null
+    },
+    "createGroupInvitationLink": {
+        "parameters": [],
+        "filter": null
+    },
+    "createGroupPositionDefinition": {
         "parameters": [],
         "filter": null
     },
@@ -6175,6 +6997,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "deleteUserInterest": {
+        "parameters": [],
+        "filter": null
+    },
+    "followGroup": {
         "parameters": [],
         "filter": null
     },
@@ -6321,6 +7147,126 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "getPublicGroupEventInterestCounts": {
+        "parameters": [
+            {
+                "name": "filter",
+                "required": true,
+                "description": "Informe entre 1 e 100 IDs em filter[eventId][in].",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "eventId": {
+                            "oneOf": [
+                                {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "in": {
+                                            "items": {
+                                                "minimum": 1,
+                                                "type": "integer"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "eventId"
+                    ],
+                    "schema": {
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "in"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
+    },
+    "getPublicGroupFollowerCounts": {
+        "parameters": [
+            {
+                "name": "filter",
+                "required": true,
+                "description": "Informe entre 1 e 100 IDs em filter[groupId][in].",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "groupId": {
+                            "oneOf": [
+                                {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "in": {
+                                            "items": {
+                                                "minimum": 1,
+                                                "type": "integer"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "groupId"
+                    ],
+                    "schema": {
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "in"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
+    },
     "getPublicGroupMembership": {
         "parameters": [],
         "filter": null
@@ -6345,9 +7291,129 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "getUserEventInterestStates": {
+        "parameters": [
+            {
+                "name": "filter",
+                "required": true,
+                "description": "Informe entre 1 e 100 IDs em filter[eventId][in].",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "eventId": {
+                            "oneOf": [
+                                {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "in": {
+                                            "items": {
+                                                "minimum": 1,
+                                                "type": "integer"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "eventId"
+                    ],
+                    "schema": {
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "in"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
+    },
     "getUserFeedbackReport": {
         "parameters": [],
         "filter": null
+    },
+    "getUserGroupFollowStates": {
+        "parameters": [
+            {
+                "name": "filter",
+                "required": true,
+                "description": "Informe entre 1 e 100 IDs em filter[groupId][in].",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "groupId": {
+                            "oneOf": [
+                                {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "in": {
+                                            "items": {
+                                                "minimum": 1,
+                                                "type": "integer"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "groupId"
+                    ],
+                    "schema": {
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "in"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
     },
     "getUserGroupMembership": {
         "parameters": [],
@@ -7117,6 +8183,36 @@ export const queryCapabilities = {
             }
         }
     },
+    "listGroupInvitationLinks": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            }
+        ],
+        "filter": null
+    },
     "listGroupInvitations": {
         "parameters": [
             {
@@ -7215,6 +8311,138 @@ export const queryCapabilities = {
                 "maxParameters": 100
             }
         }
+    },
+    "listGroupPositionDefinitions": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            },
+            {
+                "name": "filter",
+                "required": false,
+                "description": "Filtre por filter[isActive]=false para consultar cargos desativados.",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "isActive": {
+                            "oneOf": [
+                                {
+                                    "enum": [
+                                        "true",
+                                        "false"
+                                    ],
+                                    "type": "string"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "eq": {
+                                            "enum": [
+                                                "true",
+                                                "false"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "in": {
+                                            "items": {
+                                                "enum": [
+                                                    "true",
+                                                    "false"
+                                                ],
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "isActive"
+                    ],
+                    "schema": {
+                        "enum": [
+                            "true",
+                            "false"
+                        ],
+                        "type": "string"
+                    },
+                    "operators": [
+                        "eq",
+                        "in"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
+    },
+    "listGroupPositionOptions": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            }
+        ],
+        "filter": null
     },
     "listGroupRoles": {
         "parameters": [
@@ -7406,6 +8634,36 @@ export const queryCapabilities = {
                         }
                     ],
                     "description": "Number of items per page, or \"all\" to return every item."
+                }
+            }
+        ],
+        "filter": null
+    },
+    "listManagedGroupPositions": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
                 }
             }
         ],
@@ -8643,6 +9901,103 @@ export const queryCapabilities = {
             "default": "date:desc"
         }
     },
+    "listUserEventInterests": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            },
+            {
+                "name": "period",
+                "required": false,
+                "description": null,
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "upcoming",
+                        "past",
+                        "unavailable"
+                    ]
+                }
+            },
+            {
+                "name": "filter",
+                "required": false,
+                "description": "Filtre por filter[eventId].",
+                "style": "deepObject",
+                "explode": true,
+                "schema": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "eventId": {
+                            "oneOf": [
+                                {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "eq": {
+                                            "minimum": 1,
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            ]
+                        }
+                    },
+                    "type": "object"
+                }
+            }
+        ],
+        "filter": {
+            "version": 1,
+            "fields": [
+                {
+                    "path": [
+                        "eventId"
+                    ],
+                    "schema": {
+                        "minimum": 1,
+                        "type": "integer"
+                    },
+                    "operators": [
+                        "eq"
+                    ]
+                }
+            ],
+            "constraints": {
+                "maxExpressions": 20,
+                "maxDepth": 3,
+                "maxParameters": 100
+            }
+        }
+    },
     "listUserFeedbackMessages": {
         "parameters": [
             {
@@ -8947,6 +10302,36 @@ export const queryCapabilities = {
             "default": "updatedAt:desc"
         }
     },
+    "listUserGroupFollows": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            }
+        ],
+        "filter": null
+    },
     "listUserGroupMemberships": {
         "parameters": [
             {
@@ -9045,6 +10430,36 @@ export const queryCapabilities = {
                 "maxParameters": 100
             }
         }
+    },
+    "listUserGroupPositions": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            }
+        ],
+        "filter": null
     },
     "listUserInterests": {
         "parameters": [
@@ -9275,11 +10690,49 @@ export const queryCapabilities = {
             "default": "updatedAt:desc"
         }
     },
+    "markEventInterest": {
+        "parameters": [],
+        "filter": null
+    },
     "markFeedbackRead": {
         "parameters": [],
         "filter": null
     },
     "markUserFeedbackRead": {
+        "parameters": [],
+        "filter": null
+    },
+    "previewGroupInvitationLink": {
+        "parameters": [
+            {
+                "name": "page",
+                "required": false,
+                "description": "Page number. The first page is 1.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Page number. The first page is 1."
+                }
+            },
+            {
+                "name": "pageSize",
+                "required": false,
+                "description": "Number of items per page.",
+                "style": null,
+                "explode": null,
+                "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Number of items per page."
+                }
+            }
+        ],
+        "filter": null
+    },
+    "previewPublicGroupInvitationLink": {
         "parameters": [],
         "filter": null
     },
@@ -9299,7 +10752,19 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "removeEventInterest": {
+        "parameters": [],
+        "filter": null
+    },
     "replaceBotGrant": {
+        "parameters": [],
+        "filter": null
+    },
+    "revokeGroupInvitationLink": {
+        "parameters": [],
+        "filter": null
+    },
+    "unfollowGroup": {
         "parameters": [],
         "filter": null
     },
@@ -9347,11 +10812,19 @@ export const queryCapabilities = {
         "parameters": [],
         "filter": null
     },
+    "updateGroupPositionDefinition": {
+        "parameters": [],
+        "filter": null
+    },
     "updateGroupRole": {
         "parameters": [],
         "filter": null
     },
     "updateManagedGroupMembership": {
+        "parameters": [],
+        "filter": null
+    },
+    "updateManagedGroupPositions": {
         "parameters": [],
         "filter": null
     },
@@ -9380,6 +10853,10 @@ export const queryCapabilities = {
         "filter": null
     },
     "updateUserGroupMembership": {
+        "parameters": [],
+        "filter": null
+    },
+    "updateUserGroupPositions": {
         "parameters": [],
         "filter": null
     },

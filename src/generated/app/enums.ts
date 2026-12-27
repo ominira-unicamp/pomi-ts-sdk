@@ -103,6 +103,30 @@ export type ManagedGroupInvitationStatus = (typeof managedGroupInvitationStatusV
 export const managedGroupEventStatusValues = ["DRAFT", "PUBLISHED", "CANCELLED"] as const
 export type ManagedGroupEventStatus = (typeof managedGroupEventStatusValues)[number]
 
+export const groupInvitationLinkAvailabilityValues = ["ACTIVE", "REVOKED", "EXPIRED", "EXHAUSTED", "CREATOR_UNAVAILABLE", "POSITION_UNAVAILABLE", "ROLE_UNAVAILABLE", "GROUP_UNAVAILABLE"] as const
+export type GroupInvitationLinkAvailability = (typeof groupInvitationLinkAvailabilityValues)[number]
+
+export const groupInvitationLinkAdministrativeRolesArrayPermissionsArrayValues = ["GROUP_EDIT", "GROUP_TAG_MANAGE", "MEMBER_MANAGE", "ROLE_MANAGE", "EVENT_CREATE", "EVENT_EDIT", "EVENT_PUBLISH"] as const
+export type GroupInvitationLinkAdministrativeRolesArrayPermissionsArray = (typeof groupInvitationLinkAdministrativeRolesArrayPermissionsArrayValues)[number]
+
+export const groupInvitationLinkConflictProblemCodeValues = ["LINK_UNAVAILABLE", "LINK_ALREADY_USED", "TERMS_CHANGED", "CONCURRENT_CHANGE", "POSITION_REQUIRED", "POSITION_NOT_ALLOWED"] as const
+export type GroupInvitationLinkConflictProblemCode = (typeof groupInvitationLinkConflictProblemCodeValues)[number]
+
+export const groupInvitationLinkPreviewAllOfAdministrativeRolesArrayPermissionsArrayValues = ["GROUP_EDIT", "GROUP_TAG_MANAGE", "MEMBER_MANAGE", "ROLE_MANAGE", "EVENT_CREATE", "EVENT_EDIT", "EVENT_PUBLISH"] as const
+export type GroupInvitationLinkPreviewAllOfAdministrativeRolesArrayPermissionsArray = (typeof groupInvitationLinkPreviewAllOfAdministrativeRolesArrayPermissionsArrayValues)[number]
+
+export const groupInvitationLinkAcceptanceOutcomeValues = ["joined", "already_member", "already_redeemed"] as const
+export type GroupInvitationLinkAcceptanceOutcome = (typeof groupInvitationLinkAcceptanceOutcomeValues)[number]
+
+export const followedGroupAvailabilityValues = ["available", "unavailable"] as const
+export type FollowedGroupAvailability = (typeof followedGroupAvailabilityValues)[number]
+
+export const interestedGroupEventAvailabilityValues = ["published", "cancelled", "unavailable"] as const
+export type InterestedGroupEventAvailability = (typeof interestedGroupEventAvailabilityValues)[number]
+
+export const interestedGroupEventEventStatusValues = ["PUBLISHED", "CANCELLED"] as const
+export type InterestedGroupEventEventStatus = (typeof interestedGroupEventEventStatusValues)[number]
+
 export const enumValueNames = {
     "CurrentUserEntity.kind": "currentUserEntityKindValues",
     "UserCapability": "userCapabilityValues",
@@ -138,5 +162,13 @@ export const enumValueNames = {
     "ManagedGroupMembership.permissions[]": "managedGroupMembershipPermissionsArrayValues",
     "GroupInvitation.status": "groupInvitationStatusValues",
     "ManagedGroupInvitation.status": "managedGroupInvitationStatusValues",
-    "ManagedGroupEvent.status": "managedGroupEventStatusValues"
+    "ManagedGroupEvent.status": "managedGroupEventStatusValues",
+    "GroupInvitationLink.availability": "groupInvitationLinkAvailabilityValues",
+    "GroupInvitationLink.administrativeRoles[].permissions[]": "groupInvitationLinkAdministrativeRolesArrayPermissionsArrayValues",
+    "GroupInvitationLinkConflictProblem.code": "groupInvitationLinkConflictProblemCodeValues",
+    "GroupInvitationLinkPreview.allOf.administrativeRoles[].permissions[]": "groupInvitationLinkPreviewAllOfAdministrativeRolesArrayPermissionsArrayValues",
+    "GroupInvitationLinkAcceptance.outcome": "groupInvitationLinkAcceptanceOutcomeValues",
+    "FollowedGroup.availability": "followedGroupAvailabilityValues",
+    "InterestedGroupEvent.availability": "interestedGroupEventAvailabilityValues",
+    "InterestedGroupEvent.event.status": "interestedGroupEventEventStatusValues"
 } as const

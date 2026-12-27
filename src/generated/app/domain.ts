@@ -198,6 +198,48 @@ export type GroupEvent = Domain<GroupEventTransport>
 export type ManagedGroupEventTransport = components['schemas']['ManagedGroupEvent']
 export type ManagedGroupEvent = Domain<ManagedGroupEventTransport>
 
+export type GroupPositionDefinitionTransport = components['schemas']['GroupPositionDefinition']
+export type GroupPositionDefinition = Domain<GroupPositionDefinitionTransport>
+
+export type GroupPositionOptionTransport = components['schemas']['GroupPositionOption']
+export type GroupPositionOption = Domain<GroupPositionOptionTransport>
+
+export type GroupPositionDetailTransport = components['schemas']['GroupPositionDetail']
+export type GroupPositionDetail = Domain<GroupPositionDetailTransport>
+
+export type GroupPositionChangesTransport = components['schemas']['GroupPositionChanges']
+export type GroupPositionChanges = Domain<GroupPositionChangesTransport>
+
+export type GroupInvitationLinkTransport = components['schemas']['GroupInvitationLink']
+export type GroupInvitationLink = Domain<GroupInvitationLinkTransport>
+
+export type GroupInvitationLinkPositionPolicyTransport = components['schemas']['GroupInvitationLinkPositionPolicy']
+export type GroupInvitationLinkPositionPolicy = Domain<GroupInvitationLinkPositionPolicyTransport>
+
+export type CreatedGroupInvitationLinkTransport = components['schemas']['CreatedGroupInvitationLink']
+export type CreatedGroupInvitationLink = Domain<CreatedGroupInvitationLinkTransport>
+
+export type PublicGroupInvitationLinkPreviewTransport = components['schemas']['PublicGroupInvitationLinkPreview']
+export type PublicGroupInvitationLinkPreview = Domain<PublicGroupInvitationLinkPreviewTransport>
+
+export type GroupInvitationLinkPreviewTransport = components['schemas']['GroupInvitationLinkPreview']
+export type GroupInvitationLinkPreview = Domain<GroupInvitationLinkPreviewTransport>
+
+export type GroupInvitationLinkAcceptanceTransport = components['schemas']['GroupInvitationLinkAcceptance']
+export type GroupInvitationLinkAcceptance = Domain<GroupInvitationLinkAcceptanceTransport>
+
+export type FollowedGroupTransport = components['schemas']['FollowedGroup']
+export type FollowedGroup = Domain<FollowedGroupTransport>
+
+export type PublicGroupFollowerCountTransport = components['schemas']['PublicGroupFollowerCount']
+export type PublicGroupFollowerCount = Domain<PublicGroupFollowerCountTransport>
+
+export type InterestedGroupEventTransport = components['schemas']['InterestedGroupEvent']
+export type InterestedGroupEvent = Domain<InterestedGroupEventTransport>
+
+export type PublicGroupEventInterestCountTransport = components['schemas']['PublicGroupEventInterestCount']
+export type PublicGroupEventInterestCount = Domain<PublicGroupEventInterestCountTransport>
+
 export type ExchangeNoticeSubscriptionTransport = components['schemas']['ExchangeNoticeSubscription']
 export type ExchangeNoticeSubscription = Domain<ExchangeNoticeSubscriptionTransport>
 
@@ -714,6 +756,110 @@ export const domainModelDefinitions = {
         "identityFields": [
             "id"
         ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupPositionDefinition": {
+        "schema": "GroupPositionDefinition",
+        "transportFields": [],
+        "identityFields": [
+            "id"
+        ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupPositionOption": {
+        "schema": "GroupPositionOption",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupPositionDetail": {
+        "schema": "GroupPositionDetail",
+        "transportFields": [],
+        "identityFields": [
+            "id"
+        ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupPositionChanges": {
+        "schema": "GroupPositionChanges",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupInvitationLink": {
+        "schema": "GroupInvitationLink",
+        "transportFields": [],
+        "identityFields": [
+            "id"
+        ],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupInvitationLinkPositionPolicy": {
+        "schema": "GroupInvitationLinkPositionPolicy",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "CreatedGroupInvitationLink": {
+        "schema": "CreatedGroupInvitationLink",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "PublicGroupInvitationLinkPreview": {
+        "schema": "PublicGroupInvitationLinkPreview",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupInvitationLinkPreview": {
+        "schema": "GroupInvitationLinkPreview",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "GroupInvitationLinkAcceptance": {
+        "schema": "GroupInvitationLinkAcceptance",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "FollowedGroup": {
+        "schema": "FollowedGroup",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "PublicGroupFollowerCount": {
+        "schema": "PublicGroupFollowerCount",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "InterestedGroupEvent": {
+        "schema": "InterestedGroupEvent",
+        "transportFields": [],
+        "identityFields": [],
+        "readOnlyFields": [],
+        "relations": {}
+    },
+    "PublicGroupEventInterestCount": {
+        "schema": "PublicGroupEventInterestCount",
+        "transportFields": [],
+        "identityFields": [],
         "readOnlyFields": [],
         "relations": {}
     },

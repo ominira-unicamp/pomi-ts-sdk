@@ -155,6 +155,13 @@ export const problemCatalog = {
         "title": "Muitos uploads de imagem",
         "hasFields": false
     },
+    "urn:pomi:problem:group-invitation-link-conflict": {
+        "schemaName": "GroupInvitationLinkConflictProblem",
+        "type": "urn:pomi:problem:group-invitation-link-conflict",
+        "status": 409,
+        "title": "Não foi possível concluir o ingresso",
+        "hasFields": false
+    },
     "urn:pomi:problem:invalid-student-profile": {
         "schemaName": "InvalidStudentProfileProblem",
         "type": "urn:pomi:problem:invalid-student-profile",
@@ -168,6 +175,11 @@ export const operationProblemTypes = {
     "acceptGroupInvitation": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
+    ],
+    "acceptGroupInvitationLink": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:group-invitation-link-conflict"
     ],
     "acceptUserFriendship": [
         "urn:pomi:problem:invalid-request",
@@ -229,6 +241,16 @@ export const operationProblemTypes = {
     ],
     "createGroupInvitation": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "createGroupInvitationLink": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
+    ],
+    "createGroupPositionDefinition": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
     ],
     "createGroupRole": [
         "urn:pomi:problem:invalid-request"
@@ -343,6 +365,11 @@ export const operationProblemTypes = {
     "deleteUserInterest": [
         "urn:pomi:problem:invalid-request"
     ],
+    "followGroup": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
+    ],
     "getCategory": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
@@ -391,6 +418,12 @@ export const operationProblemTypes = {
         "urn:pomi:problem:reference-not-found",
         "urn:pomi:problem:invalid-professor-evaluation"
     ],
+    "getPublicGroupEventInterestCounts": [
+        "urn:pomi:problem:invalid-request"
+    ],
+    "getPublicGroupFollowerCounts": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "getPublicGroupMembership": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
@@ -415,11 +448,17 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "getUserEventInterestStates": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "getUserFeedbackReport": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found",
         "urn:pomi:problem:invalid-feedback-report",
         "urn:pomi:problem:feedback-rate-limit"
+    ],
+    "getUserGroupFollowStates": [
+        "urn:pomi:problem:invalid-request"
     ],
     "getUserGroupMembership": [
         "urn:pomi:problem:invalid-request",
@@ -475,8 +514,20 @@ export const operationProblemTypes = {
     "listGroupEvents": [
         "urn:pomi:problem:invalid-request"
     ],
+    "listGroupInvitationLinks": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found"
+    ],
     "listGroupInvitations": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "listGroupPositionDefinitions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found"
+    ],
+    "listGroupPositionOptions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found"
     ],
     "listGroupRoles": [
         "urn:pomi:problem:invalid-request"
@@ -492,6 +543,10 @@ export const operationProblemTypes = {
     ],
     "listManagedGroupMemberships": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "listManagedGroupPositions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found"
     ],
     "listPendingProfessorEvaluations": [
         "urn:pomi:problem:invalid-request"
@@ -525,6 +580,9 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "listUserEventInterests": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "listUserFeedbackMessages": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found",
@@ -537,8 +595,15 @@ export const operationProblemTypes = {
     "listUserFriendships": [
         "urn:pomi:problem:invalid-request"
     ],
+    "listUserGroupFollows": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "listUserGroupMemberships": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "listUserGroupPositions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found"
     ],
     "listUserInterests": [
         "urn:pomi:problem:invalid-request"
@@ -548,6 +613,11 @@ export const operationProblemTypes = {
     ],
     "listUserSharedPeriodPlans": [
         "urn:pomi:problem:invalid-request"
+    ],
+    "markEventInterest": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
     ],
     "markFeedbackRead": [
         "urn:pomi:problem:invalid-request",
@@ -560,6 +630,16 @@ export const operationProblemTypes = {
         "urn:pomi:problem:resource-not-found",
         "urn:pomi:problem:invalid-feedback-report",
         "urn:pomi:problem:feedback-rate-limit"
+    ],
+    "previewGroupInvitationLink": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:group-invitation-link-conflict"
+    ],
+    "previewPublicGroupInvitationLink": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:group-invitation-link-conflict"
     ],
     "publishGroupEvent": [
         "urn:pomi:problem:invalid-request",
@@ -591,9 +671,20 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:reference-not-found"
     ],
+    "removeEventInterest": [
+        "urn:pomi:problem:invalid-request"
+    ],
     "replaceBotGrant": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
+    ],
+    "revokeGroupInvitationLink": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
+    ],
+    "unfollowGroup": [
+        "urn:pomi:problem:invalid-request"
     ],
     "unsubscribeExchangeNotices": [
         "urn:pomi:problem:invalid-request"
@@ -631,6 +722,11 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "updateGroupPositionDefinition": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
+    ],
     "updateGroupRole": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
@@ -638,6 +734,11 @@ export const operationProblemTypes = {
     "updateManagedGroupMembership": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
+    ],
+    "updateManagedGroupPositions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
     ],
     "updatePeriodPlans": [
         "urn:pomi:problem:invalid-request",
@@ -677,6 +778,11 @@ export const operationProblemTypes = {
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:resource-not-found"
     ],
+    "updateUserGroupPositions": [
+        "urn:pomi:problem:invalid-request",
+        "urn:pomi:problem:resource-not-found",
+        "urn:pomi:problem:conflict"
+    ],
     "updateUserInterest": [
         "urn:pomi:problem:invalid-request",
         "urn:pomi:problem:reference-not-found"
@@ -715,6 +821,7 @@ export type ProblemByType = {
     "urn:pomi:problem:payload-too-large": components['schemas']["PayloadTooLargeProblem"]
     "urn:pomi:problem:unprocessable-entity": components['schemas']["UnprocessableEntityProblem"]
     "urn:pomi:problem:media-upload-rate-limit": components['schemas']["MediaUploadRateLimitProblem"]
+    "urn:pomi:problem:group-invitation-link-conflict": components['schemas']["GroupInvitationLinkConflictProblem"]
     "urn:pomi:problem:invalid-student-profile": components['schemas']["InvalidStudentProfileProblem"]
 }
 export type AnyProblem = ProblemByType[ProblemType]

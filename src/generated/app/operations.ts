@@ -27,6 +27,9 @@ type OperationInput<Path, Query, Header, Body, BodyRequired extends boolean> =
 export type acceptGroupInvitationInput = OperationInput<operations["acceptGroupInvitation"]['parameters']['path'], operations["acceptGroupInvitation"]['parameters']['query'], operations["acceptGroupInvitation"]['parameters']['header'], RequestBodyOf<operations["acceptGroupInvitation"]>, false>
 export type acceptGroupInvitationOutput = import('./domain.js').OwnGroupMembership
 export type acceptGroupInvitationProblem = operations["acceptGroupInvitation"]['responses'][400]['content']["application/problem+json"] | operations["acceptGroupInvitation"]['responses'][404]['content']["application/problem+json"] | operations["acceptGroupInvitation"]['responses'][500]['content']["application/problem+json"]
+export type acceptGroupInvitationLinkInput = OperationInput<operations["acceptGroupInvitationLink"]['parameters']['path'], operations["acceptGroupInvitationLink"]['parameters']['query'], operations["acceptGroupInvitationLink"]['parameters']['header'], RequestBodyOf<operations["acceptGroupInvitationLink"]>, true>
+export type acceptGroupInvitationLinkOutput = import('./domain.js').GroupInvitationLinkAcceptance
+export type acceptGroupInvitationLinkProblem = operations["acceptGroupInvitationLink"]['responses'][400]['content']["application/problem+json"] | operations["acceptGroupInvitationLink"]['responses'][404]['content']["application/problem+json"] | operations["acceptGroupInvitationLink"]['responses'][409]['content']["application/problem+json"] | operations["acceptGroupInvitationLink"]['responses'][500]['content']["application/problem+json"]
 export type acceptUserFriendshipInput = OperationInput<operations["acceptUserFriendship"]['parameters']['path'], operations["acceptUserFriendship"]['parameters']['query'], operations["acceptUserFriendship"]['parameters']['header'], RequestBodyOf<operations["acceptUserFriendship"]>, false>
 export type acceptUserFriendshipOutput = import('./domain.js').UserFriendship
 export type acceptUserFriendshipProblem = operations["acceptUserFriendship"]['responses'][400]['content']["application/problem+json"] | operations["acceptUserFriendship"]['responses'][404]['content']["application/problem+json"] | operations["acceptUserFriendship"]['responses'][409]['content']["application/problem+json"] | operations["acceptUserFriendship"]['responses'][500]['content']["application/problem+json"]
@@ -69,6 +72,12 @@ export type createGroupEventProblem = operations["createGroupEvent"]['responses'
 export type createGroupInvitationInput = OperationInput<operations["createGroupInvitation"]['parameters']['path'], operations["createGroupInvitation"]['parameters']['query'], operations["createGroupInvitation"]['parameters']['header'], RequestBodyOf<operations["createGroupInvitation"]>, true>
 export type createGroupInvitationOutput = import('./domain.js').GroupInvitation
 export type createGroupInvitationProblem = operations["createGroupInvitation"]['responses'][400]['content']["application/problem+json"] | operations["createGroupInvitation"]['responses'][500]['content']["application/problem+json"]
+export type createGroupInvitationLinkInput = OperationInput<operations["createGroupInvitationLink"]['parameters']['path'], operations["createGroupInvitationLink"]['parameters']['query'], operations["createGroupInvitationLink"]['parameters']['header'], RequestBodyOf<operations["createGroupInvitationLink"]>, true>
+export type createGroupInvitationLinkOutput = import('./domain.js').CreatedGroupInvitationLink
+export type createGroupInvitationLinkProblem = operations["createGroupInvitationLink"]['responses'][400]['content']["application/problem+json"] | operations["createGroupInvitationLink"]['responses'][404]['content']["application/problem+json"] | operations["createGroupInvitationLink"]['responses'][409]['content']["application/problem+json"] | operations["createGroupInvitationLink"]['responses'][500]['content']["application/problem+json"]
+export type createGroupPositionDefinitionInput = OperationInput<operations["createGroupPositionDefinition"]['parameters']['path'], operations["createGroupPositionDefinition"]['parameters']['query'], operations["createGroupPositionDefinition"]['parameters']['header'], RequestBodyOf<operations["createGroupPositionDefinition"]>, true>
+export type createGroupPositionDefinitionOutput = import('./domain.js').GroupPositionDefinition
+export type createGroupPositionDefinitionProblem = operations["createGroupPositionDefinition"]['responses'][400]['content']["application/problem+json"] | operations["createGroupPositionDefinition"]['responses'][404]['content']["application/problem+json"] | operations["createGroupPositionDefinition"]['responses'][409]['content']["application/problem+json"] | operations["createGroupPositionDefinition"]['responses'][500]['content']["application/problem+json"]
 export type createGroupRoleInput = OperationInput<operations["createGroupRole"]['parameters']['path'], operations["createGroupRole"]['parameters']['query'], operations["createGroupRole"]['parameters']['header'], RequestBodyOf<operations["createGroupRole"]>, true>
 export type createGroupRoleOutput = import('./domain.js').GroupRole
 export type createGroupRoleProblem = operations["createGroupRole"]['responses'][400]['content']["application/problem+json"] | operations["createGroupRole"]['responses'][500]['content']["application/problem+json"]
@@ -138,6 +147,9 @@ export type deleteUserFriendshipProblem = operations["deleteUserFriendship"]['re
 export type deleteUserInterestInput = OperationInput<operations["deleteUserInterest"]['parameters']['path'], operations["deleteUserInterest"]['parameters']['query'], operations["deleteUserInterest"]['parameters']['header'], RequestBodyOf<operations["deleteUserInterest"]>, false>
 export type deleteUserInterestOutput = void
 export type deleteUserInterestProblem = operations["deleteUserInterest"]['responses'][400]['content']["application/problem+json"] | operations["deleteUserInterest"]['responses'][500]['content']["application/problem+json"]
+export type followGroupInput = OperationInput<operations["followGroup"]['parameters']['path'], operations["followGroup"]['parameters']['query'], operations["followGroup"]['parameters']['header'], RequestBodyOf<operations["followGroup"]>, false>
+export type followGroupOutput = void
+export type followGroupProblem = operations["followGroup"]['responses'][400]['content']["application/problem+json"] | operations["followGroup"]['responses'][404]['content']["application/problem+json"] | operations["followGroup"]['responses'][409]['content']["application/problem+json"] | operations["followGroup"]['responses'][500]['content']["application/problem+json"]
 export type getCategoryInput = OperationInput<operations["getCategory"]['parameters']['path'], operations["getCategory"]['parameters']['query'], operations["getCategory"]['parameters']['header'], RequestBodyOf<operations["getCategory"]>, false>
 export type getCategoryOutput = import('./domain.js').Category
 export type getCategoryProblem = operations["getCategory"]['responses'][400]['content']["application/problem+json"] | operations["getCategory"]['responses'][404]['content']["application/problem+json"] | operations["getCategory"]['responses'][500]['content']["application/problem+json"]
@@ -171,6 +183,12 @@ export type getPeriodPlansProblem = operations["getPeriodPlans"]['responses'][40
 export type getProfessorEvaluationInput = OperationInput<operations["getProfessorEvaluation"]['parameters']['path'], operations["getProfessorEvaluation"]['parameters']['query'], operations["getProfessorEvaluation"]['parameters']['header'], RequestBodyOf<operations["getProfessorEvaluation"]>, false>
 export type getProfessorEvaluationOutput = import('./domain.js').ProfessorEvaluationEligibility
 export type getProfessorEvaluationProblem = operations["getProfessorEvaluation"]['responses'][400]['content']["application/problem+json"] | operations["getProfessorEvaluation"]['responses'][422]['content']["application/problem+json"] | operations["getProfessorEvaluation"]['responses'][500]['content']["application/problem+json"]
+export type getPublicGroupEventInterestCountsInput = OperationInput<operations["getPublicGroupEventInterestCounts"]['parameters']['path'], operations["getPublicGroupEventInterestCounts"]['parameters']['query'], operations["getPublicGroupEventInterestCounts"]['parameters']['header'], RequestBodyOf<operations["getPublicGroupEventInterestCounts"]>, false>
+export type getPublicGroupEventInterestCountsOutput = operations["getPublicGroupEventInterestCounts"]['responses'][200]['content']["application/json"]
+export type getPublicGroupEventInterestCountsProblem = operations["getPublicGroupEventInterestCounts"]['responses'][400]['content']["application/problem+json"] | operations["getPublicGroupEventInterestCounts"]['responses'][500]['content']["application/problem+json"]
+export type getPublicGroupFollowerCountsInput = OperationInput<operations["getPublicGroupFollowerCounts"]['parameters']['path'], operations["getPublicGroupFollowerCounts"]['parameters']['query'], operations["getPublicGroupFollowerCounts"]['parameters']['header'], RequestBodyOf<operations["getPublicGroupFollowerCounts"]>, false>
+export type getPublicGroupFollowerCountsOutput = operations["getPublicGroupFollowerCounts"]['responses'][200]['content']["application/json"]
+export type getPublicGroupFollowerCountsProblem = operations["getPublicGroupFollowerCounts"]['responses'][400]['content']["application/problem+json"] | operations["getPublicGroupFollowerCounts"]['responses'][500]['content']["application/problem+json"]
 export type getPublicGroupMembershipInput = OperationInput<operations["getPublicGroupMembership"]['parameters']['path'], operations["getPublicGroupMembership"]['parameters']['query'], operations["getPublicGroupMembership"]['parameters']['header'], RequestBodyOf<operations["getPublicGroupMembership"]>, false>
 export type getPublicGroupMembershipOutput = import('./domain.js').PublicGroupMembership
 export type getPublicGroupMembershipProblem = operations["getPublicGroupMembership"]['responses'][400]['content']["application/problem+json"] | operations["getPublicGroupMembership"]['responses'][404]['content']["application/problem+json"] | operations["getPublicGroupMembership"]['responses'][500]['content']["application/problem+json"]
@@ -189,9 +207,15 @@ export type getTagProblem = operations["getTag"]['responses'][400]['content']["a
 export type getUserInput = OperationInput<operations["getUser"]['parameters']['path'], operations["getUser"]['parameters']['query'], operations["getUser"]['parameters']['header'], RequestBodyOf<operations["getUser"]>, false>
 export type getUserOutput = import('./domain.js').User
 export type getUserProblem = operations["getUser"]['responses'][400]['content']["application/problem+json"] | operations["getUser"]['responses'][404]['content']["application/problem+json"] | operations["getUser"]['responses'][500]['content']["application/problem+json"]
+export type getUserEventInterestStatesInput = OperationInput<operations["getUserEventInterestStates"]['parameters']['path'], operations["getUserEventInterestStates"]['parameters']['query'], operations["getUserEventInterestStates"]['parameters']['header'], RequestBodyOf<operations["getUserEventInterestStates"]>, false>
+export type getUserEventInterestStatesOutput = operations["getUserEventInterestStates"]['responses'][200]['content']["application/json"]
+export type getUserEventInterestStatesProblem = operations["getUserEventInterestStates"]['responses'][400]['content']["application/problem+json"] | operations["getUserEventInterestStates"]['responses'][500]['content']["application/problem+json"]
 export type getUserFeedbackReportInput = OperationInput<operations["getUserFeedbackReport"]['parameters']['path'], operations["getUserFeedbackReport"]['parameters']['query'], operations["getUserFeedbackReport"]['parameters']['header'], RequestBodyOf<operations["getUserFeedbackReport"]>, false>
 export type getUserFeedbackReportOutput = import('./domain.js').FeedbackReportDetail
 export type getUserFeedbackReportProblem = operations["getUserFeedbackReport"]['responses'][400]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][404]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][422]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][429]['content']["application/problem+json"] | operations["getUserFeedbackReport"]['responses'][500]['content']["application/problem+json"]
+export type getUserGroupFollowStatesInput = OperationInput<operations["getUserGroupFollowStates"]['parameters']['path'], operations["getUserGroupFollowStates"]['parameters']['query'], operations["getUserGroupFollowStates"]['parameters']['header'], RequestBodyOf<operations["getUserGroupFollowStates"]>, false>
+export type getUserGroupFollowStatesOutput = operations["getUserGroupFollowStates"]['responses'][200]['content']["application/json"]
+export type getUserGroupFollowStatesProblem = operations["getUserGroupFollowStates"]['responses'][400]['content']["application/problem+json"] | operations["getUserGroupFollowStates"]['responses'][500]['content']["application/problem+json"]
 export type getUserGroupMembershipInput = OperationInput<operations["getUserGroupMembership"]['parameters']['path'], operations["getUserGroupMembership"]['parameters']['query'], operations["getUserGroupMembership"]['parameters']['header'], RequestBodyOf<operations["getUserGroupMembership"]>, false>
 export type getUserGroupMembershipOutput = import('./domain.js').OwnGroupMembership
 export type getUserGroupMembershipProblem = operations["getUserGroupMembership"]['responses'][400]['content']["application/problem+json"] | operations["getUserGroupMembership"]['responses'][404]['content']["application/problem+json"] | operations["getUserGroupMembership"]['responses'][500]['content']["application/problem+json"]
@@ -237,9 +261,18 @@ export type listFeedbackReportsProblem = operations["listFeedbackReports"]['resp
 export type listGroupEventsInput = OperationInput<operations["listGroupEvents"]['parameters']['path'], operations["listGroupEvents"]['parameters']['query'], operations["listGroupEvents"]['parameters']['header'], RequestBodyOf<operations["listGroupEvents"]>, false>
 export type listGroupEventsOutput = import('./domain.js').Page<import('./domain.js').GroupEvent>
 export type listGroupEventsProblem = operations["listGroupEvents"]['responses'][400]['content']["application/problem+json"] | operations["listGroupEvents"]['responses'][500]['content']["application/problem+json"]
+export type listGroupInvitationLinksInput = OperationInput<operations["listGroupInvitationLinks"]['parameters']['path'], operations["listGroupInvitationLinks"]['parameters']['query'], operations["listGroupInvitationLinks"]['parameters']['header'], RequestBodyOf<operations["listGroupInvitationLinks"]>, false>
+export type listGroupInvitationLinksOutput = import('./domain.js').Page<import('./domain.js').GroupInvitationLink>
+export type listGroupInvitationLinksProblem = operations["listGroupInvitationLinks"]['responses'][400]['content']["application/problem+json"] | operations["listGroupInvitationLinks"]['responses'][404]['content']["application/problem+json"] | operations["listGroupInvitationLinks"]['responses'][500]['content']["application/problem+json"]
 export type listGroupInvitationsInput = OperationInput<operations["listGroupInvitations"]['parameters']['path'], operations["listGroupInvitations"]['parameters']['query'], operations["listGroupInvitations"]['parameters']['header'], RequestBodyOf<operations["listGroupInvitations"]>, false>
 export type listGroupInvitationsOutput = import('./domain.js').Page<import('./domain.js').GroupInvitation>
 export type listGroupInvitationsProblem = operations["listGroupInvitations"]['responses'][400]['content']["application/problem+json"] | operations["listGroupInvitations"]['responses'][500]['content']["application/problem+json"]
+export type listGroupPositionDefinitionsInput = OperationInput<operations["listGroupPositionDefinitions"]['parameters']['path'], operations["listGroupPositionDefinitions"]['parameters']['query'], operations["listGroupPositionDefinitions"]['parameters']['header'], RequestBodyOf<operations["listGroupPositionDefinitions"]>, false>
+export type listGroupPositionDefinitionsOutput = import('./domain.js').Page<import('./domain.js').GroupPositionDefinition>
+export type listGroupPositionDefinitionsProblem = operations["listGroupPositionDefinitions"]['responses'][400]['content']["application/problem+json"] | operations["listGroupPositionDefinitions"]['responses'][404]['content']["application/problem+json"] | operations["listGroupPositionDefinitions"]['responses'][500]['content']["application/problem+json"]
+export type listGroupPositionOptionsInput = OperationInput<operations["listGroupPositionOptions"]['parameters']['path'], operations["listGroupPositionOptions"]['parameters']['query'], operations["listGroupPositionOptions"]['parameters']['header'], RequestBodyOf<operations["listGroupPositionOptions"]>, false>
+export type listGroupPositionOptionsOutput = import('./domain.js').Page<import('./domain.js').GroupPositionOption>
+export type listGroupPositionOptionsProblem = operations["listGroupPositionOptions"]['responses'][400]['content']["application/problem+json"] | operations["listGroupPositionOptions"]['responses'][404]['content']["application/problem+json"] | operations["listGroupPositionOptions"]['responses'][500]['content']["application/problem+json"]
 export type listGroupRolesInput = OperationInput<operations["listGroupRoles"]['parameters']['path'], operations["listGroupRoles"]['parameters']['query'], operations["listGroupRoles"]['parameters']['header'], RequestBodyOf<operations["listGroupRoles"]>, false>
 export type listGroupRolesOutput = import('./domain.js').Page<import('./domain.js').GroupRole>
 export type listGroupRolesProblem = operations["listGroupRoles"]['responses'][400]['content']["application/problem+json"] | operations["listGroupRoles"]['responses'][500]['content']["application/problem+json"]
@@ -255,6 +288,9 @@ export type listManagedGroupInvitationsProblem = operations["listManagedGroupInv
 export type listManagedGroupMembershipsInput = OperationInput<operations["listManagedGroupMemberships"]['parameters']['path'], operations["listManagedGroupMemberships"]['parameters']['query'], operations["listManagedGroupMemberships"]['parameters']['header'], RequestBodyOf<operations["listManagedGroupMemberships"]>, false>
 export type listManagedGroupMembershipsOutput = import('./domain.js').Page<import('./domain.js').ManagedGroupMembership>
 export type listManagedGroupMembershipsProblem = operations["listManagedGroupMemberships"]['responses'][400]['content']["application/problem+json"] | operations["listManagedGroupMemberships"]['responses'][500]['content']["application/problem+json"]
+export type listManagedGroupPositionsInput = OperationInput<operations["listManagedGroupPositions"]['parameters']['path'], operations["listManagedGroupPositions"]['parameters']['query'], operations["listManagedGroupPositions"]['parameters']['header'], RequestBodyOf<operations["listManagedGroupPositions"]>, false>
+export type listManagedGroupPositionsOutput = import('./domain.js').Page<import('./domain.js').GroupPositionDetail>
+export type listManagedGroupPositionsProblem = operations["listManagedGroupPositions"]['responses'][400]['content']["application/problem+json"] | operations["listManagedGroupPositions"]['responses'][404]['content']["application/problem+json"] | operations["listManagedGroupPositions"]['responses'][500]['content']["application/problem+json"]
 export type listPendingProfessorEvaluationsInput = OperationInput<operations["listPendingProfessorEvaluations"]['parameters']['path'], SortQuery<operations["listPendingProfessorEvaluations"]['parameters']['query'], "courseCode" | "courseName" | "classCode" | "professorName">, operations["listPendingProfessorEvaluations"]['parameters']['header'], RequestBodyOf<operations["listPendingProfessorEvaluations"]>, false>
 export type listPendingProfessorEvaluationsOutput = import('./domain.js').Page<import('./domain.js').PendingProfessorEvaluation>
 export type listPendingProfessorEvaluationsProblem = operations["listPendingProfessorEvaluations"]['responses'][400]['content']["application/problem+json"] | operations["listPendingProfessorEvaluations"]['responses'][500]['content']["application/problem+json"]
@@ -285,6 +321,9 @@ export type listTagsProblem = operations["listTags"]['responses'][400]['content'
 export type listUserAbsencesInput = OperationInput<operations["listUserAbsences"]['parameters']['path'], SortQuery<operations["listUserAbsences"]['parameters']['query'], "date" | "courseCode" | "classCode" | "start" | "createdAt">, operations["listUserAbsences"]['parameters']['header'], RequestBodyOf<operations["listUserAbsences"]>, false>
 export type listUserAbsencesOutput = import('./domain.js').Page<import('./domain.js').StudentAbsence>
 export type listUserAbsencesProblem = operations["listUserAbsences"]['responses'][400]['content']["application/problem+json"] | operations["listUserAbsences"]['responses'][404]['content']["application/problem+json"] | operations["listUserAbsences"]['responses'][500]['content']["application/problem+json"]
+export type listUserEventInterestsInput = OperationInput<operations["listUserEventInterests"]['parameters']['path'], operations["listUserEventInterests"]['parameters']['query'], operations["listUserEventInterests"]['parameters']['header'], RequestBodyOf<operations["listUserEventInterests"]>, false>
+export type listUserEventInterestsOutput = import('./domain.js').Page<import('./domain.js').InterestedGroupEvent>
+export type listUserEventInterestsProblem = operations["listUserEventInterests"]['responses'][400]['content']["application/problem+json"] | operations["listUserEventInterests"]['responses'][500]['content']["application/problem+json"]
 export type listUserFeedbackMessagesInput = OperationInput<operations["listUserFeedbackMessages"]['parameters']['path'], SortQuery<operations["listUserFeedbackMessages"]['parameters']['query'], "sequence">, operations["listUserFeedbackMessages"]['parameters']['header'], RequestBodyOf<operations["listUserFeedbackMessages"]>, false>
 export type listUserFeedbackMessagesOutput = import('./domain.js').Page<import('./domain.js').FeedbackMessage>
 export type listUserFeedbackMessagesProblem = operations["listUserFeedbackMessages"]['responses'][400]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][404]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][422]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][429]['content']["application/problem+json"] | operations["listUserFeedbackMessages"]['responses'][500]['content']["application/problem+json"]
@@ -294,9 +333,15 @@ export type listUserFeedbackReportsProblem = operations["listUserFeedbackReports
 export type listUserFriendshipsInput = OperationInput<operations["listUserFriendships"]['parameters']['path'], SortQuery<operations["listUserFriendships"]['parameters']['query'], "updatedAt" | "status">, operations["listUserFriendships"]['parameters']['header'], RequestBodyOf<operations["listUserFriendships"]>, false>
 export type listUserFriendshipsOutput = import('./domain.js').Page<import('./domain.js').UserFriendship>
 export type listUserFriendshipsProblem = operations["listUserFriendships"]['responses'][400]['content']["application/problem+json"] | operations["listUserFriendships"]['responses'][500]['content']["application/problem+json"]
+export type listUserGroupFollowsInput = OperationInput<operations["listUserGroupFollows"]['parameters']['path'], operations["listUserGroupFollows"]['parameters']['query'], operations["listUserGroupFollows"]['parameters']['header'], RequestBodyOf<operations["listUserGroupFollows"]>, false>
+export type listUserGroupFollowsOutput = import('./domain.js').Page<import('./domain.js').FollowedGroup>
+export type listUserGroupFollowsProblem = operations["listUserGroupFollows"]['responses'][400]['content']["application/problem+json"] | operations["listUserGroupFollows"]['responses'][500]['content']["application/problem+json"]
 export type listUserGroupMembershipsInput = OperationInput<operations["listUserGroupMemberships"]['parameters']['path'], operations["listUserGroupMemberships"]['parameters']['query'], operations["listUserGroupMemberships"]['parameters']['header'], RequestBodyOf<operations["listUserGroupMemberships"]>, false>
 export type listUserGroupMembershipsOutput = import('./domain.js').Page<import('./domain.js').OwnGroupMembership>
 export type listUserGroupMembershipsProblem = operations["listUserGroupMemberships"]['responses'][400]['content']["application/problem+json"] | operations["listUserGroupMemberships"]['responses'][500]['content']["application/problem+json"]
+export type listUserGroupPositionsInput = OperationInput<operations["listUserGroupPositions"]['parameters']['path'], operations["listUserGroupPositions"]['parameters']['query'], operations["listUserGroupPositions"]['parameters']['header'], RequestBodyOf<operations["listUserGroupPositions"]>, false>
+export type listUserGroupPositionsOutput = import('./domain.js').Page<import('./domain.js').GroupPositionDetail>
+export type listUserGroupPositionsProblem = operations["listUserGroupPositions"]['responses'][400]['content']["application/problem+json"] | operations["listUserGroupPositions"]['responses'][404]['content']["application/problem+json"] | operations["listUserGroupPositions"]['responses'][500]['content']["application/problem+json"]
 export type listUserInterestsInput = OperationInput<operations["listUserInterests"]['parameters']['path'], SortQuery<operations["listUserInterests"]['parameters']['query'], "name">, operations["listUserInterests"]['parameters']['header'], RequestBodyOf<operations["listUserInterests"]>, false>
 export type listUserInterestsOutput = import('./domain.js').Page<import('./domain.js').UserInterest>
 export type listUserInterestsProblem = operations["listUserInterests"]['responses'][400]['content']["application/problem+json"] | operations["listUserInterests"]['responses'][500]['content']["application/problem+json"]
@@ -306,12 +351,21 @@ export type listUserPeopleProblem = operations["listUserPeople"]['responses'][40
 export type listUserSharedPeriodPlansInput = OperationInput<operations["listUserSharedPeriodPlans"]['parameters']['path'], SortQuery<operations["listUserSharedPeriodPlans"]['parameters']['query'], "updatedAt" | "name" | "studyPeriodYear">, operations["listUserSharedPeriodPlans"]['parameters']['header'], RequestBodyOf<operations["listUserSharedPeriodPlans"]>, false>
 export type listUserSharedPeriodPlansOutput = import('./domain.js').Page<import('./domain.js').SharedPeriodPlanning>
 export type listUserSharedPeriodPlansProblem = operations["listUserSharedPeriodPlans"]['responses'][400]['content']["application/problem+json"] | operations["listUserSharedPeriodPlans"]['responses'][500]['content']["application/problem+json"]
+export type markEventInterestInput = OperationInput<operations["markEventInterest"]['parameters']['path'], operations["markEventInterest"]['parameters']['query'], operations["markEventInterest"]['parameters']['header'], RequestBodyOf<operations["markEventInterest"]>, false>
+export type markEventInterestOutput = void
+export type markEventInterestProblem = operations["markEventInterest"]['responses'][400]['content']["application/problem+json"] | operations["markEventInterest"]['responses'][404]['content']["application/problem+json"] | operations["markEventInterest"]['responses'][409]['content']["application/problem+json"] | operations["markEventInterest"]['responses'][500]['content']["application/problem+json"]
 export type markFeedbackReadInput = OperationInput<operations["markFeedbackRead"]['parameters']['path'], operations["markFeedbackRead"]['parameters']['query'], operations["markFeedbackRead"]['parameters']['header'], RequestBodyOf<operations["markFeedbackRead"]>, true>
 export type markFeedbackReadOutput = void
 export type markFeedbackReadProblem = operations["markFeedbackRead"]['responses'][400]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][404]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][422]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][429]['content']["application/problem+json"] | operations["markFeedbackRead"]['responses'][500]['content']["application/problem+json"]
 export type markUserFeedbackReadInput = OperationInput<operations["markUserFeedbackRead"]['parameters']['path'], operations["markUserFeedbackRead"]['parameters']['query'], operations["markUserFeedbackRead"]['parameters']['header'], RequestBodyOf<operations["markUserFeedbackRead"]>, true>
 export type markUserFeedbackReadOutput = void
 export type markUserFeedbackReadProblem = operations["markUserFeedbackRead"]['responses'][400]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][404]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][422]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][429]['content']["application/problem+json"] | operations["markUserFeedbackRead"]['responses'][500]['content']["application/problem+json"]
+export type previewGroupInvitationLinkInput = OperationInput<operations["previewGroupInvitationLink"]['parameters']['path'], operations["previewGroupInvitationLink"]['parameters']['query'], operations["previewGroupInvitationLink"]['parameters']['header'], RequestBodyOf<operations["previewGroupInvitationLink"]>, true>
+export type previewGroupInvitationLinkOutput = import('./domain.js').GroupInvitationLinkPreview
+export type previewGroupInvitationLinkProblem = operations["previewGroupInvitationLink"]['responses'][400]['content']["application/problem+json"] | operations["previewGroupInvitationLink"]['responses'][404]['content']["application/problem+json"] | operations["previewGroupInvitationLink"]['responses'][409]['content']["application/problem+json"] | operations["previewGroupInvitationLink"]['responses'][500]['content']["application/problem+json"]
+export type previewPublicGroupInvitationLinkInput = OperationInput<operations["previewPublicGroupInvitationLink"]['parameters']['path'], operations["previewPublicGroupInvitationLink"]['parameters']['query'], operations["previewPublicGroupInvitationLink"]['parameters']['header'], RequestBodyOf<operations["previewPublicGroupInvitationLink"]>, true>
+export type previewPublicGroupInvitationLinkOutput = import('./domain.js').PublicGroupInvitationLinkPreview
+export type previewPublicGroupInvitationLinkProblem = operations["previewPublicGroupInvitationLink"]['responses'][400]['content']["application/problem+json"] | operations["previewPublicGroupInvitationLink"]['responses'][404]['content']["application/problem+json"] | operations["previewPublicGroupInvitationLink"]['responses'][409]['content']["application/problem+json"] | operations["previewPublicGroupInvitationLink"]['responses'][500]['content']["application/problem+json"]
 export type publishGroupEventInput = OperationInput<operations["publishGroupEvent"]['parameters']['path'], operations["publishGroupEvent"]['parameters']['query'], operations["publishGroupEvent"]['parameters']['header'], RequestBodyOf<operations["publishGroupEvent"]>, false>
 export type publishGroupEventOutput = import('./domain.js').ManagedGroupEvent
 export type publishGroupEventProblem = operations["publishGroupEvent"]['responses'][400]['content']["application/problem+json"] | operations["publishGroupEvent"]['responses'][404]['content']["application/problem+json"] | operations["publishGroupEvent"]['responses'][500]['content']["application/problem+json"]
@@ -324,9 +378,18 @@ export type putUserAvatarProblem = operations["putUserAvatar"]['responses'][400]
 export type removeCourseTagInput = OperationInput<operations["removeCourseTag"]['parameters']['path'], operations["removeCourseTag"]['parameters']['query'], operations["removeCourseTag"]['parameters']['header'], RequestBodyOf<operations["removeCourseTag"]>, false>
 export type removeCourseTagOutput = void
 export type removeCourseTagProblem = operations["removeCourseTag"]['responses'][400]['content']["application/problem+json"] | operations["removeCourseTag"]['responses'][422]['content']["application/problem+json"] | operations["removeCourseTag"]['responses'][500]['content']["application/problem+json"]
+export type removeEventInterestInput = OperationInput<operations["removeEventInterest"]['parameters']['path'], operations["removeEventInterest"]['parameters']['query'], operations["removeEventInterest"]['parameters']['header'], RequestBodyOf<operations["removeEventInterest"]>, false>
+export type removeEventInterestOutput = void
+export type removeEventInterestProblem = operations["removeEventInterest"]['responses'][400]['content']["application/problem+json"] | operations["removeEventInterest"]['responses'][500]['content']["application/problem+json"]
 export type replaceBotGrantInput = OperationInput<operations["replaceBotGrant"]['parameters']['path'], operations["replaceBotGrant"]['parameters']['query'], operations["replaceBotGrant"]['parameters']['header'], RequestBodyOf<operations["replaceBotGrant"]>, true>
 export type replaceBotGrantOutput = void
 export type replaceBotGrantProblem = operations["replaceBotGrant"]['responses'][400]['content']["application/problem+json"] | operations["replaceBotGrant"]['responses'][404]['content']["application/problem+json"] | operations["replaceBotGrant"]['responses'][500]['content']["application/problem+json"]
+export type revokeGroupInvitationLinkInput = OperationInput<operations["revokeGroupInvitationLink"]['parameters']['path'], operations["revokeGroupInvitationLink"]['parameters']['query'], operations["revokeGroupInvitationLink"]['parameters']['header'], RequestBodyOf<operations["revokeGroupInvitationLink"]>, false>
+export type revokeGroupInvitationLinkOutput = void
+export type revokeGroupInvitationLinkProblem = operations["revokeGroupInvitationLink"]['responses'][400]['content']["application/problem+json"] | operations["revokeGroupInvitationLink"]['responses'][404]['content']["application/problem+json"] | operations["revokeGroupInvitationLink"]['responses'][409]['content']["application/problem+json"] | operations["revokeGroupInvitationLink"]['responses'][500]['content']["application/problem+json"]
+export type unfollowGroupInput = OperationInput<operations["unfollowGroup"]['parameters']['path'], operations["unfollowGroup"]['parameters']['query'], operations["unfollowGroup"]['parameters']['header'], RequestBodyOf<operations["unfollowGroup"]>, false>
+export type unfollowGroupOutput = void
+export type unfollowGroupProblem = operations["unfollowGroup"]['responses'][400]['content']["application/problem+json"] | operations["unfollowGroup"]['responses'][500]['content']["application/problem+json"]
 export type unsubscribeExchangeNoticesInput = OperationInput<operations["unsubscribeExchangeNotices"]['parameters']['path'], operations["unsubscribeExchangeNotices"]['parameters']['query'], operations["unsubscribeExchangeNotices"]['parameters']['header'], RequestBodyOf<operations["unsubscribeExchangeNotices"]>, false>
 export type unsubscribeExchangeNoticesOutput = operations["unsubscribeExchangeNotices"]['responses'][200]['content']["application/json"]
 export type unsubscribeExchangeNoticesProblem = operations["unsubscribeExchangeNotices"]['responses'][400]['content']["application/problem+json"] | operations["unsubscribeExchangeNotices"]['responses'][500]['content']["application/problem+json"]
@@ -351,12 +414,18 @@ export type updateGroupProblem = operations["updateGroup"]['responses'][400]['co
 export type updateGroupEventInput = OperationInput<operations["updateGroupEvent"]['parameters']['path'], operations["updateGroupEvent"]['parameters']['query'], operations["updateGroupEvent"]['parameters']['header'], RequestBodyOf<operations["updateGroupEvent"]>, true>
 export type updateGroupEventOutput = import('./domain.js').ManagedGroupEvent
 export type updateGroupEventProblem = operations["updateGroupEvent"]['responses'][400]['content']["application/problem+json"] | operations["updateGroupEvent"]['responses'][404]['content']["application/problem+json"] | operations["updateGroupEvent"]['responses'][500]['content']["application/problem+json"]
+export type updateGroupPositionDefinitionInput = OperationInput<operations["updateGroupPositionDefinition"]['parameters']['path'], operations["updateGroupPositionDefinition"]['parameters']['query'], operations["updateGroupPositionDefinition"]['parameters']['header'], RequestBodyOf<operations["updateGroupPositionDefinition"]>, true>
+export type updateGroupPositionDefinitionOutput = import('./domain.js').GroupPositionDefinition
+export type updateGroupPositionDefinitionProblem = operations["updateGroupPositionDefinition"]['responses'][400]['content']["application/problem+json"] | operations["updateGroupPositionDefinition"]['responses'][404]['content']["application/problem+json"] | operations["updateGroupPositionDefinition"]['responses'][409]['content']["application/problem+json"] | operations["updateGroupPositionDefinition"]['responses'][500]['content']["application/problem+json"]
 export type updateGroupRoleInput = OperationInput<operations["updateGroupRole"]['parameters']['path'], operations["updateGroupRole"]['parameters']['query'], operations["updateGroupRole"]['parameters']['header'], RequestBodyOf<operations["updateGroupRole"]>, true>
 export type updateGroupRoleOutput = import('./domain.js').GroupRole
 export type updateGroupRoleProblem = operations["updateGroupRole"]['responses'][400]['content']["application/problem+json"] | operations["updateGroupRole"]['responses'][404]['content']["application/problem+json"] | operations["updateGroupRole"]['responses'][500]['content']["application/problem+json"]
 export type updateManagedGroupMembershipInput = OperationInput<operations["updateManagedGroupMembership"]['parameters']['path'], operations["updateManagedGroupMembership"]['parameters']['query'], operations["updateManagedGroupMembership"]['parameters']['header'], RequestBodyOf<operations["updateManagedGroupMembership"]>, true>
 export type updateManagedGroupMembershipOutput = import('./domain.js').ManagedGroupMembership
 export type updateManagedGroupMembershipProblem = operations["updateManagedGroupMembership"]['responses'][400]['content']["application/problem+json"] | operations["updateManagedGroupMembership"]['responses'][404]['content']["application/problem+json"] | operations["updateManagedGroupMembership"]['responses'][500]['content']["application/problem+json"]
+export type updateManagedGroupPositionsInput = OperationInput<operations["updateManagedGroupPositions"]['parameters']['path'], operations["updateManagedGroupPositions"]['parameters']['query'], operations["updateManagedGroupPositions"]['parameters']['header'], RequestBodyOf<operations["updateManagedGroupPositions"]>, true>
+export type updateManagedGroupPositionsOutput = import('./domain.js').GroupPositionChanges
+export type updateManagedGroupPositionsProblem = operations["updateManagedGroupPositions"]['responses'][400]['content']["application/problem+json"] | operations["updateManagedGroupPositions"]['responses'][404]['content']["application/problem+json"] | operations["updateManagedGroupPositions"]['responses'][409]['content']["application/problem+json"] | operations["updateManagedGroupPositions"]['responses'][500]['content']["application/problem+json"]
 export type updatePeriodPlansInput = OperationInput<operations["updatePeriodPlans"]['parameters']['path'], operations["updatePeriodPlans"]['parameters']['query'], operations["updatePeriodPlans"]['parameters']['header'], RequestBodyOf<operations["updatePeriodPlans"]>, true>
 export type updatePeriodPlansOutput = import('./domain.js').PeriodPlanning
 export type updatePeriodPlansProblem = operations["updatePeriodPlans"]['responses'][400]['content']["application/problem+json"] | operations["updatePeriodPlans"]['responses'][404]['content']["application/problem+json"] | operations["updatePeriodPlans"]['responses'][422]['content']["application/problem+json"] | operations["updatePeriodPlans"]['responses'][500]['content']["application/problem+json"]
@@ -378,6 +447,9 @@ export type updateUserProblem = operations["updateUser"]['responses'][400]['cont
 export type updateUserGroupMembershipInput = OperationInput<operations["updateUserGroupMembership"]['parameters']['path'], operations["updateUserGroupMembership"]['parameters']['query'], operations["updateUserGroupMembership"]['parameters']['header'], RequestBodyOf<operations["updateUserGroupMembership"]>, true>
 export type updateUserGroupMembershipOutput = import('./domain.js').OwnGroupMembership
 export type updateUserGroupMembershipProblem = operations["updateUserGroupMembership"]['responses'][400]['content']["application/problem+json"] | operations["updateUserGroupMembership"]['responses'][404]['content']["application/problem+json"] | operations["updateUserGroupMembership"]['responses'][500]['content']["application/problem+json"]
+export type updateUserGroupPositionsInput = OperationInput<operations["updateUserGroupPositions"]['parameters']['path'], operations["updateUserGroupPositions"]['parameters']['query'], operations["updateUserGroupPositions"]['parameters']['header'], RequestBodyOf<operations["updateUserGroupPositions"]>, true>
+export type updateUserGroupPositionsOutput = import('./domain.js').GroupPositionChanges
+export type updateUserGroupPositionsProblem = operations["updateUserGroupPositions"]['responses'][400]['content']["application/problem+json"] | operations["updateUserGroupPositions"]['responses'][404]['content']["application/problem+json"] | operations["updateUserGroupPositions"]['responses'][409]['content']["application/problem+json"] | operations["updateUserGroupPositions"]['responses'][500]['content']["application/problem+json"]
 export type updateUserInterestInput = OperationInput<operations["updateUserInterest"]['parameters']['path'], operations["updateUserInterest"]['parameters']['query'], operations["updateUserInterest"]['parameters']['header'], RequestBodyOf<operations["updateUserInterest"]>, false>
 export type updateUserInterestOutput = void
 export type updateUserInterestProblem = operations["updateUserInterest"]['responses'][400]['content']["application/problem+json"] | operations["updateUserInterest"]['responses'][422]['content']["application/problem+json"] | operations["updateUserInterest"]['responses'][500]['content']["application/problem+json"]
@@ -390,6 +462,7 @@ export type updateUserProfileProblem = operations["updateUserProfile"]['response
 
 export interface OperationInputs {
     acceptGroupInvitation: acceptGroupInvitationInput
+    acceptGroupInvitationLink: acceptGroupInvitationLinkInput
     acceptUserFriendship: acceptUserFriendshipInput
     addCourseTag: addCourseTagInput
     archiveGroup: archiveGroupInput
@@ -404,6 +477,8 @@ export interface OperationInputs {
     createGroup: createGroupInput
     createGroupEvent: createGroupEventInput
     createGroupInvitation: createGroupInvitationInput
+    createGroupInvitationLink: createGroupInvitationLinkInput
+    createGroupPositionDefinition: createGroupPositionDefinitionInput
     createGroupRole: createGroupRoleInput
     createPeriodPlans: createPeriodPlansInput
     createStudentAbsences: createStudentAbsencesInput
@@ -427,6 +502,7 @@ export interface OperationInputs {
     deleteUserAvatar: deleteUserAvatarInput
     deleteUserFriendship: deleteUserFriendshipInput
     deleteUserInterest: deleteUserInterestInput
+    followGroup: followGroupInput
     getCategory: getCategoryInput
     getCourseProfessorEvaluationSummary: getCourseProfessorEvaluationSummaryInput
     getCurrentUser: getCurrentUserInput
@@ -438,13 +514,17 @@ export interface OperationInputs {
     getImageVariant: getImageVariantInput
     getPeriodPlans: getPeriodPlansInput
     getProfessorEvaluation: getProfessorEvaluationInput
+    getPublicGroupEventInterestCounts: getPublicGroupEventInterestCountsInput
+    getPublicGroupFollowerCounts: getPublicGroupFollowerCountsInput
     getPublicGroupMembership: getPublicGroupMembershipInput
     getPublicSharedPeriodPlan: getPublicSharedPeriodPlanInput
     getStudentCourseAttempts: getStudentCourseAttemptsInput
     getStudents: getStudentsInput
     getTag: getTagInput
     getUser: getUserInput
+    getUserEventInterestStates: getUserEventInterestStatesInput
     getUserFeedbackReport: getUserFeedbackReportInput
+    getUserGroupFollowStates: getUserGroupFollowStatesInput
     getUserGroupMembership: getUserGroupMembershipInput
     getUserPerson: getUserPersonInput
     getUserPreferences: getUserPreferencesInput
@@ -460,12 +540,16 @@ export interface OperationInputs {
     listFeedbackMessages: listFeedbackMessagesInput
     listFeedbackReports: listFeedbackReportsInput
     listGroupEvents: listGroupEventsInput
+    listGroupInvitationLinks: listGroupInvitationLinksInput
     listGroupInvitations: listGroupInvitationsInput
+    listGroupPositionDefinitions: listGroupPositionDefinitionsInput
+    listGroupPositionOptions: listGroupPositionOptionsInput
     listGroupRoles: listGroupRolesInput
     listGroups: listGroupsInput
     listManagedGroupEvents: listManagedGroupEventsInput
     listManagedGroupInvitations: listManagedGroupInvitationsInput
     listManagedGroupMemberships: listManagedGroupMembershipsInput
+    listManagedGroupPositions: listManagedGroupPositionsInput
     listPendingProfessorEvaluations: listPendingProfessorEvaluationsInput
     listPeriodPlans: listPeriodPlansInput
     listProfessorEvaluationSummaries: listProfessorEvaluationSummariesInput
@@ -476,20 +560,29 @@ export interface OperationInputs {
     listTagCourses: listTagCoursesInput
     listTags: listTagsInput
     listUserAbsences: listUserAbsencesInput
+    listUserEventInterests: listUserEventInterestsInput
     listUserFeedbackMessages: listUserFeedbackMessagesInput
     listUserFeedbackReports: listUserFeedbackReportsInput
     listUserFriendships: listUserFriendshipsInput
+    listUserGroupFollows: listUserGroupFollowsInput
     listUserGroupMemberships: listUserGroupMembershipsInput
+    listUserGroupPositions: listUserGroupPositionsInput
     listUserInterests: listUserInterestsInput
     listUserPeople: listUserPeopleInput
     listUserSharedPeriodPlans: listUserSharedPeriodPlansInput
+    markEventInterest: markEventInterestInput
     markFeedbackRead: markFeedbackReadInput
     markUserFeedbackRead: markUserFeedbackReadInput
+    previewGroupInvitationLink: previewGroupInvitationLinkInput
+    previewPublicGroupInvitationLink: previewPublicGroupInvitationLinkInput
     publishGroupEvent: publishGroupEventInput
     putGroupAvatar: putGroupAvatarInput
     putUserAvatar: putUserAvatarInput
     removeCourseTag: removeCourseTagInput
+    removeEventInterest: removeEventInterestInput
     replaceBotGrant: replaceBotGrantInput
+    revokeGroupInvitationLink: revokeGroupInvitationLinkInput
+    unfollowGroup: unfollowGroupInput
     unsubscribeExchangeNotices: unsubscribeExchangeNoticesInput
     updateAuthIdentity: updateAuthIdentityInput
     updateCategory: updateCategoryInput
@@ -498,8 +591,10 @@ export interface OperationInputs {
     updateFeedbackReport: updateFeedbackReportInput
     updateGroup: updateGroupInput
     updateGroupEvent: updateGroupEventInput
+    updateGroupPositionDefinition: updateGroupPositionDefinitionInput
     updateGroupRole: updateGroupRoleInput
     updateManagedGroupMembership: updateManagedGroupMembershipInput
+    updateManagedGroupPositions: updateManagedGroupPositionsInput
     updatePeriodPlans: updatePeriodPlansInput
     updateProfessorEvaluation: updateProfessorEvaluationInput
     updateStudentCourseAttempts: updateStudentCourseAttemptsInput
@@ -507,6 +602,7 @@ export interface OperationInputs {
     updateTag: updateTagInput
     updateUser: updateUserInput
     updateUserGroupMembership: updateUserGroupMembershipInput
+    updateUserGroupPositions: updateUserGroupPositionsInput
     updateUserInterest: updateUserInterestInput
     updateUserPreferences: updateUserPreferencesInput
     updateUserProfile: updateUserProfileInput
@@ -514,6 +610,7 @@ export interface OperationInputs {
 
 export interface OperationOutputs {
     acceptGroupInvitation: acceptGroupInvitationOutput
+    acceptGroupInvitationLink: acceptGroupInvitationLinkOutput
     acceptUserFriendship: acceptUserFriendshipOutput
     addCourseTag: addCourseTagOutput
     archiveGroup: archiveGroupOutput
@@ -528,6 +625,8 @@ export interface OperationOutputs {
     createGroup: createGroupOutput
     createGroupEvent: createGroupEventOutput
     createGroupInvitation: createGroupInvitationOutput
+    createGroupInvitationLink: createGroupInvitationLinkOutput
+    createGroupPositionDefinition: createGroupPositionDefinitionOutput
     createGroupRole: createGroupRoleOutput
     createPeriodPlans: createPeriodPlansOutput
     createStudentAbsences: createStudentAbsencesOutput
@@ -551,6 +650,7 @@ export interface OperationOutputs {
     deleteUserAvatar: deleteUserAvatarOutput
     deleteUserFriendship: deleteUserFriendshipOutput
     deleteUserInterest: deleteUserInterestOutput
+    followGroup: followGroupOutput
     getCategory: getCategoryOutput
     getCourseProfessorEvaluationSummary: getCourseProfessorEvaluationSummaryOutput
     getCurrentUser: getCurrentUserOutput
@@ -562,13 +662,17 @@ export interface OperationOutputs {
     getImageVariant: getImageVariantOutput
     getPeriodPlans: getPeriodPlansOutput
     getProfessorEvaluation: getProfessorEvaluationOutput
+    getPublicGroupEventInterestCounts: getPublicGroupEventInterestCountsOutput
+    getPublicGroupFollowerCounts: getPublicGroupFollowerCountsOutput
     getPublicGroupMembership: getPublicGroupMembershipOutput
     getPublicSharedPeriodPlan: getPublicSharedPeriodPlanOutput
     getStudentCourseAttempts: getStudentCourseAttemptsOutput
     getStudents: getStudentsOutput
     getTag: getTagOutput
     getUser: getUserOutput
+    getUserEventInterestStates: getUserEventInterestStatesOutput
     getUserFeedbackReport: getUserFeedbackReportOutput
+    getUserGroupFollowStates: getUserGroupFollowStatesOutput
     getUserGroupMembership: getUserGroupMembershipOutput
     getUserPerson: getUserPersonOutput
     getUserPreferences: getUserPreferencesOutput
@@ -584,12 +688,16 @@ export interface OperationOutputs {
     listFeedbackMessages: listFeedbackMessagesOutput
     listFeedbackReports: listFeedbackReportsOutput
     listGroupEvents: listGroupEventsOutput
+    listGroupInvitationLinks: listGroupInvitationLinksOutput
     listGroupInvitations: listGroupInvitationsOutput
+    listGroupPositionDefinitions: listGroupPositionDefinitionsOutput
+    listGroupPositionOptions: listGroupPositionOptionsOutput
     listGroupRoles: listGroupRolesOutput
     listGroups: listGroupsOutput
     listManagedGroupEvents: listManagedGroupEventsOutput
     listManagedGroupInvitations: listManagedGroupInvitationsOutput
     listManagedGroupMemberships: listManagedGroupMembershipsOutput
+    listManagedGroupPositions: listManagedGroupPositionsOutput
     listPendingProfessorEvaluations: listPendingProfessorEvaluationsOutput
     listPeriodPlans: listPeriodPlansOutput
     listProfessorEvaluationSummaries: listProfessorEvaluationSummariesOutput
@@ -600,20 +708,29 @@ export interface OperationOutputs {
     listTagCourses: listTagCoursesOutput
     listTags: listTagsOutput
     listUserAbsences: listUserAbsencesOutput
+    listUserEventInterests: listUserEventInterestsOutput
     listUserFeedbackMessages: listUserFeedbackMessagesOutput
     listUserFeedbackReports: listUserFeedbackReportsOutput
     listUserFriendships: listUserFriendshipsOutput
+    listUserGroupFollows: listUserGroupFollowsOutput
     listUserGroupMemberships: listUserGroupMembershipsOutput
+    listUserGroupPositions: listUserGroupPositionsOutput
     listUserInterests: listUserInterestsOutput
     listUserPeople: listUserPeopleOutput
     listUserSharedPeriodPlans: listUserSharedPeriodPlansOutput
+    markEventInterest: markEventInterestOutput
     markFeedbackRead: markFeedbackReadOutput
     markUserFeedbackRead: markUserFeedbackReadOutput
+    previewGroupInvitationLink: previewGroupInvitationLinkOutput
+    previewPublicGroupInvitationLink: previewPublicGroupInvitationLinkOutput
     publishGroupEvent: publishGroupEventOutput
     putGroupAvatar: putGroupAvatarOutput
     putUserAvatar: putUserAvatarOutput
     removeCourseTag: removeCourseTagOutput
+    removeEventInterest: removeEventInterestOutput
     replaceBotGrant: replaceBotGrantOutput
+    revokeGroupInvitationLink: revokeGroupInvitationLinkOutput
+    unfollowGroup: unfollowGroupOutput
     unsubscribeExchangeNotices: unsubscribeExchangeNoticesOutput
     updateAuthIdentity: updateAuthIdentityOutput
     updateCategory: updateCategoryOutput
@@ -622,8 +739,10 @@ export interface OperationOutputs {
     updateFeedbackReport: updateFeedbackReportOutput
     updateGroup: updateGroupOutput
     updateGroupEvent: updateGroupEventOutput
+    updateGroupPositionDefinition: updateGroupPositionDefinitionOutput
     updateGroupRole: updateGroupRoleOutput
     updateManagedGroupMembership: updateManagedGroupMembershipOutput
+    updateManagedGroupPositions: updateManagedGroupPositionsOutput
     updatePeriodPlans: updatePeriodPlansOutput
     updateProfessorEvaluation: updateProfessorEvaluationOutput
     updateStudentCourseAttempts: updateStudentCourseAttemptsOutput
@@ -631,6 +750,7 @@ export interface OperationOutputs {
     updateTag: updateTagOutput
     updateUser: updateUserOutput
     updateUserGroupMembership: updateUserGroupMembershipOutput
+    updateUserGroupPositions: updateUserGroupPositionsOutput
     updateUserInterest: updateUserInterestOutput
     updateUserPreferences: updateUserPreferencesOutput
     updateUserProfile: updateUserProfileOutput
@@ -638,6 +758,7 @@ export interface OperationOutputs {
 
 export interface OperationProblems {
     acceptGroupInvitation: acceptGroupInvitationProblem
+    acceptGroupInvitationLink: acceptGroupInvitationLinkProblem
     acceptUserFriendship: acceptUserFriendshipProblem
     addCourseTag: addCourseTagProblem
     archiveGroup: archiveGroupProblem
@@ -652,6 +773,8 @@ export interface OperationProblems {
     createGroup: createGroupProblem
     createGroupEvent: createGroupEventProblem
     createGroupInvitation: createGroupInvitationProblem
+    createGroupInvitationLink: createGroupInvitationLinkProblem
+    createGroupPositionDefinition: createGroupPositionDefinitionProblem
     createGroupRole: createGroupRoleProblem
     createPeriodPlans: createPeriodPlansProblem
     createStudentAbsences: createStudentAbsencesProblem
@@ -675,6 +798,7 @@ export interface OperationProblems {
     deleteUserAvatar: deleteUserAvatarProblem
     deleteUserFriendship: deleteUserFriendshipProblem
     deleteUserInterest: deleteUserInterestProblem
+    followGroup: followGroupProblem
     getCategory: getCategoryProblem
     getCourseProfessorEvaluationSummary: getCourseProfessorEvaluationSummaryProblem
     getCurrentUser: getCurrentUserProblem
@@ -686,13 +810,17 @@ export interface OperationProblems {
     getImageVariant: getImageVariantProblem
     getPeriodPlans: getPeriodPlansProblem
     getProfessorEvaluation: getProfessorEvaluationProblem
+    getPublicGroupEventInterestCounts: getPublicGroupEventInterestCountsProblem
+    getPublicGroupFollowerCounts: getPublicGroupFollowerCountsProblem
     getPublicGroupMembership: getPublicGroupMembershipProblem
     getPublicSharedPeriodPlan: getPublicSharedPeriodPlanProblem
     getStudentCourseAttempts: getStudentCourseAttemptsProblem
     getStudents: getStudentsProblem
     getTag: getTagProblem
     getUser: getUserProblem
+    getUserEventInterestStates: getUserEventInterestStatesProblem
     getUserFeedbackReport: getUserFeedbackReportProblem
+    getUserGroupFollowStates: getUserGroupFollowStatesProblem
     getUserGroupMembership: getUserGroupMembershipProblem
     getUserPerson: getUserPersonProblem
     getUserPreferences: getUserPreferencesProblem
@@ -708,12 +836,16 @@ export interface OperationProblems {
     listFeedbackMessages: listFeedbackMessagesProblem
     listFeedbackReports: listFeedbackReportsProblem
     listGroupEvents: listGroupEventsProblem
+    listGroupInvitationLinks: listGroupInvitationLinksProblem
     listGroupInvitations: listGroupInvitationsProblem
+    listGroupPositionDefinitions: listGroupPositionDefinitionsProblem
+    listGroupPositionOptions: listGroupPositionOptionsProblem
     listGroupRoles: listGroupRolesProblem
     listGroups: listGroupsProblem
     listManagedGroupEvents: listManagedGroupEventsProblem
     listManagedGroupInvitations: listManagedGroupInvitationsProblem
     listManagedGroupMemberships: listManagedGroupMembershipsProblem
+    listManagedGroupPositions: listManagedGroupPositionsProblem
     listPendingProfessorEvaluations: listPendingProfessorEvaluationsProblem
     listPeriodPlans: listPeriodPlansProblem
     listProfessorEvaluationSummaries: listProfessorEvaluationSummariesProblem
@@ -724,20 +856,29 @@ export interface OperationProblems {
     listTagCourses: listTagCoursesProblem
     listTags: listTagsProblem
     listUserAbsences: listUserAbsencesProblem
+    listUserEventInterests: listUserEventInterestsProblem
     listUserFeedbackMessages: listUserFeedbackMessagesProblem
     listUserFeedbackReports: listUserFeedbackReportsProblem
     listUserFriendships: listUserFriendshipsProblem
+    listUserGroupFollows: listUserGroupFollowsProblem
     listUserGroupMemberships: listUserGroupMembershipsProblem
+    listUserGroupPositions: listUserGroupPositionsProblem
     listUserInterests: listUserInterestsProblem
     listUserPeople: listUserPeopleProblem
     listUserSharedPeriodPlans: listUserSharedPeriodPlansProblem
+    markEventInterest: markEventInterestProblem
     markFeedbackRead: markFeedbackReadProblem
     markUserFeedbackRead: markUserFeedbackReadProblem
+    previewGroupInvitationLink: previewGroupInvitationLinkProblem
+    previewPublicGroupInvitationLink: previewPublicGroupInvitationLinkProblem
     publishGroupEvent: publishGroupEventProblem
     putGroupAvatar: putGroupAvatarProblem
     putUserAvatar: putUserAvatarProblem
     removeCourseTag: removeCourseTagProblem
+    removeEventInterest: removeEventInterestProblem
     replaceBotGrant: replaceBotGrantProblem
+    revokeGroupInvitationLink: revokeGroupInvitationLinkProblem
+    unfollowGroup: unfollowGroupProblem
     unsubscribeExchangeNotices: unsubscribeExchangeNoticesProblem
     updateAuthIdentity: updateAuthIdentityProblem
     updateCategory: updateCategoryProblem
@@ -746,8 +887,10 @@ export interface OperationProblems {
     updateFeedbackReport: updateFeedbackReportProblem
     updateGroup: updateGroupProblem
     updateGroupEvent: updateGroupEventProblem
+    updateGroupPositionDefinition: updateGroupPositionDefinitionProblem
     updateGroupRole: updateGroupRoleProblem
     updateManagedGroupMembership: updateManagedGroupMembershipProblem
+    updateManagedGroupPositions: updateManagedGroupPositionsProblem
     updatePeriodPlans: updatePeriodPlansProblem
     updateProfessorEvaluation: updateProfessorEvaluationProblem
     updateStudentCourseAttempts: updateStudentCourseAttemptsProblem
@@ -755,6 +898,7 @@ export interface OperationProblems {
     updateTag: updateTagProblem
     updateUser: updateUserProblem
     updateUserGroupMembership: updateUserGroupMembershipProblem
+    updateUserGroupPositions: updateUserGroupPositionsProblem
     updateUserInterest: updateUserInterestProblem
     updateUserPreferences: updateUserPreferencesProblem
     updateUserProfile: updateUserProfileProblem
@@ -850,6 +994,168 @@ export const operationDefinitions = {
             "pathParameters": {
                 "userId": "userId",
                 "id": "id"
+            }
+        },
+        "pagination": null
+    },
+    "acceptGroupInvitationLink": {
+        "operationId": "acceptGroupInvitationLink",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/group-invitation-links/accept",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "acceptGroupInvitationLink",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                    },
+                    "termsVersion": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "position": {
+                        "anyOf": [
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "definitionId": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": true
+                                    }
+                                },
+                                "required": [
+                                    "definitionId"
+                                ],
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 120
+                                    }
+                                },
+                                "required": [
+                                    "title"
+                                ],
+                                "additionalProperties": false
+                            },
+                            {
+                                "nullable": true
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "token",
+                    "termsVersion"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupInvitationLinkAcceptance"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupInvitationLinkConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:group-invitation-link-conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "acceptGroupInvitationLink",
+            "action": "create",
+            "pathParameters": {
+                "userId": "userId"
             }
         },
         "pagination": null
@@ -2501,6 +2807,294 @@ export const operationDefinitions = {
         "sdk": {
             "resource": "groupCommunity",
             "method": "createGroupInvitation",
+            "action": "create",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": null
+    },
+    "createGroupInvitationLink": {
+        "operationId": "createGroupInvitationLink",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/groups/{groupId}/invitation-links",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Create GroupInvitationLink",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "defaultPositionDefinitionId": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 0,
+                        "exclusiveMinimum": true
+                    },
+                    "positionRequired": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "allowPositionSelection": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "allowCustomPosition": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "roleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "maxItems": 50,
+                        "default": []
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "expiresInSeconds": {
+                        "type": "integer",
+                        "minimum": 3600,
+                        "maximum": 7776000
+                    },
+                    "maxUses": {
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 1,
+                        "maximum": 10000
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 201,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/CreatedGroupInvitationLink"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "createGroupInvitationLink",
+            "action": "create",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": null
+    },
+    "createGroupPositionDefinition": {
+        "operationId": "createGroupPositionDefinition",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/groups/{groupId}/position-definitions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Create GroupPositionDefinition",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "sortOrder": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 201,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupPositionDefinition"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "createGroupPositionDefinition",
             "action": "create",
             "pathParameters": {
                 "userId": "userId",
@@ -5010,6 +5604,107 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "followGroup": {
+        "operationId": "followGroup",
+        "target": "app",
+        "method": "PUT",
+        "path": "/users/{userId}/group-follows/{groupId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "followGroup",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "followGroup",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": null
+    },
     "getCategory": {
         "operationId": "getCategory",
         "target": "app",
@@ -6173,6 +6868,290 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "getPublicGroupEventInterestCounts": {
+        "operationId": "getPublicGroupEventInterestCounts",
+        "target": "app",
+        "method": "GET",
+        "path": "/group-event-interest-counts",
+        "authentication": "public",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Get PublicGroupEventInterestCounts",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [],
+        "queryParameters": [
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PublicGroupEventInterestCount"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "data"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "filter",
+                    "required": true,
+                    "description": "Informe entre 1 e 100 IDs em filter[eventId][in].",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "eventId": {
+                                "oneOf": [
+                                    {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "in": {
+                                                "items": {
+                                                    "minimum": 1,
+                                                    "type": "integer"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "eventId"
+                        ],
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "operators": [
+                            "in"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "getPublicGroupEventInterestCounts",
+            "action": "get",
+            "pathParameters": {}
+        },
+        "pagination": null
+    },
+    "getPublicGroupFollowerCounts": {
+        "operationId": "getPublicGroupFollowerCounts",
+        "target": "app",
+        "method": "GET",
+        "path": "/group-follower-counts",
+        "authentication": "public",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Get PublicGroupFollowerCounts",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [],
+        "queryParameters": [
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PublicGroupFollowerCount"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "data"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "filter",
+                    "required": true,
+                    "description": "Informe entre 1 e 100 IDs em filter[groupId][in].",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "groupId": {
+                                "oneOf": [
+                                    {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "in": {
+                                                "items": {
+                                                    "minimum": 1,
+                                                    "type": "integer"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "groupId"
+                        ],
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "operators": [
+                            "in"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "getPublicGroupFollowerCounts",
+            "action": "get",
+            "pathParameters": {}
+        },
+        "pagination": null
+    },
     "getPublicGroupMembership": {
         "operationId": "getPublicGroupMembership",
         "target": "app",
@@ -6721,6 +7700,154 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "getUserEventInterestStates": {
+        "operationId": "getUserEventInterestStates",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/event-interest-states",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Get UserEventInterestStates",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "interestedEventIds": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": true
+                                    }
+                                }
+                            },
+                            "required": [
+                                "interestedEventIds"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "filter",
+                    "required": true,
+                    "description": "Informe entre 1 e 100 IDs em filter[eventId][in].",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "eventId": {
+                                "oneOf": [
+                                    {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "in": {
+                                                "items": {
+                                                    "minimum": 1,
+                                                    "type": "integer"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "eventId"
+                        ],
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "operators": [
+                            "in"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "getUserEventInterestStates",
+            "action": "get",
+            "pathParameters": {
+                "userId": "userId"
+            }
+        },
+        "pagination": null
+    },
     "getUserFeedbackReport": {
         "operationId": "getUserFeedbackReport",
         "target": "app",
@@ -6840,6 +7967,154 @@ export const operationDefinitions = {
             "pathParameters": {
                 "userId": "userId",
                 "id": "feedbackReportId"
+            }
+        },
+        "pagination": null
+    },
+    "getUserGroupFollowStates": {
+        "operationId": "getUserGroupFollowStates",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/group-follow-states",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Get UserGroupFollowStates",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "followingGroupIds": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": true
+                                    }
+                                }
+                            },
+                            "required": [
+                                "followingGroupIds"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "filter",
+                    "required": true,
+                    "description": "Informe entre 1 e 100 IDs em filter[groupId][in].",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "groupId": {
+                                "oneOf": [
+                                    {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "in": {
+                                                "items": {
+                                                    "minimum": 1,
+                                                    "type": "integer"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "groupId"
+                        ],
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "operators": [
+                            "in"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "getUserGroupFollowStates",
+            "action": "get",
+            "pathParameters": {
+                "userId": "userId"
             }
         },
         "pagination": null
@@ -9093,6 +10368,156 @@ export const operationDefinitions = {
             "allowAll": true
         }
     },
+    "listGroupInvitationLinks": {
+        "operationId": "listGroupInvitationLinks",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/groups/{groupId}/invitation-links",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List GroupInvitationLinks",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GroupInvitationLink"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listGroupInvitationLinks",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
+        }
+    },
     "listGroupInvitations": {
         "operationId": "listGroupInvitations",
         "target": "app",
@@ -9293,6 +10718,379 @@ export const operationDefinitions = {
             "defaultMode": "all",
             "defaultPageSize": 20,
             "allowAll": true
+        }
+    },
+    "listGroupPositionDefinitions": {
+        "operationId": "listGroupPositionDefinitions",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/groups/{groupId}/position-definitions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List GroupPositionDefinitions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize",
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GroupPositionDefinition"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                },
+                {
+                    "name": "filter",
+                    "required": false,
+                    "description": "Filtre por filter[isActive]=false para consultar cargos desativados.",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "isActive": {
+                                "oneOf": [
+                                    {
+                                        "enum": [
+                                            "true",
+                                            "false"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "eq": {
+                                                "enum": [
+                                                    "true",
+                                                    "false"
+                                                ],
+                                                "type": "string"
+                                            },
+                                            "in": {
+                                                "items": {
+                                                    "enum": [
+                                                        "true",
+                                                        "false"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "isActive"
+                        ],
+                        "schema": {
+                            "enum": [
+                                "true",
+                                "false"
+                            ],
+                            "type": "string"
+                        },
+                        "operators": [
+                            "eq",
+                            "in"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listGroupPositionDefinitions",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
+        }
+    },
+    "listGroupPositionOptions": {
+        "operationId": "listGroupPositionOptions",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/groups/{groupId}/position-options",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List GroupPositionOptions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GroupPositionOption"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listGroupPositionOptions",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
         }
     },
     "listGroupRoles": {
@@ -10001,6 +11799,158 @@ export const operationDefinitions = {
             "defaultMode": "all",
             "defaultPageSize": 20,
             "allowAll": true
+        }
+    },
+    "listManagedGroupPositions": {
+        "operationId": "listManagedGroupPositions",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/groups/{groupId}/memberships/{membershipId}/positions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List ManagedGroupPositions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId",
+            "membershipId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GroupPositionDetail"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listManagedGroupPositions",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId",
+                "membershipId": "membershipId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
         }
     },
     "listPendingProfessorEvaluations": {
@@ -12233,6 +14183,208 @@ export const operationDefinitions = {
             "allowAll": true
         }
     },
+    "listUserEventInterests": {
+        "operationId": "listUserEventInterests",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/event-interests",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List UserEventInterests",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize",
+            "period",
+            "filter"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/InterestedGroupEvent"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                },
+                {
+                    "name": "period",
+                    "required": false,
+                    "description": null,
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "upcoming",
+                            "past",
+                            "unavailable"
+                        ]
+                    }
+                },
+                {
+                    "name": "filter",
+                    "required": false,
+                    "description": "Filtre por filter[eventId].",
+                    "style": "deepObject",
+                    "explode": true,
+                    "schema": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "eventId": {
+                                "oneOf": [
+                                    {
+                                        "minimum": 1,
+                                        "type": "integer"
+                                    },
+                                    {
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "eq": {
+                                                "minimum": 1,
+                                                "type": "integer"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        },
+                        "type": "object"
+                    }
+                }
+            ],
+            "filter": {
+                "version": 1,
+                "fields": [
+                    {
+                        "path": [
+                            "eventId"
+                        ],
+                        "schema": {
+                            "minimum": 1,
+                            "type": "integer"
+                        },
+                        "operators": [
+                            "eq"
+                        ]
+                    }
+                ],
+                "constraints": {
+                    "maxExpressions": 20,
+                    "maxDepth": 3,
+                    "maxParameters": 100
+                }
+            }
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listUserEventInterests",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
+        }
+    },
     "listUserFeedbackMessages": {
         "operationId": "listUserFeedbackMessages",
         "target": "app",
@@ -12895,6 +15047,139 @@ export const operationDefinitions = {
             "allowAll": true
         }
     },
+    "listUserGroupFollows": {
+        "operationId": "listUserGroupFollows",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/group-follows",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List UserGroupFollows",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FollowedGroup"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listUserGroupFollows",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
+        }
+    },
     "listUserGroupMemberships": {
         "operationId": "listUserGroupMemberships",
         "target": "app",
@@ -13095,6 +15380,156 @@ export const operationDefinitions = {
             "defaultMode": "all",
             "defaultPageSize": 20,
             "allowAll": true
+        }
+    },
+    "listUserGroupPositions": {
+        "operationId": "listUserGroupPositions",
+        "target": "app",
+        "method": "GET",
+        "path": "/users/{userId}/group-memberships/{id}/positions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "List UserGroupPositions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "data": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GroupPositionDetail"
+                                    }
+                                },
+                                "quantity": {
+                                    "type": "integer"
+                                },
+                                "total": {
+                                    "type": "integer"
+                                },
+                                "links": {
+                                    "$ref": "#/components/schemas/PaginationLinks"
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "quantity",
+                                "total",
+                                "links"
+                            ]
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "listUserGroupPositions",
+            "action": "list",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "id"
+            }
+        },
+        "pagination": {
+            "defaultMode": "page",
+            "defaultPageSize": 20,
+            "maxPageSize": 100,
+            "allowAll": false
         }
     },
     "listUserInterests": {
@@ -13593,6 +16028,107 @@ export const operationDefinitions = {
             "allowAll": false
         }
     },
+    "markEventInterest": {
+        "operationId": "markEventInterest",
+        "target": "app",
+        "method": "PUT",
+        "path": "/users/{userId}/event-interests/{eventId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "markEventInterest",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "eventId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "markEventInterest",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "eventId": "eventId"
+            }
+        },
+        "pagination": null
+    },
     "markFeedbackRead": {
         "operationId": "markFeedbackRead",
         "target": "app",
@@ -13852,6 +16388,274 @@ export const operationDefinitions = {
                 "userId": "userId",
                 "id": "feedbackReportId"
             }
+        },
+        "pagination": null
+    },
+    "previewGroupInvitationLink": {
+        "operationId": "previewGroupInvitationLink",
+        "target": "app",
+        "method": "POST",
+        "path": "/users/{userId}/group-invitation-links/preview",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "previewGroupInvitationLink",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId"
+        ],
+        "queryParameters": [
+            "page",
+            "pageSize"
+        ],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                    }
+                },
+                "required": [
+                    "token"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupInvitationLinkPreview"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupInvitationLinkConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:group-invitation-link-conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [
+                {
+                    "name": "page",
+                    "required": false,
+                    "description": "Page number. The first page is 1.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Page number. The first page is 1."
+                    }
+                },
+                {
+                    "name": "pageSize",
+                    "required": false,
+                    "description": "Number of items per page.",
+                    "style": null,
+                    "explode": null,
+                    "schema": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of items per page."
+                    }
+                }
+            ],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "previewGroupInvitationLink",
+            "action": "get",
+            "pathParameters": {
+                "userId": "userId"
+            }
+        },
+        "pagination": null
+    },
+    "previewPublicGroupInvitationLink": {
+        "operationId": "previewPublicGroupInvitationLink",
+        "target": "app",
+        "method": "POST",
+        "path": "/group-invitation-links/preview",
+        "authentication": "public",
+        "tags": [
+            "groups"
+        ],
+        "summary": "previewPublicGroupInvitationLink",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{43}$"
+                    }
+                },
+                "required": [
+                    "token"
+                ],
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/PublicGroupInvitationLinkPreview"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupInvitationLinkConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:group-invitation-link-conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "previewPublicGroupInvitationLink",
+            "action": "get"
         },
         "pagination": null
     },
@@ -14488,6 +17292,77 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "removeEventInterest": {
+        "operationId": "removeEventInterest",
+        "target": "app",
+        "method": "DELETE",
+        "path": "/users/{userId}/event-interests/{eventId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "removeEventInterest",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "eventId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "removeEventInterest",
+            "action": "delete",
+            "pathParameters": {
+                "userId": "userId",
+                "eventId": "eventId"
+            }
+        },
+        "pagination": null
+    },
     "replaceBotGrant": {
         "operationId": "replaceBotGrant",
         "target": "app",
@@ -14576,6 +17451,180 @@ export const operationDefinitions = {
             "pathParameters": {
                 "userId": "userId",
                 "botAuthIdentityId": "botAuthIdentityId"
+            }
+        },
+        "pagination": null
+    },
+    "revokeGroupInvitationLink": {
+        "operationId": "revokeGroupInvitationLink",
+        "target": "app",
+        "method": "DELETE",
+        "path": "/users/{userId}/groups/{groupId}/invitation-links/{linkId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "revokeGroupInvitationLink",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId",
+            "linkId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "revokeGroupInvitationLink",
+            "action": "delete",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId",
+                "linkId": "linkId"
+            }
+        },
+        "pagination": null
+    },
+    "unfollowGroup": {
+        "operationId": "unfollowGroup",
+        "target": "app",
+        "method": "DELETE",
+        "path": "/users/{userId}/group-follows/{groupId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "unfollowGroup",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": null,
+        "responses": [
+            {
+                "status": 204,
+                "success": true,
+                "contents": [],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "unfollowGroup",
+            "action": "delete",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId"
             }
         },
         "pagination": null
@@ -15836,6 +18885,136 @@ export const operationDefinitions = {
         },
         "pagination": null
     },
+    "updateGroupPositionDefinition": {
+        "operationId": "updateGroupPositionDefinition",
+        "target": "app",
+        "method": "PATCH",
+        "path": "/users/{userId}/groups/{groupId}/position-definitions/{definitionId}",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Update GroupPositionDefinition",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId",
+            "definitionId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "sortOrder": {
+                        "type": "integer"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupPositionDefinition"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "updateGroupPositionDefinition",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId",
+                "definitionId": "definitionId"
+            }
+        },
+        "pagination": null
+    },
     "updateGroupRole": {
         "operationId": "updateGroupRole",
         "target": "app",
@@ -16180,6 +19359,210 @@ export const operationDefinitions = {
         "sdk": {
             "resource": "groupCommunity",
             "method": "updateManagedGroupMembership",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "groupId": "groupId",
+                "membershipId": "membershipId"
+            }
+        },
+        "pagination": null
+    },
+    "updateManagedGroupPositions": {
+        "operationId": "updateManagedGroupPositions",
+        "target": "app",
+        "method": "PATCH",
+        "path": "/users/{userId}/groups/{groupId}/memberships/{membershipId}/positions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Update ManagedGroupPositions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "groupId",
+            "membershipId"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "add": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                },
+                                "definitionId": {
+                                    "type": "integer",
+                                    "nullable": true,
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "startedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "endedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "sortOrder": {
+                                    "type": "integer"
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "maxItems": 100
+                    },
+                    "update": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                },
+                                "definitionId": {
+                                    "type": "integer",
+                                    "nullable": true,
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "startedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "endedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "sortOrder": {
+                                    "type": "integer"
+                                }
+                            },
+                            "required": [
+                                "id"
+                            ],
+                            "additionalProperties": false
+                        },
+                        "maxItems": 100
+                    },
+                    "remove": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "maxItems": 100
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupPositionChanges"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "updateManagedGroupPositions",
             "action": "update",
             "pathParameters": {
                 "userId": "userId",
@@ -17064,6 +20447,208 @@ export const operationDefinitions = {
         "sdk": {
             "resource": "groupCommunity",
             "method": "updateUserGroupMembership",
+            "action": "update",
+            "pathParameters": {
+                "userId": "userId",
+                "id": "id"
+            }
+        },
+        "pagination": null
+    },
+    "updateUserGroupPositions": {
+        "operationId": "updateUserGroupPositions",
+        "target": "app",
+        "method": "PATCH",
+        "path": "/users/{userId}/group-memberships/{id}/positions",
+        "authentication": "required",
+        "tags": [
+            "groups"
+        ],
+        "summary": "Update UserGroupPositions",
+        "description": null,
+        "deprecated": false,
+        "pathParameters": [
+            "userId",
+            "id"
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "cookieParameters": [],
+        "requestBody": {
+            "required": true,
+            "contentType": "application/json",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "add": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                },
+                                "definitionId": {
+                                    "type": "integer",
+                                    "nullable": true,
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "startedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "endedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "sortOrder": {
+                                    "type": "integer"
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "maxItems": 100
+                    },
+                    "update": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                },
+                                "definitionId": {
+                                    "type": "integer",
+                                    "nullable": true,
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                },
+                                "startedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "endedAt": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "format": "date-time"
+                                },
+                                "sortOrder": {
+                                    "type": "integer"
+                                }
+                            },
+                            "required": [
+                                "id"
+                            ],
+                            "additionalProperties": false
+                        },
+                        "maxItems": 100
+                    },
+                    "remove": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true
+                        },
+                        "maxItems": 100
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "responses": [
+            {
+                "status": 200,
+                "success": true,
+                "contents": [
+                    {
+                        "contentType": "application/json",
+                        "schema": {
+                            "$ref": "#/components/schemas/GroupPositionChanges"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            },
+            {
+                "status": 400,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/InvalidRequestProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:invalid-request"
+                ]
+            },
+            {
+                "status": 404,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ResourceNotFoundProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:resource-not-found"
+                ]
+            },
+            {
+                "status": 409,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ConflictProblem"
+                        }
+                    }
+                ],
+                "problemTypes": [
+                    "urn:pomi:problem:conflict"
+                ]
+            },
+            {
+                "status": 500,
+                "success": false,
+                "contents": [
+                    {
+                        "contentType": "application/problem+json",
+                        "schema": {
+                            "$ref": "#/components/schemas/ServerErrorProblem"
+                        }
+                    }
+                ],
+                "problemTypes": []
+            }
+        ],
+        "query": {
+            "parameters": [],
+            "filter": null
+        },
+        "sdk": {
+            "resource": "groupCommunity",
+            "method": "updateUserGroupPositions",
             "action": "update",
             "pathParameters": {
                 "userId": "userId",

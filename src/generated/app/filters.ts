@@ -1,9 +1,14 @@
-import type { getCourseProfessorEvaluationSummaryInput, listCourseEvaluationSummariesInput, listGroupEventsInput, listGroupInvitationsInput, listPendingProfessorEvaluationsInput, listProfessorEvaluationSummariesInput, listPublicGroupMembershipsInput, listPublicSharedPeriodPlansInput, listStudentCourseAttemptsInput, listTagsInput, listUserAbsencesInput, listUserFriendshipsInput, listUserGroupMembershipsInput, listUserSharedPeriodPlansInput } from './operations.js'
+import type { getCourseProfessorEvaluationSummaryInput, getPublicGroupEventInterestCountsInput, getPublicGroupFollowerCountsInput, getUserEventInterestStatesInput, getUserGroupFollowStatesInput, listCourseEvaluationSummariesInput, listGroupEventsInput, listGroupInvitationsInput, listGroupPositionDefinitionsInput, listPendingProfessorEvaluationsInput, listProfessorEvaluationSummariesInput, listPublicGroupMembershipsInput, listPublicSharedPeriodPlansInput, listStudentCourseAttemptsInput, listTagsInput, listUserAbsencesInput, listUserEventInterestsInput, listUserFriendshipsInput, listUserGroupMembershipsInput, listUserSharedPeriodPlansInput } from './operations.js'
 
 export type getCourseProfessorEvaluationSummaryFilter = NonNullable<getCourseProfessorEvaluationSummaryInput['filter']>
+export type getPublicGroupEventInterestCountsFilter = NonNullable<getPublicGroupEventInterestCountsInput['filter']>
+export type getPublicGroupFollowerCountsFilter = NonNullable<getPublicGroupFollowerCountsInput['filter']>
+export type getUserEventInterestStatesFilter = NonNullable<getUserEventInterestStatesInput['filter']>
+export type getUserGroupFollowStatesFilter = NonNullable<getUserGroupFollowStatesInput['filter']>
 export type listCourseEvaluationSummariesFilter = NonNullable<listCourseEvaluationSummariesInput['filter']>
 export type listGroupEventsFilter = NonNullable<listGroupEventsInput['filter']>
 export type listGroupInvitationsFilter = NonNullable<listGroupInvitationsInput['filter']>
+export type listGroupPositionDefinitionsFilter = NonNullable<listGroupPositionDefinitionsInput['filter']>
 export type listPendingProfessorEvaluationsFilter = NonNullable<listPendingProfessorEvaluationsInput['filter']>
 export type listProfessorEvaluationSummariesFilter = NonNullable<listProfessorEvaluationSummariesInput['filter']>
 export type listPublicGroupMembershipsFilter = NonNullable<listPublicGroupMembershipsInput['filter']>
@@ -11,6 +16,7 @@ export type listPublicSharedPeriodPlansFilter = NonNullable<listPublicSharedPeri
 export type listStudentCourseAttemptsFilter = NonNullable<listStudentCourseAttemptsInput['filter']>
 export type listTagsFilter = NonNullable<listTagsInput['filter']>
 export type listUserAbsencesFilter = NonNullable<listUserAbsencesInput['filter']>
+export type listUserEventInterestsFilter = NonNullable<listUserEventInterestsInput['filter']>
 export type listUserFriendshipsFilter = NonNullable<listUserFriendshipsInput['filter']>
 export type listUserGroupMembershipsFilter = NonNullable<listUserGroupMembershipsInput['filter']>
 export type listUserSharedPeriodPlansFilter = NonNullable<listUserSharedPeriodPlansInput['filter']>
@@ -42,6 +48,94 @@ export const filterCapabilities = {
                 },
                 "operators": [
                     "eq",
+                    "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "getPublicGroupEventInterestCounts": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "eventId"
+                ],
+                "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "operators": [
+                    "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "getPublicGroupFollowerCounts": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "groupId"
+                ],
+                "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "operators": [
+                    "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "getUserEventInterestStates": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "eventId"
+                ],
+                "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "operators": [
+                    "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "getUserGroupFollowStates": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "groupId"
+                ],
+                "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "operators": [
                     "in"
                 ]
             }
@@ -122,6 +216,32 @@ export const filterCapabilities = {
                 "schema": {
                     "minimum": 1,
                     "type": "integer"
+                },
+                "operators": [
+                    "eq",
+                    "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "listGroupPositionDefinitions": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "isActive"
+                ],
+                "schema": {
+                    "enum": [
+                        "true",
+                        "false"
+                    ],
+                    "type": "string"
                 },
                 "operators": [
                     "eq",
@@ -371,6 +491,28 @@ export const filterCapabilities = {
                 "operators": [
                     "eq",
                     "in"
+                ]
+            }
+        ],
+        "constraints": {
+            "maxExpressions": 20,
+            "maxDepth": 3,
+            "maxParameters": 100
+        }
+    },
+    "listUserEventInterests": {
+        "version": 1,
+        "fields": [
+            {
+                "path": [
+                    "eventId"
+                ],
+                "schema": {
+                    "minimum": 1,
+                    "type": "integer"
+                },
+                "operators": [
+                    "eq"
                 ]
             }
         ],

@@ -70,6 +70,9 @@ import type {
 } from './generated/data/domain.js'
 import type {
   Category,
+  GroupPositionDetail,
+  GroupPositionChanges,
+  OwnGroupMembership,
   PlanningGuide,
   FeedbackReportTarget,
   FeedbackMessage,
@@ -102,7 +105,19 @@ type Equal<Left, Right> =
     : false
 type Assert<Value extends true> = Value
 type AssertFalse<Value extends false> = Value
+const communityOperations = [
+  'listGroupPositionDefinitions', 'createGroupPositionDefinition', 'updateGroupPositionDefinition', 'listGroupPositionOptions',
+  'listUserGroupPositions', 'updateUserGroupPositions', 'listManagedGroupPositions', 'updateManagedGroupPositions',
+  'listUserGroupFollows', 'followGroup', 'unfollowGroup', 'getUserGroupFollowStates', 'getPublicGroupFollowerCounts',
+  'listUserEventInterests', 'markEventInterest', 'removeEventInterest', 'getUserEventInterestStates', 'getPublicGroupEventInterestCounts',
+  'listGroupInvitationLinks', 'createGroupInvitationLink', 'revokeGroupInvitationLink',
+  'previewPublicGroupInvitationLink', 'previewGroupInvitationLink', 'acceptGroupInvitationLink',
+] as const
+
 type DomainTypeAssertions = [
+  Assert<Equal<GroupPositionChanges['upserted'][number], GroupPositionDetail>>,
+  AssertFalse<'definitionId' extends keyof OwnGroupMembership['positions'][number] ? true : false>,
+  Assert<Equal<GroupPositionDetail['definitionId'], number | null>>,
   AssertFalse<null extends FeedbackMessage ? true : false>,
   Assert<Equal<FeedbackConversationSummary['pendingMessage'], FeedbackMessage | null>>,
   Assert<Equal<FeedbackConversationSummary['latestMessage'], FeedbackMessage | null>>,
@@ -226,7 +241,7 @@ const sortingTypeAssertions = undefined as unknown as SortingTypeAssertions
 
 test('generates separate operational manifests for Data and App', () => {
   assert.equal(Object.keys(dataOperations).length, 51)
-  assert.equal(Object.keys(appOperations).length, 121)
+  assert.equal(Object.keys(appOperations).length, 121 + communityOperations.length)
   assert.equal('putGroupBanner' in appOperations, false)
   assert.equal('deleteGroupBanner' in appOperations, false)
   assert.equal(dataOperations.getDataRevisions.authentication, 'public')
@@ -242,8 +257,15 @@ test('generates separate operational manifests for Data and App', () => {
   )
   assert.equal(
     Object.values(appOperations).filter((operation) => operation.sdk).length,
-    121,
+    121 + communityOperations.length,
   )
+  for (const name of communityOperations) {
+    assert.equal(appOperations[name].target, 'app')
+    assert.equal(appOperations[name].authentication, (['previewPublicGroupInvitationLink', 'getPublicGroupFollowerCounts', 'getPublicGroupEventInterestCounts'] as readonly string[]).includes(name) ? 'public' : 'required')
+    assert.equal(appOperations[name].sdk?.resource, 'groupCommunity')
+  }
+  assert.equal(appOperations.listUserGroupPositions.pagination?.allowAll, false)
+  assert.equal(appOperations.listGroupPositionDefinitions.pagination?.maxPageSize, 100)
   assert.equal(dataOperations.listClasses.sdk?.resource, 'classes')
   assert.equal(dataOperations.listClasses.pagination?.defaultMode, 'page')
   assert.equal(appOperations.listTagCourses.pagination?.defaultMode, 'page')
@@ -485,4 +507,13 @@ test('records 201 and 204 success contracts', () => {
       (response) => response.status === 204 && response.success,
     ),
   )
+})
+
+test('minor community release preserves every previous SDK operation definition', () => {
+  const previous = JSON.parse(readFileSync(new URL('./fixtures/community-legacy-sdk-operations.json', import.meta.url), 'utf8')) as Record<string, unknown>
+  assert.equal(Object.keys(previous).length, 121)
+  for (const [name, definition] of Object.entries(previous)) {
+    assert.ok(name in appOperations, `Missing legacy operation ${name}`)
+    assert.deepEqual(appOperations[name as keyof typeof appOperations], definition, name)
+  }
 })
